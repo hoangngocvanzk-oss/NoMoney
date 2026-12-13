@@ -1244,7 +1244,7 @@
     }
 
     /* =========================================================================
-       11. MODALS & FORMS
+       11. MODALS & FORMS (LOCKET LARGE VIEWFINDER, 0.6x/1x/2x & DEAD-CENTER SHUTTER)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1311,13 +1311,13 @@
       cursor: pointer;
     }
 
-    /* Locket Square Viewfinder */
+    /* Large Locket Square Viewfinder */
     .locket-stage {
       width: 100%;
-      max-width: 280px;
+      max-width: 100%;
       aspect-ratio: 1 / 1;
-      margin: 0 auto 12px;
-      border-radius: 30px;
+      margin: 0 auto 14px;
+      border-radius: 34px;
       overflow: hidden;
       background: var(--slate-900);
       border: 2.5px solid var(--teal-600);
@@ -1333,6 +1333,39 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .locket-zoom-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .locket-zoom-btn {
+      min-width: 40px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+    .locket-zoom-btn.active {
+      background: var(--white);
+      color: var(--slate-900);
     }
 
     .locket-placeholder {
@@ -1343,25 +1376,38 @@
       cursor: pointer;
     }
 
+    /* 3-Column Grid: Library far-left, Shutter dead-center, Right edge balanced */
     .locket-controls {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 0;
+    }
+
+    .locket-ctrl-left {
+      justify-self: start;
+    }
+
+    .locket-ctrl-center {
+      justify-self: center;
+    }
+
+    .locket-ctrl-right {
+      justify-self: end;
     }
 
     .shutter-btn {
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       border-radius: 999px;
       background: var(--white);
       border: 4px solid var(--teal-600);
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28);
       cursor: pointer;
       position: relative;
-      flex-shrink: 0;
+      display: block;
     }
     .shutter-btn::after {
       content: "";
@@ -1372,29 +1418,6 @@
     }
     .shutter-btn:active {
       transform: scale(0.92);
-    }
-
-    .locket-preview-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .locket-placeholder {
-      text-align: center;
-      color: #cbd5e1;
-      padding: 20px;
-      font-size: 13px;
-    }
-
-    .locket-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
     }
 
     .form-group {
@@ -1955,7 +1978,7 @@
     </main>
 
     <!-- =======================================================================
-         BOTTOM NAVIGATION BAR (4 TABS + SEPARATE MANUAL & GALLERY BUTTONS)
+         BOTTOM NAVIGATION BAR (4 TABS + SEPARATE MANUAL & CAMERA BUTTONS)
          ======================================================================= -->
     <nav class="bottom-nav">
       <div class="bottom-nav-inner">
@@ -2053,7 +2076,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 1B: CHỤP HÓA ĐƠN / BỮA ĂN KIỂU LOCKET + CHỌN THƯ VIỆN
+         MODAL 1B: CHỤP HÓA ĐƠN / BỮA ĂN KIỂU LOCKET + 0.6x/1x/2x + THƯ VIỆN
          ======================================================================= -->
     <div id="camera-tx-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
@@ -2062,24 +2085,42 @@
           <button type="button" class="modal-close" onclick="closeCameraTxModal()">✕</button>
         </div>
 
-        <div class="locket-stage">
+        <div class="locket-stage" onclick="refocusLocketCamera()">
           <video id="locket-video" class="locket-video hidden" autoplay playsinline muted></video>
           <img id="locket-preview" class="locket-preview-img hidden" alt="Ảnh đã chụp" />
-          <div id="locket-placeholder" class="locket-placeholder" onclick="document.getElementById('native-photo-input').click()">
+          <div id="locket-zoom-bar" class="locket-zoom-bar hidden" onclick="event.stopPropagation()">
+            <button type="button" id="zoom-btn-0.6" class="locket-zoom-btn" onclick="setLocketZoom(0.6)">0.6x</button>
+            <button type="button" id="zoom-btn-1" class="locket-zoom-btn active" onclick="setLocketZoom(1)">1x</button>
+            <button type="button" id="zoom-btn-2" class="locket-zoom-btn" onclick="setLocketZoom(2)">2x</button>
+          </div>
+          <div id="locket-placeholder" class="locket-placeholder" onclick="event.stopPropagation(); document.getElementById('native-photo-input').click()">
             <div style="font-size: 32px; margin-bottom: 6px;">🖼️</div>
             <div>Chạm để chọn ảnh từ thư viện</div>
           </div>
         </div>
 
+        <!-- Hàng nút khi đang ngắm camera: Thư viện sát lề trái, Nút chụp ở chính giữa tuyệt đối -->
         <div class="locket-controls" id="locket-live-btns">
-          <button type="button" class="shutter-btn" title="Chụp ngay" onclick="snapLocketPhoto()"></button>
-          <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
+          <div class="locket-ctrl-left">
+            <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
+          </div>
+          <div class="locket-ctrl-center">
+            <button type="button" class="shutter-btn" title="Chụp ngay" onclick="snapLocketPhoto()"></button>
+          </div>
+          <div class="locket-ctrl-right"></div>
         </div>
 
+        <!-- Hàng nút sau khi đã chụp/chọn ảnh -->
         <div class="locket-controls hidden" id="locket-captured-btns">
-          <button type="button" class="btn btn-sm btn-slate" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
-          <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
-          <button type="button" id="btn-ai-scan" class="btn btn-sm btn-purple" onclick="scanReceiptWithAI()">✨ AI đọc hóa đơn</button>
+          <div class="locket-ctrl-left">
+            <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
+          </div>
+          <div class="locket-ctrl-center">
+            <button type="button" class="btn btn-sm btn-slate" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
+          </div>
+          <div class="locket-ctrl-right">
+            <button type="button" id="btn-ai-scan" class="btn btn-sm btn-purple" onclick="scanReceiptWithAI()">✨ AI đọc</button>
+          </div>
         </div>
 
         <input type="file" id="native-photo-input" accept="image/*" class="hidden" onchange="handleNativePhotoSelected(event)" />
@@ -2280,13 +2321,16 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 7: XEM ẢNH HÓA ĐƠN / LOCKET FULLSCREEN
+         MODAL 7: XEM ẢNH HÓA ĐƠN / LOCKET FULLSCREEN + LƯU ẢNH VỀ MÁY
          ======================================================================= -->
     <div id="photo-modal" class="modal-backdrop hidden" style="align-items:center;" onclick="closePhotoModal()">
       <div style="width:92%; max-width:420px; background:var(--white); border-radius:22px; padding:12px; box-shadow:var(--shadow-md);" onclick="event.stopPropagation()">
         <img id="photo-modal-img" src="" alt="Ảnh giao dịch" style="width:100%; border-radius:14px; display:block;" />
-        <div id="photo-modal-caption" style="margin:10px 4px 8px; font-size:13px; font-weight:700; color:var(--slate-800);"></div>
-        <button type="button" class="btn btn-full btn-slate" onclick="closePhotoModal()">Đóng ảnh</button>
+        <div id="photo-modal-caption" style="margin:10px 4px 10px; font-size:13px; font-weight:700; color:var(--slate-800);"></div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-full btn-primary" onclick="saveCurrentModalPhoto()">⬇️ Lưu ảnh về máy</button>
+          <button type="button" class="btn btn-full btn-slate" onclick="closePhotoModal()">Đóng ảnh</button>
+        </div>
       </div>
     </div>
 
@@ -3057,19 +3101,49 @@
         );
       };
 
+      let currentModalPhotoUrl = '';
+      let currentModalPhotoName = 'NoMoney_Photo.jpg';
+
       window.openPhotoModal = function (txId) {
         const tx = state.transactions.find(function (t) { return t.id === txId; });
         if (!tx || !tx.photo) return;
+        currentModalPhotoUrl = tx.photo;
+        currentModalPhotoName = 'NoMoney_' + (tx.date || getTodayISO()) + '.jpg';
         document.getElementById('photo-modal-img').src = tx.photo;
         document.getElementById('photo-modal-caption').textContent = (tx.note || tx.category) + ' • ' + formatVND(tx.amount) + ' (' + formatDateVN(tx.date) + ')';
         document.getElementById('photo-modal').classList.remove('hidden');
       };
+
       window.closePhotoModal = function () {
         document.getElementById('photo-modal').classList.add('hidden');
       };
 
+      window.saveCurrentModalPhoto = async function () {
+        if (!currentModalPhotoUrl) return;
+        try {
+          const a = document.createElement('a');
+          a.href = currentModalPhotoUrl;
+          a.download = currentModalPhotoName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('Đã lưu ảnh về máy!');
+        } catch (e) {
+          try {
+            const res = await fetch(currentModalPhotoUrl);
+            const blob = await res.blob();
+            const file = new File([blob], currentModalPhotoName, { type: 'image/jpeg' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: currentModalPhotoName });
+              return;
+            }
+          } catch (err) {}
+          showToast('Chạm giữ vào ảnh để lưu về điện thoại!', 'warn');
+        }
+      };
+
       // =======================================================================
-      // 8. TAB 3: ĐẾM TIỀN (BUG FIX 1: NO DIFFERENCE / COMPARISON DISPLAY)
+      // 8. TAB 3: ĐẾM TIỀN (CLEAN — NO DIFFERENCE / COMPARISON DISPLAY)
       // =======================================================================
       function buildDenomRowsOnce() {
         const listEl = document.getElementById('denom-list');
@@ -3279,7 +3353,7 @@
       };
 
       // =======================================================================
-      // 9. BUG FIX 2: SEPARATE MANUAL ENTRY & CAMERA CAPTURE MODALS
+      // 9. SEPARATE MANUAL ENTRY & LOCKET CAMERA / GALLERY CAPTURE MODALS
       // =======================================================================
       function populateWalletSelect(selectId) {
         document.getElementById(selectId).innerHTML = state.wallets.map(function (w) {
@@ -3378,9 +3452,10 @@
         showToast('Đã lưu giao dịch ' + formatVND(amount));
       };
 
-      // --- 9B. LOCKET CAMERA & GALLERY PHOTO MODAL ---
+      // --- 9B. LOCKET CAMERA (0.6x / 1x / 2x) & GALLERY PHOTO MODAL ---
       let locketStream = null;
       let capturedPhotoDataUrl = '';
+      let currentLocketZoom = 1;
 
       function stopLocketCamera() {
         if (locketStream) {
@@ -3390,38 +3465,136 @@
           locketStream = null;
         }
         const vid = document.getElementById('locket-video');
-        if (vid) vid.srcObject = null;
+        if (vid) {
+          vid.srcObject = null;
+          vid.style.transform = 'scale(1)';
+        }
       }
 
-      async function startLocketCamera() {
+      async function findWideAngleCameraId() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return null;
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const videoInputs = devices.filter(function (d) { return d.kind === 'videoinput'; });
+          const wideCam = videoInputs.find(function (d) {
+            const lbl = (d.label || '').toLowerCase();
+            return lbl.includes('0.5') || lbl.includes('0.6') || lbl.includes('ultra') || lbl.includes('wide');
+          });
+          return wideCam ? wideCam.deviceId : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function startLocketCamera(useWideLens) {
+        stopLocketCamera();
         capturedPhotoDataUrl = '';
         const vid = document.getElementById('locket-video');
         const prev = document.getElementById('locket-preview');
         const ph = document.getElementById('locket-placeholder');
+        const zoomBar = document.getElementById('locket-zoom-bar');
         prev.classList.add('hidden');
         document.getElementById('locket-live-btns').classList.remove('hidden');
         document.getElementById('locket-captured-btns').classList.add('hidden');
 
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           try {
+            let videoConstraints = {
+              facingMode: 'environment',
+              width: { ideal: 1920 },
+              height: { ideal: 1920 }
+            };
+            if (useWideLens) {
+              const wideId = await findWideAngleCameraId();
+              if (wideId) {
+                videoConstraints = {
+                  deviceId: { exact: wideId },
+                  width: { ideal: 1920 },
+                  height: { ideal: 1920 }
+                };
+              }
+            }
+
             locketStream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: 'environment' },
+              video: videoConstraints,
               audio: false
             });
+
+            const track = locketStream.getVideoTracks()[0];
+            if (track && track.applyConstraints) {
+              try {
+                await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+              } catch (e) {}
+            }
+
             vid.srcObject = locketStream;
             vid.classList.remove('hidden');
+            zoomBar.classList.remove('hidden');
             ph.classList.add('hidden');
             return;
           } catch (e) {}
         }
         vid.classList.add('hidden');
+        zoomBar.classList.add('hidden');
         ph.classList.remove('hidden');
       }
+
+      window.setLocketZoom = async function (level) {
+        const prevZoom = currentLocketZoom;
+        currentLocketZoom = level;
+
+        [0.6, 1, 2].forEach(function (z) {
+          const b = document.getElementById('zoom-btn-' + z);
+          if (b) b.classList.toggle('active', z === level);
+        });
+
+        if (level === 0.6) {
+          await startLocketCamera(true);
+          const vid = document.getElementById('locket-video');
+          if (vid) vid.style.transform = 'scale(1)';
+          return;
+        }
+
+        if (prevZoom === 0.6) {
+          await startLocketCamera(false);
+        }
+
+        const vid = document.getElementById('locket-video');
+        if (!vid || !locketStream) return;
+
+        const track = locketStream.getVideoTracks()[0];
+        let appliedHardwareZoom = false;
+        if (track && track.getCapabilities && track.applyConstraints) {
+          try {
+            const caps = track.getCapabilities();
+            if (caps && caps.zoom && level >= caps.zoom.min && level <= caps.zoom.max) {
+              await track.applyConstraints({ advanced: [{ zoom: level }] });
+              appliedHardwareZoom = true;
+            }
+          } catch (e) {}
+        }
+
+        vid.style.transform = appliedHardwareZoom ? 'scale(1)' : ('scale(' + level + ')');
+      };
+
+      window.refocusLocketCamera = async function () {
+        if (!locketStream) return;
+        const track = locketStream.getVideoTracks()[0];
+        if (track && track.applyConstraints) {
+          try {
+            await track.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
+            setTimeout(function () {
+              track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () {});
+            }, 500);
+          } catch (e) {}
+        }
+      };
 
       function showCapturedPhoto(dataUrl) {
         stopLocketCamera();
         capturedPhotoDataUrl = dataUrl;
         document.getElementById('locket-video').classList.add('hidden');
+        document.getElementById('locket-zoom-bar').classList.add('hidden');
         document.getElementById('locket-placeholder').classList.add('hidden');
         const prev = document.getElementById('locket-preview');
         prev.src = dataUrl;
@@ -3436,20 +3609,27 @@
           document.getElementById('native-photo-input').click();
           return;
         }
-        const size = Math.min(vid.videoWidth, vid.videoHeight, 600);
-        const sx = (vid.videoWidth - Math.min(vid.videoWidth, vid.videoHeight)) / 2;
-        const sy = (vid.videoHeight - Math.min(vid.videoWidth, vid.videoHeight)) / 2;
-        const sDim = Math.min(vid.videoWidth, vid.videoHeight);
+        const baseSquare = Math.min(vid.videoWidth, vid.videoHeight);
+        const digitalZoom = (vid.style.transform === 'scale(2)') ? 2 : 1;
+        const cropDim = Math.round(baseSquare / digitalZoom);
+        const sx = Math.round((vid.videoWidth - cropDim) / 2);
+        const sy = Math.round((vid.videoHeight - cropDim) / 2);
+        const outSize = Math.min(cropDim, 1080);
 
         const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        canvas.getContext('2d').drawImage(vid, sx, sy, sDim, sDim, 0, 0, size, size);
-        showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.72));
+        canvas.width = outSize;
+        canvas.height = outSize;
+        canvas.getContext('2d').drawImage(vid, sx, sy, cropDim, cropDim, 0, 0, outSize, outSize);
+        showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.85));
       };
 
       window.retakeLocketPhoto = function () {
-        startLocketCamera();
+        currentLocketZoom = 1;
+        [0.6, 1, 2].forEach(function (z) {
+          const b = document.getElementById('zoom-btn-' + z);
+          if (b) b.classList.toggle('active', z === 1);
+        });
+        startLocketCamera(false);
       };
 
       window.handleNativePhotoSelected = function (e) {
@@ -3459,7 +3639,7 @@
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
-            const maxDim = 600;
+            const maxDim = 1080;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -3470,7 +3650,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.7));
+            showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.82));
             e.target.value = '';
           };
           img.src = ev.target.result;
@@ -3480,7 +3660,7 @@
 
       window.scanReceiptWithAI = async function () {
         if (!capturedPhotoDataUrl) {
-          showToast('Hãy chọn ảnh hóa đơn từ thư viện trước!', 'warn');
+          showToast('Hãy chụp hoặc chọn ảnh hóa đơn trước!', 'warn');
           return;
         }
         if (!state.geminiApiKey) {
@@ -3499,7 +3679,7 @@
 
         const btn = document.getElementById('btn-ai-scan');
         const oldText = btn.textContent;
-        btn.textContent = '⏳ AI đang đọc...';
+        btn.textContent = '⏳ Đang đọc...';
         btn.disabled = true;
 
         try {
@@ -3559,9 +3739,14 @@
         document.getElementById('ctx-date').value = selectedDayISO || getTodayISO();
         document.getElementById('ctx-time').value = getNowTimeStr();
         document.getElementById('ctx-hide-stats').checked = false;
+        currentLocketZoom = 1;
+        [0.6, 1, 2].forEach(function (z) {
+          const b = document.getElementById('zoom-btn-' + z);
+          if (b) b.classList.toggle('active', z === 1);
+        });
         window.setCameraTxType('expense');
         document.getElementById('camera-tx-modal').classList.remove('hidden');
-        startLocketCamera();
+        startLocketCamera(false);
       };
 
       window.closeCameraTxModal = function () {
@@ -3780,7 +3965,7 @@
       };
 
       // =======================================================================
-      // 11. TAB 4: AI KEY, BUG FEEDBACK (BUG FIX 3) & BACKUP (BUG FIX 4)
+      // 11. TAB 4: AI KEY, BUG FEEDBACK & BACKUP
       // =======================================================================
       window.saveGeminiKey = function () {
         state.geminiApiKey = document.getElementById('gemini-key-input').value.trim();
@@ -3858,7 +4043,6 @@
         if (mList) mList.innerHTML = html;
       }
 
-      // BUG FIX 3: Reliable synchronous clipboard copy + visible selectable fallback box
       window.copyAllBugs = function () {
         if (state.feedbackNotes.length === 0) {
           showToast('Danh sách ghi chú đang trống!', 'warn');
@@ -3926,7 +4110,6 @@
         showToast(ok ? 'Đã sao chép mã sao lưu! Dán vào Cloud Zalo để lưu.' : 'Hãy bấm giữ vào ô bên dưới để sao chép!');
       };
 
-      // BUG FIX 4: Clear restore code box immediately after successful restoration
       function applyRestoredData(jsonText) {
         try {
           const parsed = JSON.parse(jsonText);
