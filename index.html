@@ -1568,7 +1568,7 @@
           <div class="brand-group">
             <span class="brand-icon" aria-hidden="true">👛</span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.1</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.3</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Chạm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
@@ -1635,21 +1635,21 @@
             <button type="button" class="btn-link" onclick="switchTab('ledger')">Xem lịch &amp; sổ →</button>
           </div>
           <div id="recent-tx-list" class="tx-list"></div>
-        </div>
+      </div>
 
-        <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.82); border-color:rgba(153, 246, 228, 0.9);">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-            <div style="min-width:0;">
-              <div style="font-size:13px; font-weight:900; color:var(--teal-900);">☁️ Mới cập nhật APK hoặc mất dữ liệu?</div>
-              <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Dán mã sao lưu từ Google Sheet để khôi phục toàn bộ ví &amp; số dư cũ.</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="openRestoreCodeModal()">🔑 Khôi phục</button>
+      <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.85); border-color:rgba(153, 246, 228, 0.92);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc mất dữ liệu?</div>
+            <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi thông báo kèm mã máy để Admin đồng bộ lại ví &amp; số dư cũ cho bạn.</div>
           </div>
+          <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =================================================================
-           TAB 2: SỔ & LỊCH
+    <!-- =================================================================
+         TAB 2: SỔ & LỊCH
            ================================================================= -->
       <section id="tab-ledger" class="tab-panel">
         <div class="card">
@@ -1729,7 +1729,7 @@
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
             <div>
-              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.1 Auto-Vault</span></div>
+              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.3 Safe-Sync</span></div>
               <div style="font-size:11.5px; color:var(--slate-600);">Xóa cache trình duyệt &amp; tải bản mới (giữ nguyên dữ liệu)</div>
             </div>
             <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -1766,24 +1766,23 @@
             </div>
 
             <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
-                <div style="font-size:13px; font-weight:800;">☁️ Tự động lưu Google Sheet &amp; Két sắt</div>
-                <span id="user-device-id-badge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100);">ID: ...</span>
-              </div>
-              <div id="cloud-sync-status-text" style="font-size:11.5px; color:var(--slate-600); margin-bottom:8px;">
-                Tự động gửi danh sách ví, số dư &amp; mã khôi phục lên Google Sheet mỗi khi có thay đổi (để bạn chủ động lấy lại dữ liệu cho bất kỳ ai).
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-blue" onclick="syncDataToGoogleSheet(true)">☁️ Lưu lên Sheet ngay</button>
-                <button type="button" class="btn btn-sm btn-soft" onclick="copyRestoreCodeToClipboard()">📋 Chép mã khôi phục</button>
-                <button type="button" class="btn btn-sm btn-primary" onclick="openRestoreCodeModal()">🔑 Nhập mã khôi phục</button>
-              </div>
-              <div id="shadow-vault-box" style="margin-top:9px; padding:9px 10px; border-radius:12px; background:rgba(240, 253, 250, 0.85); border:1px solid rgba(153, 246, 228, 0.9); font-size:11.5px; color:var(--slate-700);">
-                🛡️ Két sắt chống mất dữ liệu cục bộ đang bật.
-              </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+              <div style="font-size:13px; font-weight:800;">🛡️ Mã máy &amp; Đồng bộ từ Admin</div>
+              <span id="user-device-id-badge" onclick="copyDeviceUidToClipboard()" title="Chạm để sao chép mã máy" style="cursor:pointer; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100);">ID: ...</span>
             </div>
+            <div id="cloud-sync-status-text" style="font-size:11.5px; color:var(--slate-600); margin-bottom:8px;">
+              Dữ liệu được sao lưu tự động. Nếu lỡ xóa app hoặc đổi máy, gửi yêu cầu kèm mã máy để Admin hỗ trợ đồng bộ lại.
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã máy</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu Admin đồng bộ</button>
+            </div>
+            <div id="shadow-vault-box" style="margin-top:9px; padding:9px 10px; border-radius:12px; background:rgba(240, 253, 250, 0.85); border:1px solid rgba(153, 246, 228, 0.9); font-size:11.5px; color:var(--slate-700);">
+              🛡️ Két sắt chống mất dữ liệu cục bộ đang bật.
+            </div>
+          </div>
 
-            <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
+          <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
               <div style="font-size:13px; font-weight:800; margin-bottom:6px;">💾 Sao lưu &amp; Khôi phục bằng tệp</div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJSON()">⬇️ Xuất tệp (.json)</button>
@@ -1794,8 +1793,8 @@
 
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
               <div>
-                <div style="font-size:13px; font-weight:800;">🐞 Báo lỗi &amp; Góp ý (Google Sheets)</div>
-                <div style="font-size:11.5px; color:var(--slate-600);">Đồng bộ ghi chú trực tiếp về Google Sheets</div>
+                <div style="font-size:13px; font-weight:800;">🐞 Báo lỗi &amp; Góp ý cho Admin</div>
+                <div style="font-size:11.5px; color:var(--slate-600);">Gửi thông báo lỗi hoặc đề xuất thẳng lên trang quản trị Admin</div>
               </div>
               <button type="button" class="btn btn-sm btn-soft" style="flex-shrink:0;" onclick="openFeedbackModal()">Gửi ghi chú</button>
             </div>
@@ -2169,23 +2168,23 @@
     <div id="modal-feedback" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-feedback')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🐞 Ghi chú lỗi &amp; Góp ý</h3>
+          <h3 class="modal-title">🐞 Báo lỗi &amp; Góp ý cho Admin</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-feedback')">✕</button>
         </div>
         <div class="form-group">
-          <label class="form-label">Loại ghi chú</label>
+          <label class="form-label">Loại thông báo</label>
           <select id="fb-type-select" class="form-select">
             <option value="Lỗi giao diện / tính năng">🐞 Báo lỗi giao diện / tính năng</option>
             <option value="Đề xuất nâng cấp">💡 Đề xuất tính năng mới</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">Nội dung chi tiết</label>
-          <textarea id="fb-content-input" class="form-textarea" rows="3" placeholder="Mô tả lỗi bạn gặp phải..."></textarea>
+          <label class="form-label">Nội dung chi tiết gửi Admin</label>
+          <textarea id="fb-content-input" class="form-textarea" rows="3" placeholder="Mô tả lỗi hoặc tính năng bạn muốn đề xuất cho Admin..."></textarea>
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-feedback')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitFeedback()">📤 Gửi ghi chú</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitFeedback()">📤 Gửi lên trang Admin</button>
         </div>
       </div>
     </div>
@@ -2207,25 +2206,30 @@
       </div>
     </div>
 
-    <!-- 10. RESTORE FROM GOOGLE SHEET / RESTORE CODE MODAL -->
-    <div id="modal-restore-code" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-restore-code')">
+    <!-- 10. REQUEST ADMIN SYNC NOTIFICATION MODAL -->
+    <div id="modal-request-sync" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-request-sync')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🔑 Khôi phục dữ liệu từ Google Sheet</h3>
-          <button type="button" class="modal-close-btn" onclick="closeModal('modal-restore-code')">✕</button>
+          <h3 class="modal-title">📩 Yêu cầu Admin đồng bộ dữ liệu</h3>
+          <button type="button" class="modal-close-btn" onclick="closeModal('modal-request-sync')">✕</button>
         </div>
-        <div style="font-size:12.5px; color:var(--slate-700); line-height:1.5; margin-bottom:10px;">
-          Mở bảng <b>Google Sheet</b> → sao chép ô <b>Nội dung chi tiết</b> mới nhất của người dùng (có chứa đoạn <code>NOMONEY_RESTORE::{...}</code>) rồi dán vào khung bên dưới để lấy lại toàn bộ ví, số dư và lịch sử thu chi:
+        <div style="padding:10px 12px; border-radius:14px; background:var(--teal-50); border:1px solid var(--teal-100); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--teal-800); text-transform:uppercase;">Mã máy của bạn</div>
+            <div id="req-sync-uid-display" style="font-size:16px; font-weight:900; color:var(--slate-900); letter-spacing:0.5px;">NM-XXXXXX</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã</button>
         </div>
-        <div style="margin-bottom:8px;">
-          <button type="button" class="btn btn-sm btn-blue" onclick="pasteRestoreCodeFromClipboard()">📋 Dán tự động từ bộ nhớ tạm</button>
+        <div style="font-size:12.5px; color:var(--slate-600); line-height:1.5; margin-bottom:10px;">
+          Thông báo sẽ được gửi trực tiếp lên trang quản trị của Admin. Sau khi Admin duyệt khôi phục, bạn chỉ cần mở lại app là dữ liệu sẽ tự động đồng bộ về máy.
         </div>
         <div class="form-group">
-          <textarea id="restore-code-input" class="form-textarea" rows="4" placeholder="Dán nội dung từ Google Sheet hoặc mã NOMONEY_RESTORE::{...} vào đây..."></textarea>
+          <label class="form-label">Lời nhắn / Tên ví cũ (nếu mới cài lại app)</label>
+          <textarea id="req-sync-note-input" class="form-textarea" rows="3" placeholder="Ví dụ: Em mới cập nhật lại app, nhờ Admin đồng bộ lại giúp dữ liệu cũ..."></textarea>
         </div>
         <div class="modal-thumb-bar">
-          <button type="button" class="btn btn-soft" onclick="closeModal('modal-restore-code')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyRestoreCode()">✅ Khôi phục tài khoản ngay</button>
+          <button type="button" class="btn btn-soft" onclick="closeModal('modal-request-sync')">Đóng</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitSyncRequestToAdmin()">🚀 Gửi thông báo cho Admin</button>
         </div>
       </div>
     </div>
@@ -2238,7 +2242,7 @@
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v4.1';
+      const APP_VERSION = 'v4.3';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -2254,9 +2258,23 @@
         tools: 'Tiện ích'
       };
 
+      function readCookieUID() {
+        try {
+          const m = document.cookie.match(/(?:^|;\s*)nomoney_uid=(NM-[A-Z0-9]{6})/);
+          return m ? m[1] : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function persistDeviceUID(uid) {
+        try { localStorage.setItem(DEVICE_UID_KEY, uid); } catch (e) {}
+        try { document.cookie = 'nomoney_uid=' + uid + '; max-age=315360000; path=/; SameSite=Lax'; } catch (e) {}
+      }
+
       function getOrCreateDeviceUID() {
         try {
-          let uid = localStorage.getItem(DEVICE_UID_KEY);
+          let uid = localStorage.getItem(DEVICE_UID_KEY) || readCookieUID();
           if (!uid || !/^NM-[A-Z0-9]{6}$/.test(uid)) {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             let code = '';
@@ -2264,55 +2282,57 @@
               code += chars.charAt(Math.floor(Math.random() * chars.length));
             }
             uid = 'NM-' + code;
-            localStorage.setItem(DEVICE_UID_KEY, uid);
           }
+          persistDeviceUID(uid);
           return uid;
         } catch (e) {
           return 'NM-LOCAL1';
         }
       }
 
-      const DEVICE_UID = getOrCreateDeviceUID();
+      let DEVICE_UID = getOrCreateDeviceUID();
 
       function getDeviceSummary() {
-        const ua = navigator.userAgent || '';
-        let os = 'Web';
-        if (/Android/i.test(ua)) os = 'Android';
-        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
-        else if (/Windows/i.test(ua)) os = 'Windows';
-        else if (/Mac/i.test(ua)) os = 'macOS';
+        try {
+          const ua = navigator.userAgent || '';
+          let os = 'Web';
+          if (/Android/i.test(ua)) os = 'Android';
+          else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+          else if (/Windows/i.test(ua)) os = 'Windows';
+          else if (/Mac/i.test(ua)) os = 'macOS';
 
-        let browser = 'Browser';
-        if (/wv|WebView/i.test(ua)) browser = 'APK/WebView';
-        else if (/Edg/i.test(ua)) browser = 'Edge';
-        else if (/Chrome/i.test(ua)) browser = 'Chrome';
-        else if (/Safari/i.test(ua)) browser = 'Safari';
+          let browser = 'App';
+          if (/wv\)/i.test(ua) || /Version\/[\d.]+.*Chrome/i.test(ua)) browser = 'APK WebView';
+          else if (/Edg/i.test(ua)) browser = 'Edge';
+          else if (/Chrome/i.test(ua)) browser = 'Chrome';
+          else if (/Safari/i.test(ua)) browser = 'Safari';
 
-        return os + ' · ' + browser + ' (' + DEVICE_UID + ')';
+          return os + ' · ' + browser + ' (' + DEVICE_UID + ')';
+        } catch (e) {
+          return 'Device (' + DEVICE_UID + ')';
+        }
       }
 
       const DENOMINATIONS = [
-        { val: 500000, label: '500.000đ', color: 'linear-gradient(135deg, #0284c7, #0369a1)' },
-        { val: 200000, label: '200.000đ', color: 'linear-gradient(135deg, #d97706, #b45309)' },
-        { val: 100000, label: '100.000đ', color: 'linear-gradient(135deg, #059669, #047857)' },
-        { val: 50000, label: '50.000đ', color: 'linear-gradient(135deg, #e11d48, #be123c)' },
-        { val: 20000, label: '20.000đ', color: 'linear-gradient(135deg, #2563eb, #1d4ed8)' },
-        { val: 10000, label: '10.000đ', color: 'linear-gradient(135deg, #ca8a04, #a16207)' },
-        { val: 5000, label: '5.000đ', color: 'linear-gradient(135deg, #4f46e5, #4338ca)' },
-        { val: 2000, label: '2.000đ', color: 'linear-gradient(135deg, #475569, #334155)' },
-        { val: 1000, label: '1.000đ', color: 'linear-gradient(135deg, #64748b, #475569)' }
+        { val: 500000, label: '500.000đ', color: '#0284c7' },
+        { val: 200000, label: '200.000đ', color: '#b45309' },
+        { val: 100000, label: '100.000đ', color: '#047857' },
+        { val: 50000,  label: '50.000đ',  color: '#be123c' },
+        { val: 20000,  label: '20.000đ',  color: '#1d4ed8' },
+        { val: 10000,  label: '10.000đ',  color: '#a16207' },
+        { val: 5000,   label: '5.000đ',   color: '#4338ca' },
+        { val: 2000,   label: '2.000đ',   color: '#475569' },
+        { val: 1000,   label: '1.000đ',   color: '#64748b' }
       ];
 
       const EXPENSE_CATEGORIES = [
         'Ăn uống',
-        'Di chuyển',
+        'Di chuyển / Xăng xe',
         'Mua sắm',
         'Hóa đơn & Tiện ích',
-        'Giải trí',
+        'Giải trí & Cafe',
         'Sức khỏe',
-        'Giáo dục',
-        'Gia đình',
-        'Kiểm kê',
+        'Gia đình & Quà tặng',
         'Khác'
       ];
 
@@ -2497,7 +2517,8 @@
           hideBalances: false,
           geminiApiKey: '',
           lastCloudSyncAt: '',
-          lastCloudSyncHash: ''
+          lastCloudSyncHash: '',
+          appliedRemoteCmdIds: []
         };
 
         let primaryParsed = null;
@@ -3990,51 +4011,34 @@
         }, 2800);
       }
 
-      window.syncDataToGoogleSheet = async function (isManual, useBeacon) {
+      window.syncDataToGoogleSheet = async function (isManual, useBeacon, customTag) {
         const sig = computeDataSignature();
-        if (!isManual && sig === state.lastCloudSyncHash) return;
+        if (!isManual && !customTag && sig === state.lastCloudSyncHash) return;
 
         if (isManual) {
-          showToast('☁️ Đang gửi toàn bộ ví, số dư & mã khôi phục lên Google Sheet...');
+          showToast('☁️ Đang gửi mã sao lưu lên Google Sheet...');
         }
         try {
           const nowStr = formatDateVN(getTodayISO()) + ' ' + getNowTimeStr();
-          const walletLines = state.wallets.map(function (w) {
-            return '• ' + w.icon + ' ' + w.name + ': ' + formatCurrency(w.balance);
-          }).join('\n');
-          const recentLines = state.transactions.slice(0, 15).map(function (t) {
-            const w = getWalletById(t.walletId);
-            const sign = t.type === 'income' ? '+' : (t.type === 'expense' ? '-' : '');
-            return '• [' + formatDateVN(t.date) + ' ' + t.time + '] ' + (t.note || t.category) + ': ' + sign + formatCurrency(t.amount) + ' (' + (w ? w.name : 'Ví') + ')';
-          }).join('\n');
-
           let restoreCode = buildCompactRestorePayload(160);
           // Đảm bảo tổng độ dài ô Google Sheet luôn < 45.000 ký tự để không bao giờ bị cắt xén
           if (restoreCode.length > 42000) {
             restoreCode = buildCompactRestorePayload(60);
           }
 
-          const summaryContent =
-            '=== SAO LƯU TÀI KHOẢN NOMONEY (' + APP_VERSION + ') ===\n' +
-            'Mã máy: ' + DEVICE_UID + ' | Chủ ví: ' + state.owner.name + ' | Lúc: ' + nowStr + '\n' +
-            'TỔNG TÀI SẢN: ' + formatCurrency(getTotalAssets()) + '\n\n' +
-            'DANH SÁCH VÍ & SỐ DƯ:\n' + walletLines + '\n\n' +
-            (recentLines ? ('GIAO DỊCH GẦN ĐÂY:\n' + recentLines + '\n\n') : '') +
-            'MÃ KHÔI PHỤC (Dán vào app để lấy lại 100% số dư & sổ):\n' +
-            restoreCode;
+          // Chỉ gửi đúng chuỗi NOMONEY_RESTORE::{...} vào cột Nội dung chi tiết cho gọn, không lặp thông tin cột bên cạnh
+          const reportTag = customTag
+            ? customTag
+            : (isManual ? ('☁️ Sao lưu thủ công (' + APP_VERSION + ')') : ('🔄 Auto-Backup (' + APP_VERSION + ')'));
 
-          const reportTag = isManual
-            ? ('☁️ Sao lưu thủ công (' + APP_VERSION + ')')
-            : ('🔄 Auto-Backup (' + APP_VERSION + ')');
-
-          await sendPayloadToGoogleSheet(reportTag, summaryContent, useBeacon);
+          await sendPayloadToGoogleSheet(reportTag, restoreCode, useBeacon);
 
           state.lastCloudSyncAt = nowStr;
           state.lastCloudSyncHash = sig;
           saveState(true);
           updateCloudSyncStatusUI();
           if (isManual) {
-            showToast('✅ Đã lưu lên Google Sheet! Kiểm tra cột Nội dung chi tiết nhé.');
+            showToast('✅ Đã lưu mã khôi phục lên Google Sheet!');
           }
         } catch (e) {
           if (isManual) {
@@ -4044,188 +4048,160 @@
       };
 
       function updateCloudSyncStatusUI() {
-        const idBadge = document.getElementById('user-device-id-badge');
-        if (idBadge) idBadge.textContent = 'ID: ' + DEVICE_UID;
+        const badge = document.getElementById('user-device-id-badge');
+        if (badge) badge.textContent = 'ID: ' + DEVICE_UID;
 
-        const el = document.getElementById('cloud-sync-status-text');
-        if (el) {
-          if (state.lastCloudSyncAt) {
-            el.innerHTML = '✅ Đã tự động đồng bộ lên Google Sheet lúc <b>' + escapeHtml(state.lastCloudSyncAt) + '</b> (Tổng: <b>' + formatCurrency(getTotalAssets()) + '</b>).';
-          } else {
-            el.textContent = 'Tự động gửi danh sách ví, số dư & mã khôi phục lên Google Sheet mỗi khi có thay đổi.';
-          }
+        const statusEl = document.getElementById('cloud-sync-status-text');
+        if (statusEl) {
+          statusEl.textContent = state.lastCloudSyncAt
+            ? ('Đã sao lưu an toàn lúc ' + state.lastCloudSyncAt + ' · Mã máy ' + DEVICE_UID)
+            : 'Dữ liệu được sao lưu tự động. Nếu lỡ xóa app hoặc đổi máy, gửi yêu cầu kèm mã máy để Admin hỗ trợ đồng bộ lại.';
         }
 
         const vaultBox = document.getElementById('shadow-vault-box');
         if (vaultBox) {
-          try {
-            const rawV = localStorage.getItem(SHADOW_VAULT_KEY);
-            if (rawV) {
-              const v = JSON.parse(rawV);
-              vaultBox.innerHTML = '🛡️ <b>Két sắt cục bộ:</b> Đã khóa an toàn bản sao lưu lúc <b>' + escapeHtml(v.savedAt || '') +
-                '</b> (' + (v.walletCount || 1) + ' ví · Tổng <b>' + formatCurrency(v.totalAssets || 0) + '</b>).';
-            }
-          } catch (e) {}
+          vaultBox.textContent = '🛡️ Két sắt chống mất dữ liệu đang bảo vệ ' +
+            state.wallets.length + ' ví (' + formatCurrency(getTotalAssets()) + ') & ' +
+            state.transactions.length + ' giao dịch.';
         }
       }
 
-      window.copyRestoreCodeToClipboard = function () {
-        const code = buildCompactRestorePayload(160);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(function () {
-            showToast('📋 Đã sao chép mã khôi phục tài khoản!');
-          }).catch(function () {
-            fallbackCopyText(code);
-          });
-        } else {
-          fallbackCopyText(code);
+      window.copyDeviceUidToClipboard = function () {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = DEVICE_UID;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('📋 Đã sao chép mã máy: ' + DEVICE_UID);
+        } catch (e) {
+          showToast('Mã máy của bạn là: ' + DEVICE_UID);
         }
       };
 
-      function fallbackCopyText(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('📋 Đã sao chép mã khôi phục tài khoản!');
-        } catch (e) {
-          showToast('Không thể tự động chép, hãy dùng nút Lưu lên Sheet ngay.');
-        }
-        document.body.removeChild(ta);
-      }
+      window.openRequestSyncModal = function () {
+        const uidEl = document.getElementById('req-sync-uid-display');
+        if (uidEl) uidEl.textContent = DEVICE_UID;
+        const noteEl = document.getElementById('req-sync-note-input');
+        if (noteEl) noteEl.value = '';
+        openModal('modal-request-sync');
+      };
 
-      window.pasteRestoreCodeFromClipboard = async function () {
+      window.submitSyncRequestToAdmin = async function () {
+        const note = (document.getElementById('req-sync-note-input').value || '').trim();
+        showToast('📩 Đang gửi yêu cầu tới Admin...');
         try {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            const txt = await navigator.clipboard.readText();
-            if (txt && txt.trim()) {
-              document.getElementById('restore-code-input').value = txt.trim();
-              showToast('📋 Đã dán nội dung từ bộ nhớ tạm!');
+          const msgLines = [
+            'YÊU CẦU KHÔI PHỤC DỮ LIỆU TỪ MÁY ' + DEVICE_UID,
+            'Chủ ví hiện tại: ' + state.owner.name + ' (' + formatCurrency(getTotalAssets()) + ')',
+            note ? ('Lời nhắn: ' + note) : 'Lời nhắn: Nhờ Admin kiểm tra và đồng bộ lại dữ liệu giúp.'
+          ];
+          if (hasMeaningfulData(state)) {
+            msgLines.push(buildCompactRestorePayload(120));
+          }
+          await sendPayloadToGoogleSheet('🔔 YÊU CẦU KHÔI PHỤC', msgLines.join('\n'), false);
+          closeModal('modal-request-sync');
+          showToast('✅ Đã gửi thông báo yêu cầu đồng bộ tới Admin!');
+          checkRemoteRestoreFromCloud(false);
+        } catch (e) {
+          showToast('Không thể gửi yêu cầu lúc này, hãy kiểm tra mạng!');
+        }
+      };
+
+      window.checkRemoteRestoreFromCloud = async function (isManual) {
+        if (isManual) showToast('🔄 Đang kiểm tra lệnh khôi phục từ Admin...');
+        try {
+          const url = FEEDBACK_WEBHOOK_URL + '?action=pull_restore&uid=' + encodeURIComponent(DEVICE_UID) + '&t=' + Date.now();
+          const resp = await fetch(url, { method: 'GET' });
+          if (!resp.ok) {
+            if (isManual) showToast('Không kết nối được máy chủ đồng bộ.');
+            return;
+          }
+          const data = await resp.json();
+          if (data && data.ok && data.restorePayload) {
+            const cmdId = String(data.commandId || '');
+            if (!Array.isArray(state.appliedRemoteCmdIds)) state.appliedRemoteCmdIds = [];
+            if (cmdId && state.appliedRemoteCmdIds.indexOf(cmdId) !== -1) {
+              if (isManual) showToast('Tài khoản của bạn đã ở bản khôi phục mới nhất.');
+              return;
+            }
+            const raw = String(data.restorePayload);
+            const idx = raw.indexOf('NOMONEY_RESTORE::');
+            const parsed = JSON.parse(idx !== -1 ? raw.slice(idx + 17) : raw);
+            const restored = parseRawStateObject(parsed, state);
+            if (restored && restored.wallets && restored.wallets.length > 0) {
+              const snapBefore = pushUndoSnapshot('Đồng bộ khôi phục từ Admin');
+              const photoMap = {};
+              state.transactions.forEach(function (t) {
+                if (t.photo) photoMap[t.id] = t.photo;
+              });
+              restored.transactions.forEach(function (t) {
+                if (!t.photo && photoMap[t.id]) t.photo = photoMap[t.id];
+              });
+              state.owner = restored.owner;
+              state.wallets = restored.wallets;
+              state.transactions = restored.transactions;
+              if (cmdId) state.appliedRemoteCmdIds.push(cmdId);
+              recordAuditLog('restore', 'KHÔI PHỤC TỪ ADMIN', 'Nhận dữ liệu từ xa (' + formatCurrency(getTotalAssets()) + ')', [], snapBefore);
+              saveState(true);
+              renderAll();
+              showToast('🔄 Đã khôi phục dữ liệu từ Admin!', true);
               return;
             }
           }
-        } catch (e) {}
-        showToast('Hãy chạm giữ vào ô bên dưới rồi chọn Dán (Paste).');
-      };
-
-      window.openRestoreCodeModal = function () {
-        document.getElementById('restore-code-input').value = '';
-        openModal('modal-restore-code');
-      };
-
-      window.applyRestoreCode = function () {
-        const raw = (document.getElementById('restore-code-input').value || '').trim();
-        if (!raw) {
-          showToast('Vui lòng dán nội dung từ Google Sheet hoặc mã khôi phục vào ô!');
-          return;
+          if (isManual) showToast('Chưa có lệnh khôi phục mới nào từ Admin.');
+        } catch (e) {
+          if (isManual) showToast('Chưa thể kiểm tra đồng bộ lúc này.');
         }
+      };
+
+      // =====================================================================
+      // 11. XUẤT / NHẬP JSON, SỔ ĐỐI CHIẾU, BÁO LỖI & GEMINI API KEY
+      // =====================================================================
+      window.exportBackupJSON = function () {
         try {
-          let jsonText = raw;
-          const markerIdx = raw.indexOf('NOMONEY_RESTORE::');
-          if (markerIdx !== -1) {
-            jsonText = raw.slice(markerIdx + 'NOMONEY_RESTORE::'.length).trim();
-          }
-          const parsed = JSON.parse(jsonText);
-          if (!parsed || !Array.isArray(parsed.wallets) || parsed.wallets.length === 0) {
-            showToast('Mã khôi phục không hợp lệ hoặc bị thiếu ký tự!');
-            return;
-          }
-
-          const snapBefore = pushUndoSnapshot('Khôi phục dữ liệu từ Google Sheet');
-          const photoMap = {};
-          state.transactions.forEach(function (t) {
-            if (t.photo) photoMap[t.id] = t.photo;
-          });
-
-          if (parsed.owner && parsed.owner.name) {
-            state.owner = {
-              name: String(parsed.owner.name),
-              motto: String(parsed.owner.motto || state.owner.motto)
-            };
-          }
-          state.wallets = parsed.wallets.map(function (w, idx) {
-            return {
-              id: w.id || ('w_' + idx + '_' + Date.now()),
-              name: String(w.name || 'Ví'),
-              icon: String(w.icon || '💵'),
-              balance: Number(w.balance) || 0,
-              isDefault: Boolean(w.isDefault)
-            };
-          });
-          if (!state.wallets.some(function (w) { return w.isDefault; }) && state.wallets[0]) {
-            state.wallets[0].isDefault = true;
-          }
-
-          if (Array.isArray(parsed.transactions)) {
-            state.transactions = parsed.transactions.map(function (t, i) {
-              return {
-                id: t.id || ('tx_' + i + '_' + Date.now()),
-                type: t.type || 'expense',
-                amount: Math.max(0, Number(t.amount) || 0),
-                walletId: t.walletId || state.wallets[0].id,
-                toWalletId: t.toWalletId || '',
-                category: String(t.category || 'Khác'),
-                note: String(t.note || ''),
-                date: normalizeDateISO(t.date),
-                time: String(t.time || '12:00'),
-                photo: photoMap[t.id] || String(t.photo || ''),
-                hideFromStats: Boolean(t.hideFromStats)
-              };
-            });
-          }
-
-          recordAuditLog('restore', 'KHÔI PHỤC TỪ GOOGLE SHEET', 'Khôi phục ' + state.wallets.length + ' ví · Tổng ' + formatCurrency(getTotalAssets()), [], snapBefore);
-          saveState(true);
-          renderAll();
-          closeModal('modal-restore-code');
-          showToast('✅ Đã khôi phục toàn bộ ví & số dư thành công!', { allowUndo: true });
-        } catch (err) {
-          showToast('Không đọc được mã khôi phục, hãy kiểm tra lại đoạn đã sao chép!');
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'NoMoney_Backup_' + getTodayISO() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('⬇️ Đã xuất tệp sao lưu .json!');
+        } catch (e) {
+          showToast('Không thể xuất tệp trên trình duyệt này.');
         }
       };
 
-      function updateAiStatusUI() {
-        const hasKey = Boolean((state.geminiApiKey || '').trim());
-        const toolsChip = document.getElementById('tools-ai-status-chip');
-        const keyInput = document.getElementById('gemini-api-key-input');
-
-        if (toolsChip) {
-          toolsChip.textContent = hasKey ? '✨ AI đã mở khóa' : '🔒 AI đang khóa';
-          toolsChip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
-        }
-        if (keyInput && hasKey && !keyInput.value) {
-          keyInput.value = state.geminiApiKey;
-        }
-      }
-
-      window.saveGeminiApiKey = function () {
-        const val = (document.getElementById('gemini-api-key-input').value || '').trim();
-        state.geminiApiKey = val;
-        saveState();
-        updateAiStatusUI();
-        showToast(val ? '✨ Đã lưu API Key & mở khóa Gemini AI!' : 'Đã xóa API Key.');
-      };
-
-      window.openAiGuideModal = function () {
-        document.getElementById('guide-api-key-input').value = state.geminiApiKey || '';
-        openModal('modal-ai-guide');
-      };
-
-      window.saveApiKeyFromGuide = function () {
-        const val = (document.getElementById('guide-api-key-input').value || '').trim();
-        if (!val) {
-          showToast('Hãy dán mã API Key bắt đầu bằng AIzaSy... vào ô!');
-          return;
-        }
-        state.geminiApiKey = val;
-        saveState();
-        updateAiStatusUI();
-        closeModal('modal-ai-guide');
-        showToast('✨ Đã mở khóa Gemini AI thành công!');
+      window.importBackupJSON = function (e) {
+        const file = e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const restored = parseRawStateObject(parsed, state);
+            if (!restored) {
+              showToast('Tệp sao lưu không hợp lệ!');
+              return;
+            }
+            const snapBefore = pushUndoSnapshot('Nhập tệp sao lưu .json');
+            state = restored;
+            recordAuditLog('restore', 'NHẬP TỆP SAO LƯU JSON', 'Khôi phục từ tệp ' + file.name, [], snapBefore);
+            saveState();
+            renderAll();
+            showToast('✅ Đã nhập dữ liệu từ tệp thành công!', true);
+          } catch (err) {
+            showToast('Lỗi đọc tệp sao lưu JSON!');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
       };
 
       window.openAuditModal = function () {
@@ -4238,17 +4214,17 @@
             const detailsHtml = (log.details || []).map(function (d) {
               return '<div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">• ' + escapeHtml(d) + '</div>';
             }).join('');
-            const restoreBtnHtml = log.snapshotBefore
-              ? '<div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-soft" style="padding:4px 9px; font-size:11px; color:#92400e; background:#fef3c7;" onclick="restoreFromAuditLog(\'' + log.id + '\')">↩️ Khôi phục về trước bước này</button></div>'
+            const restoreBtn = log.snapshotBefore
+              ? '<button type="button" class="btn btn-sm btn-soft" style="margin-top:6px;" onclick="restoreFromAuditLog(\'' + log.id + '\')">↩️ Khôi phục về trước bước này</button>'
               : '';
-            return '<div style="background:rgba(255,255,255,0.72); border:1px solid rgba(255,255,255,0.9); border-radius:14px; padding:10px;">' +
+            return '<div style="padding:10px; border-radius:14px; background:rgba(255,255,255,0.75); border:1px solid rgba(203,213,225,0.7);">' +
               '<div style="display:flex; justify-content:space-between; gap:6px; font-size:11px; color:var(--slate-500);">' +
                 '<span style="font-weight:800; color:var(--teal-800);">' + escapeHtml(log.title) + '</span>' +
                 '<span>' + escapeHtml(log.at) + '</span>' +
               '</div>' +
               '<div style="font-size:13px; font-weight:800; color:var(--slate-900); margin-top:3px;">' + escapeHtml(log.summary) + '</div>' +
               detailsHtml +
-              restoreBtnHtml +
+              restoreBtn +
             '</div>';
           }).join('');
         }
@@ -4256,95 +4232,107 @@
       };
 
       window.exportAuditTxt = function () {
-        const lines = ['=== SỔ ĐỐI CHIẾU THAO TÁC NOMONEY (' + APP_VERSION + ') ===', ''];
-        (state.auditLogs || []).forEach(function (log) {
-          lines.push('[' + log.at + '] ' + log.title + ': ' + log.summary);
-          (log.details || []).forEach(function (d) { lines.push('   - ' + d); });
-        });
-        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        if (!state.auditLogs || state.auditLogs.length === 0) {
+          showToast('Chưa có dữ liệu đối chiếu để xuất.');
+          return;
+        }
+        const lines = state.auditLogs.map(function (l) {
+          return '[' + l.at + '] ' + l.title + ' - ' + l.summary + (l.details && l.details.length ? (' | ' + l.details.join('; ')) : '');
+        }).join('\n');
+        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = 'NoMoney_DoiChieu_' + getTodayISO() + '.txt';
+        document.body.appendChild(a);
         a.click();
-        showToast('Đã tải xuống tệp đối chiếu .txt!');
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('⬇️ Đã xuất tệp đối chiếu .txt!');
       };
 
       window.sendAuditToSheet = async function () {
         if (!state.auditLogs || state.auditLogs.length === 0) {
-          showToast('Chưa có dữ liệu đối chiếu để gửi!');
+          showToast('Chưa có lịch sử đối chiếu để gửi.');
           return;
         }
-        showToast('☁️ Đang gửi sổ đối chiếu lên Google Sheet...');
+        showToast('☁️ Đang gửi lịch sử đối chiếu lên Sheet...');
+        const summary = state.auditLogs.slice(0, 25).map(function (l) {
+          return '[' + l.at + '] ' + l.title + ': ' + l.summary;
+        }).join('\n');
         try {
-          const text = state.auditLogs.slice(0, 30).map(function (l) {
-            return '[' + l.at + '] ' + l.title + ': ' + l.summary;
-          }).join('\n');
-          await sendPayloadToGoogleSheet('📜 Sổ đối chiếu (' + APP_VERSION + ')', text, false);
+          await sendPayloadToGoogleSheet('📜 Sổ đối chiếu (' + APP_VERSION + ')', summary, false);
           showToast('✅ Đã gửi sổ đối chiếu lên Google Sheet!');
         } catch (e) {
-          showToast('Không thể kết nối mạng lúc này.');
+          showToast('Không thể gửi lên Google Sheet lúc này.');
         }
-      };
-
-      window.exportBackupJSON = function () {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'NoMoney_Backup_' + getTodayISO() + '.json';
-        a.click();
-        showToast('Đã xuất file sao lưu dữ liệu!');
-      };
-
-      window.importBackupJSON = function (e) {
-        const file = e.target && e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!parsed || !Array.isArray(parsed.wallets)) {
-              showToast('File sao lưu không hợp lệ!');
-              return;
-            }
-            const snapBefore = pushUndoSnapshot('Khôi phục file sao lưu');
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-            state = loadState();
-            recordAuditLog('restore', 'KHÔI PHỤC DỮ LIỆU', 'Khôi phục từ file ' + file.name, [], snapBefore);
-            saveState();
-            renderAll();
-            showToast('✅ Đã khôi phục dữ liệu!', true);
-          } catch (err) {
-            showToast('Lỗi đọc file JSON!');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
       };
 
       window.openFeedbackModal = function () {
-        document.getElementById('fb-content-input').value = '';
+        const input = document.getElementById('fb-content-input');
+        if (input) input.value = '';
         openModal('modal-feedback');
       };
 
       window.submitFeedback = async function () {
-        const type = document.getElementById('fb-type-select').value;
+        const fbType = document.getElementById('fb-type-select').value;
         const content = (document.getElementById('fb-content-input').value || '').trim();
         if (!content) {
-          showToast('Vui lòng nhập nội dung ghi chú trước khi gửi!');
+          showToast('Vui lòng nhập nội dung trước khi gửi!');
           return;
         }
-        showToast('📤 Đang gửi ghi chú về Google Sheets...');
+        showToast('📤 Đang gửi thông báo lên trang Admin...');
         try {
-          await sendPayloadToGoogleSheet(type + ' (' + APP_VERSION + ')', content, false);
+          await sendPayloadToGoogleSheet(fbType, content, false);
           closeModal('modal-feedback');
-          showToast('✅ Đã gửi ghi chú thành công!');
+          showToast('✅ Đã gửi thông báo thẳng lên trang Admin!');
         } catch (e) {
-          showToast('Không có kết nối mạng, vui lòng thử lại sau.');
+          showToast('Gửi thất bại, kiểm tra kết nối mạng nhé!');
         }
       };
 
+      function updateAiStatusUI() {
+        const hasKey = Boolean((state.geminiApiKey || '').trim());
+        const chip = document.getElementById('tools-ai-status-chip');
+        if (chip) {
+          chip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
+          chip.textContent = hasKey ? '✅ AI đã mở khóa' : '🔒 AI đang khóa';
+        }
+        const keyInput = document.getElementById('gemini-api-key-input');
+        if (keyInput && hasKey && !keyInput.value) {
+          keyInput.value = state.geminiApiKey;
+        }
+      }
+
+      window.saveGeminiApiKey = function () {
+        const val = (document.getElementById('gemini-api-key-input').value || '').trim();
+        state.geminiApiKey = val;
+        saveState(true);
+        updateAiStatusUI();
+        showToast(val ? '✨ Đã lưu Gemini API Key!' : 'Đã xóa API Key.');
+      };
+
+      window.openAiGuideModal = function () {
+        const gInput = document.getElementById('guide-api-key-input');
+        if (gInput) gInput.value = state.geminiApiKey || '';
+        openModal('modal-ai-guide');
+      };
+
+      window.saveApiKeyFromGuide = function () {
+        const val = (document.getElementById('guide-api-key-input').value || '').trim();
+        if (!val) {
+          showToast('Hãy dán mã AIzaSy... vào ô trước!');
+          return;
+        }
+        state.geminiApiKey = val;
+        saveState(true);
+        updateAiStatusUI();
+        closeModal('modal-ai-guide');
+        showToast('✨ Đã mở khóa Gemini AI thành công!');
+      };
+
       // =====================================================================
-      // 11. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG & TỰ ĐỘNG BẢO VỆ DỮ LIỆU
+      // 12. KHỞI CHẠY ỨNG DỤNG & TỰ ĐỘNG ĐIỂM DANH / SAO LƯU AN TOÀN
       // =====================================================================
       function renderAll() {
         renderOverview();
@@ -4355,25 +4343,39 @@
         updateUndoButtonsUI();
       }
 
-      renderCashCounter();
       renderAll();
       checkIndexedDbRecoveryOnBoot();
-
       if (autoRecoveredFromShadow) {
-        showToast('🛡️ Đã tự động cứu dữ liệu từ Két sắt dự phòng!');
+        setTimeout(function () {
+          showToast('🛡️ Đã tự động khôi phục dữ liệu ví của bạn!');
+        }, 400);
       }
 
-      // Tự động gửi bản sao lưu lên Google Sheet ngay khi mở app (nếu có dữ liệu mới chưa đồng bộ)
       if (hasMeaningfulData(state)) {
         writeShadowVault(state);
-        setTimeout(function () {
-          syncDataToGoogleSheet(false);
-        }, 2200);
       }
 
-      // Khi người dùng thoát hoặc chuyển sang app khác, tự động đẩy nốt bản sao lưu nếu chưa gửi
+      setTimeout(function () {
+        checkRemoteRestoreFromCloud(false);
+        syncDataToGoogleSheet(false, false, '👋 Mở app (' + APP_VERSION + ')');
+      }, 1500);
+
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden' && hasMeaningfulData(state)) {
+        if (document.visibilityState === 'hidden') {
+          stopLocketStream();
+          if (hasMeaningfulData(state)) {
+            writeShadowVault(state);
+            syncDataToGoogleSheet(false, true);
+          }
+        } else if (document.visibilityState === 'visible') {
+          checkRemoteRestoreFromCloud(false);
+        }
+      });
+
+      window.addEventListener('pagehide', function () {
+        stopLocketStream();
+        if (hasMeaningfulData(state)) {
+          writeShadowVault(state);
           syncDataToGoogleSheet(false, true);
         }
       });
