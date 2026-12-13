@@ -90,7 +90,7 @@
       max-width: 100%;
       min-height: 100vh;
       overflow-x: clip;
-      padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
     }
 
     input, select, textarea, button {
@@ -495,6 +495,12 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       padding: 8px 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .hero-stat-box:active {
+      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .hero-stat-label {
@@ -603,6 +609,7 @@
       align-items: center;
       gap: 9px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .tx-icon, .tx-thumb {
@@ -1065,12 +1072,12 @@
     }
 
     .thumb-pill-btn {
-      height: 40px;
+      height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--slate-200);
       background: var(--white);
       color: var(--slate-800);
-      padding: 0 12px;
+      padding: 0 13px;
       font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
@@ -1098,9 +1105,9 @@
     }
 
     .thumb-mic-orb {
-      height: 46px;
-      min-width: 98px;
-      padding: 0 14px;
+      height: 48px;
+      min-width: 106px;
+      padding: 0 15px;
       border-radius: 999px;
       border: 2px solid var(--white);
       background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-600) 100%);
@@ -1110,43 +1117,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(15, 118, 110, 0.3);
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-    }
-    .thumb-pill-btn:active {
-      transform: scale(0.94);
-    }
-    .thumb-pill-btn.manual {
-      background: var(--white);
-      color: var(--teal-800);
-      border-color: #99f6e4;
-    }
-    .thumb-pill-btn.camera {
-      background: var(--slate-900);
-      color: var(--white);
-      border-color: var(--slate-900);
-    }
-
-    .thumb-mic-orb {
-      height: 54px;
-      min-width: 112px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 2.5px solid var(--white);
-      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-600) 100%);
-      color: var(--white);
-      font-size: 13.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.34);
+      box-shadow: 0 5px 16px rgba(15, 118, 110, 0.32);
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -1957,7 +1930,7 @@
           <div class="brand-group">
             <div class="brand-icon" aria-hidden="true">👛</div>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Bấm để tải lại phiên bản mới nhất" onclick="forceReloadLatestVersion()">v3.6</span>
+            <span id="header-version-pill" class="version-pill" title="Bấm để tải lại phiên bản mới nhất" onclick="forceReloadLatestVersion()">v3.7</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Bấm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div class="header-actions">
@@ -1998,11 +1971,11 @@
           <div id="ov-total-balance" class="hero-amount tabular">0 đ</div>
           <div id="ov-tagline" class="hero-tagline" onclick="shuffleMoodQuote()">💬 Đếm đi đếm lại... vẫn no money!</div>
           <div class="hero-stats">
-            <div class="hero-stat-box">
+            <div class="hero-stat-box" title="Bấm để xem chi tiết các khoản thu tháng này" onclick="openMonthFilteredLedger('income')">
               <div class="hero-stat-label">↓ Thu tháng này</div>
               <div id="ov-month-income" class="hero-stat-val tabular">+0 đ</div>
             </div>
-            <div class="hero-stat-box">
+            <div class="hero-stat-box" title="Bấm để xem chi tiết các khoản chi tháng này" onclick="openMonthFilteredLedger('expense')">
               <div class="hero-stat-label">↑ Chi tháng này</div>
               <div id="ov-month-expense" class="hero-stat-val tabular">-0 đ</div>
             </div>
@@ -2216,7 +2189,7 @@
         <!-- VERSION & FORCE UPDATE -->
         <div class="card" style="padding: 13px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <div>
-            <div style="font-size:13.5px; font-weight:800; color:var(--slate-900);">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.6</span></div>
+            <div style="font-size:13.5px; font-weight:800; color:var(--slate-900);">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.7</span></div>
             <div style="font-size:11.5px; color:var(--slate-500);">Xóa cache trình duyệt & tải bản mới (giữ nguyên dữ liệu)</div>
           </div>
           <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -2785,6 +2758,77 @@
       </div>
     </div>
 
+    <!-- =======================================================================
+         MODAL 11: CHI TIẾT & CHỈNH SỬA GIAO DỊCH ĐÃ LƯU
+         ======================================================================= -->
+    <div id="edit-tx-modal" class="modal-backdrop hidden" onclick="if (event.target === this) closeEditTxModal()">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 class="modal-title">✏️ Chi tiết & Sửa giao dịch</h3>
+          <button type="button" class="modal-close" onclick="closeEditTxModal()">✕</button>
+        </div>
+
+        <form onsubmit="handleSaveEditTx(event)">
+          <input type="hidden" id="etx-id" value="" />
+          <input type="hidden" id="etx-type" value="expense" />
+
+          <div id="etx-type-tabs" class="seg-tabs">
+            <button type="button" id="etx-type-expense" class="seg-btn active-expense" onclick="setEditTxType('expense')">↑ Chi tiêu</button>
+            <button type="button" id="etx-type-income" class="seg-btn" onclick="setEditTxType('income')">↓ Thu nhập</button>
+          </div>
+
+          <div id="etx-media-preview" class="hidden" style="margin-bottom:12px;"></div>
+
+          <div class="form-group">
+            <label for="etx-amount" class="form-label">Số tiền (đ)</label>
+            <input type="text" id="etx-amount" inputmode="numeric" class="form-input tabular" style="font-weight: 900; font-size: 21px;" placeholder="0" oninput="formatMoneyInput(this)" />
+          </div>
+
+          <div class="form-group">
+            <label for="etx-wallet" class="form-label" id="etx-wallet-label">Ví giao dịch</label>
+            <select id="etx-wallet" class="form-select"></select>
+          </div>
+
+          <div id="etx-to-wallet-group" class="form-group hidden">
+            <label for="etx-to-wallet" class="form-label">Đến ví</label>
+            <select id="etx-to-wallet" class="form-select"></select>
+          </div>
+
+          <div id="etx-cat-group" class="form-group">
+            <span class="form-label">Danh mục</span>
+            <div id="etx-cat-grid" class="cat-grid"></div>
+            <input type="hidden" id="etx-category" value="Ăn uống" />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px;" class="form-group">
+            <div>
+              <label for="etx-date" class="form-label">Ngày</label>
+              <input type="date" id="etx-date" class="form-input" required />
+            </div>
+            <div>
+              <label for="etx-time" class="form-label">Giờ</label>
+              <input type="time" id="etx-time" class="form-input" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="etx-note" class="form-label">Ghi chú</label>
+            <input type="text" id="etx-note" class="form-input" placeholder="Nhập ghi chú giao dịch..." />
+          </div>
+
+          <label class="toggle-box" for="etx-hide-stats">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:var(--slate-900);">👁️ Ẩn khỏi thống kê Thu/Chi</div>
+              <div style="font-size:11px; color:var(--slate-600);">Chỉ cộng/trừ số dư ví, không tính vào báo cáo</div>
+            </div>
+            <input type="checkbox" id="etx-hide-stats" />
+          </label>
+
+          <button type="submit" id="etx-submit-btn" class="btn btn-full btn-primary">💾 Lưu thay đổi</button>
+        </form>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -2813,7 +2857,7 @@
       // =======================================================================
       // 2. CONSTANTS, DENOMINATIONS & DYNAMIC MOOD QUOTES
       // =======================================================================
-      const APP_VERSION = 'v3.6';
+      const APP_VERSION = 'v3.7';
       const STORAGE_KEY = 'nomoney_v3_data';
       const FEEDBACK_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby4gB7bQoB3JHQGWYky2WE7xgZ-aPtoxPpa104LWNmC6mPbueG0m_VQXU29RTFbWm2fTw/exec';
 
@@ -3302,6 +3346,19 @@
         else if (tabName === 'settings') renderSettings();
       };
 
+      window.openMonthFilteredLedger = function (filterType) {
+        const now = new Date();
+        calYear = now.getFullYear();
+        calMonth = now.getMonth();
+        selectedCalDate = '';
+        ledgerFilter = filterType || 'visible';
+        ['visible', 'diary', 'expense', 'income', 'hidden'].forEach(function (f) {
+          const pill = document.getElementById('fpill-' + f);
+          if (pill) pill.classList.toggle('active', f === ledgerFilter);
+        });
+        window.switchTab('ledger');
+      };
+
       // =======================================================================
       // 7. OVERVIEW TAB, WALLETS, OWNER & TRANSFERS
       // =======================================================================
@@ -3335,7 +3392,7 @@
 
         const titleText = tx.note || (isTr ? 'Chuyển tiền giữa ví' : tx.category);
         const leftVisual = tx.photo
-          ? '<img src="' + tx.photo + '" alt="Ảnh" class="tx-thumb" onclick="openPhotoModal(\'' + tx.id + '\')" />'
+          ? '<img src="' + tx.photo + '" alt="Ảnh" class="tx-thumb" onclick="event.stopPropagation(); openPhotoModal(\'' + tx.id + '\')" />'
           : '<div class="tx-icon">' + (isTr ? '⇄' : getCategoryIcon(tx.category)) + '</div>';
 
         const audioRow = tx.audio
@@ -3345,7 +3402,7 @@
         return (
           '<div class="tx-item' + (tx.hideFromStats ? ' is-hidden-tx' : '') + '">' +
             '<div style="flex:1; min-width:0;">' +
-              '<div class="tx-left">' +
+              '<div class="tx-left" title="Chạm để xem chi tiết hoặc sửa giao dịch" onclick="openEditTxModal(\'' + tx.id + '\')">' +
                 leftVisual +
                 '<div class="tx-info">' +
                   '<div class="tx-title">' + escapeHtml(titleText) + '</div>' +
@@ -3359,7 +3416,7 @@
               audioRow +
             '</div>' +
             '<div class="tx-right">' +
-              '<span class="tx-amount tabular ' + amtClass + '">' + escapeHtml(amtText) + '</span>' +
+              '<span class="tx-amount tabular ' + amtClass + '" style="cursor:pointer;" onclick="openEditTxModal(\'' + tx.id + '\')">' + escapeHtml(amtText) + '</span>' +
               '<button type="button" class="icon-btn' + (tx.hideFromStats ? ' hidden-active' : '') + '" title="' + (tx.hideFromStats ? 'Hiện lại thống kê' : 'Ẩn khỏi thống kê') + '" onclick="toggleTxHidden(\'' + tx.id + '\')">' + (tx.hideFromStats ? '🙈' : '👁️') + '</button>' +
               '<button type="button" class="icon-btn del" title="Xóa giao dịch" onclick="deleteTransaction(\'' + tx.id + '\')">🗑️</button>' +
             '</div>' +
@@ -3826,6 +3883,12 @@
             return '<button type="button" class="cat-btn" data-cat="' + c.name + '" onclick="selectCameraCategory(\'' + c.name + '\')"><span>' + c.icon + '</span><span>' + c.name + '</span></button>';
           }).join('');
         }
+        const etxGrid = document.getElementById('etx-cat-grid');
+        if (etxGrid) {
+          etxGrid.innerHTML = CATEGORIES.map(function (c) {
+            return '<button type="button" class="cat-btn" data-cat="' + c.name + '" onclick="selectEditCategory(\'' + c.name + '\')"><span>' + c.icon + '</span><span>' + c.name + '</span></button>';
+          }).join('');
+        }
       }
 
       window.selectManualCategory = function (catName) {
@@ -3840,6 +3903,148 @@
         document.querySelectorAll('#ctx-cat-grid .cat-btn').forEach(function (el) {
           el.classList.toggle('active', el.getAttribute('data-cat') === catName);
         });
+      };
+
+      window.selectEditCategory = function (catName) {
+        document.getElementById('etx-category').value = catName;
+        document.querySelectorAll('#etx-cat-grid .cat-btn').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-cat') === catName);
+        });
+      };
+
+      window.setEditTxType = function (type) {
+        document.getElementById('etx-type').value = type;
+        document.getElementById('etx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
+        document.getElementById('etx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
+      };
+
+      window.openEditTxModal = function (txId) {
+        const tx = state.transactions.find(function (t) { return t.id === txId; });
+        if (!tx) return;
+
+        document.getElementById('etx-id').value = tx.id;
+        document.getElementById('etx-amount').value = tx.amount > 0 ? Math.round(tx.amount).toLocaleString('vi-VN') : '';
+        document.getElementById('etx-date').value = tx.date || getTodayISO();
+        document.getElementById('etx-time').value = tx.time || getNowTimeStr();
+        document.getElementById('etx-note').value = tx.note || '';
+        document.getElementById('etx-hide-stats').checked = Boolean(tx.hideFromStats);
+
+        const isTransfer = tx.type === 'transfer';
+        document.getElementById('etx-type-tabs').classList.toggle('hidden', isTransfer);
+        document.getElementById('etx-cat-group').classList.toggle('hidden', isTransfer);
+        document.getElementById('etx-to-wallet-group').classList.toggle('hidden', !isTransfer);
+        document.getElementById('etx-wallet-label').textContent = isTransfer ? 'Từ ví' : 'Ví giao dịch';
+
+        populateWalletOptions('etx-wallet');
+        document.getElementById('etx-wallet').value = tx.walletId;
+
+        if (isTransfer) {
+          document.getElementById('etx-type').value = 'transfer';
+          populateWalletOptions('etx-to-wallet', tx.walletId);
+          if (tx.toWalletId) document.getElementById('etx-to-wallet').value = tx.toWalletId;
+          document.getElementById('etx-wallet').onchange = function () {
+            populateWalletOptions('etx-to-wallet', this.value);
+          };
+        } else {
+          document.getElementById('etx-wallet').onchange = null;
+          window.setEditTxType(tx.type === 'income' ? 'income' : 'expense');
+          window.selectEditCategory(tx.category || 'Khác');
+        }
+
+        const mediaWrap = document.getElementById('etx-media-preview');
+        let mediaHtml = '';
+        if (tx.photo) {
+          mediaHtml += '<img src="' + tx.photo + '" alt="Ảnh giao dịch" style="width:100%; max-height:220px; object-fit:cover; border-radius:14px; border:1px solid var(--slate-200); cursor:pointer;" onclick="openPhotoModal(\'' + tx.id + '\')" />';
+        }
+        if (tx.audio) {
+          mediaHtml += '<audio class="audio-mini-player" controls src="' + tx.audio + '"></audio>';
+        }
+        if (mediaHtml) {
+          mediaWrap.innerHTML = mediaHtml;
+          mediaWrap.classList.remove('hidden');
+        } else {
+          mediaWrap.innerHTML = '';
+          mediaWrap.classList.add('hidden');
+        }
+
+        document.getElementById('edit-tx-modal').classList.remove('hidden');
+      };
+
+      window.closeEditTxModal = function () {
+        const mediaWrap = document.getElementById('etx-media-preview');
+        if (mediaWrap) mediaWrap.innerHTML = '';
+        document.getElementById('edit-tx-modal').classList.add('hidden');
+      };
+
+      window.handleSaveEditTx = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('etx-id').value;
+        const tx = state.transactions.find(function (t) { return t.id === id; });
+        if (!tx) return;
+
+        const isTransfer = tx.type === 'transfer';
+        const newAmount = parseFormattedMoney(document.getElementById('etx-amount').value);
+        const newWalletId = document.getElementById('etx-wallet').value;
+        const newToWalletId = isTransfer ? document.getElementById('etx-to-wallet').value : '';
+        const newType = isTransfer ? 'transfer' : (newAmount <= 0 && tx.photo ? 'memory' : (document.getElementById('etx-type').value || 'expense'));
+        const newCategory = isTransfer ? 'Chuyển ví' : (document.getElementById('etx-category').value || 'Khác');
+        const newDate = document.getElementById('etx-date').value || getTodayISO();
+        const newTime = document.getElementById('etx-time').value || getNowTimeStr();
+        const newNote = document.getElementById('etx-note').value.trim();
+        const newHide = document.getElementById('etx-hide-stats').checked;
+
+        if (isTransfer) {
+          if (newAmount <= 0) {
+            showToast('Số tiền chuyển phải lớn hơn 0!', 'warn');
+            return;
+          }
+          if (!newWalletId || !newToWalletId || newWalletId === newToWalletId) {
+            showToast('Ví nguồn và ví đích phải khác nhau!', 'warn');
+            return;
+          }
+        } else if (newAmount <= 0 && !tx.photo && !tx.audio) {
+          showToast('Vui lòng nhập số tiền lớn hơn 0!', 'warn');
+          return;
+        }
+
+        // 1. Hoàn tác số dư của giao dịch cũ
+        const oldW = getWalletById(tx.walletId);
+        if (oldW && tx.amount > 0) {
+          if (tx.type === 'income') oldW.balance -= tx.amount;
+          else if (tx.type === 'expense') oldW.balance += tx.amount;
+          else if (tx.type === 'transfer') {
+            oldW.balance += tx.amount;
+            const oldToW = getWalletById(tx.toWalletId);
+            if (oldToW) oldToW.balance -= tx.amount;
+          }
+        }
+
+        // 2. Cập nhật thông tin giao dịch & áp dụng số dư mới
+        tx.type = newType;
+        tx.amount = newAmount;
+        tx.walletId = newWalletId;
+        tx.toWalletId = newToWalletId;
+        tx.category = newCategory;
+        tx.date = newDate;
+        tx.time = newTime;
+        tx.note = newNote || newCategory;
+        tx.hideFromStats = newHide;
+
+        const targetW = getWalletById(newWalletId);
+        if (targetW && newAmount > 0) {
+          if (newType === 'income') targetW.balance += newAmount;
+          else if (newType === 'expense') targetW.balance -= newAmount;
+          else if (newType === 'transfer') {
+            targetW.balance -= newAmount;
+            const targetToW = getWalletById(newToWalletId);
+            if (targetToW) targetToW.balance += newAmount;
+          }
+        }
+
+        saveState();
+        renderAll();
+        window.closeEditTxModal();
+        showToast('Đã cập nhật giao dịch & cân đối lại số dư ví!');
       };
 
       window.formatMoneyInput = function (inputEl) {
@@ -4556,6 +4761,7 @@
           try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
         }
         dockHoldStartMs = Date.now();
+        diaryRecordedAudioDataUrl = '';
         const buf = document.getElementById('dock-live-transcript-buffer');
         if (buf) buf.value = '';
         const orb = document.getElementById('dock-hold-mic-orb');
@@ -4565,7 +4771,7 @@
           'dock-hold',
           'dock-live-transcript-buffer',
           null,
-          null,
+          'vd-audio-preview',
           'ĐANG NGHE NHẬT KÝ & THU CHI...',
           'Thả ngón tay ra để phân tích'
         );
