@@ -3026,15 +3026,20 @@
       };
 
       // =====================================================================
-      // 10. HỆ THỐNG GHI ÂM GIỌNG NÓI KHÔNG LẶP TOAST + POP-UP SÓNG ÂM + TIẾNG TƯNG
+      // 10. HỆ THỐNG GHI ÂM LỌC ỒN + GEMINI AI NGHE ÂM THANH TRỰC TIẾP
       // =====================================================================
       let isHoldingMic = false;
       let activeMicTarget = 'main'; // 'main' | 'camera' | 'diary'
       let activeRecognition = null;
       let activeMediaRecorder = null;
+      let activeAudioStream = null;
       let recordedChunks = [];
+      let recordedMimeType = 'audio/webm';
       let liveTranscriptBuffer = '';
       let micBlockedByUser = false;
+      let holdStartTimestamp = 0;
+      let waveAudioCtx = null;
+      let waveAnimFrame = null;
 
       function playChime(kind) {
         try {
@@ -3061,7 +3066,66 @@
         } catch (e) {}
       }
 
-      let holdStartTimestamp = 0;
+      function startLiveWaveMeter(stream) {
+        stopLiveWaveMeter();
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx || !stream) return;
+          const ctx = new AudioCtx();
+          waveAudioCtx = ctx;
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          const bars = document.querySelectorAll('#voice-live-popup .voice-wave-bar');
+
+          function tick() {
+            if (!isHoldingMic || !waveAudioCtx) return;
+            analyser.getByteFrequencyData(dataArr);
+            for (let i = 0; i < bars.length; i++) {
+              const val = dataArr[i + 1] || 0;
+              const h = Math.max(7, Math.min(32, Math.round(7 + (val / 255) * 26)));
+              bars[i].style.animation = 'none';
+              bars[i].style.height = h + 'px';
+            }
+            waveAnimFrame = requestAnimationFrame(tick);
+          }
+          tick();
+        } catch (e) {}
+      }
+
+      function stopLiveWaveMeter() {
+        if (waveAnimFrame) {
+          cancelAnimationFrame(waveAnimFrame);
+          waveAnimFrame = null;
+        }
+        if (waveAudioCtx) {
+          try { waveAudioCtx.close(); } catch (e) {}
+          waveAudioCtx = null;
+        }
+        const bars = document.querySelectorAll('#voice-live-popup .voice-wave-bar');
+        bars.forEach(function (b) {
+          b.style.animation = '';
+          b.style.height = '';
+        });
+      }
+
+      function pickSupportedAudioMime() {
+        if (typeof MediaRecorder === 'undefined') return '';
+        const candidates = [
+          'audio/webm;codecs=opus',
+          'audio/webm',
+          'audio/mp4',
+          'audio/ogg;codecs=opus'
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+            return candidates[i];
+          }
+        }
+        return '';
+      }
 
       async function beginHoldRecording(target, btnEl) {
         if (isHoldingMic) return;
@@ -3083,112 +3147,205 @@
         const liveTextEl = document.getElementById('voice-live-text');
         if (popupTitle) {
           popupTitle.textContent = target === 'camera'
-            ? 'ĐANG NGHE LỜI KỂ KỶ NIỆM...'
-            : 'ĐANG NGHE GIỌNG NÓI...';
+            ? 'ĐANG GHI ÂM LỜI KỂ KỶ NIỆM...'
+            : 'ĐANG GHI ÂM GIỌNG NÓI...';
         }
         if (liveTextEl) {
-          liveTextEl.textContent = 'Hãy nói tự nhiên (ví dụ: "Sáng đổ xăng 50k, trưa ăn cơm 35k")...';
+          liveTextEl.textContent = 'Đang thu âm lọc ồn... Hãy nói rõ ràng, thả tay ra khi nói xong.';
         }
         if (popup) popup.classList.add('active');
 
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRec) {
-          // Fallback: ghi âm bằng MediaRecorder nếu trình duyệt không hỗ trợ SpeechRecognition
-          try {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-              throw new Error('No mediaDevices');
+        // 1. Thu âm thực tế với bộ lọc tạp âm (noiseSuppression + autoGainControl)
+        let gotHardwareStream = false;
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+              }
+            });
+            if (!isHoldingMic) {
+              stream.getTracks().forEach(function (tr) { tr.stop(); });
+              return;
             }
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            activeMediaRecorder = new MediaRecorder(stream);
-            activeMediaRecorder.ondataavailable = function (ev) {
+            activeAudioStream = stream;
+            gotHardwareStream = true;
+            startLiveWaveMeter(stream);
+
+            const mime = pickSupportedAudioMime();
+            recordedMimeType = mime || 'audio/webm';
+            const recOpts = { audioBitsPerSecond: 24000 };
+            if (mime) recOpts.mimeType = mime;
+            const mr = new MediaRecorder(stream, recOpts);
+            activeMediaRecorder = mr;
+            mr.ondataavailable = function (ev) {
               if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
             };
-            activeMediaRecorder.onstop = function () {
-              stream.getTracks().forEach(function (tr) { tr.stop(); });
-              if (recordedChunks.length > 0) {
-                const blob = new Blob(recordedChunks, { type: 'audio/webm' });
-                const reader = new FileReader();
-                reader.onloadend = function () {
-                  if (activeMicTarget === 'camera') camAudioDataUrl = reader.result;
-                  else diaryAudioDataUrl = reader.result;
-                };
-                reader.readAsDataURL(blob);
-              }
-            };
-            activeMediaRecorder.start();
-            if (liveTextEl) {
-              liveTextEl.textContent = '🎙️ Đang thu âm giọng nói (máy không hỗ trợ chuyển chữ trực tiếp)...';
-            }
-          } catch (e) {
-            isHoldingMic = false;
-            if (btnEl) btnEl.classList.remove('recording');
-            if (popup) popup.classList.remove('active');
-            showToast('Không thể khởi động Micro, hãy thử lại.');
+            mr.start(250);
           }
-          return;
+        } catch (mediaErr) {
+          gotHardwareStream = false;
         }
 
-        try {
-          const rec = new SpeechRec();
-          activeRecognition = rec;
-          rec.lang = 'vi-VN';
-          rec.continuous = true;
-          rec.interimResults = true;
+        // 2. Chạy song song nhận diện giọng nói trực tiếp để hiện chữ tức thì & dự phòng offline
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            const rec = new SpeechRec();
+            activeRecognition = rec;
+            rec.lang = 'vi-VN';
+            rec.continuous = true;
+            rec.interimResults = true;
 
-          let committedText = '';
-          rec.onresult = function (event) {
-            let interimText = '';
-            for (let i = event.resultIndex; i < event.results.length; i++) {
-              const part = event.results[i][0] ? event.results[i][0].transcript : '';
-              if (event.results[i].isFinal) {
-                committedText += (committedText ? ' ' : '') + part.trim();
-              } else {
-                interimText += part;
+            const committedSegments = [];
+            rec.onresult = function (event) {
+              let interimText = '';
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                const part = event.results[i][0] ? event.results[i][0].transcript : '';
+                if (event.results[i].isFinal) {
+                  if (part.trim()) committedSegments.push(part.trim());
+                } else {
+                  interimText += part;
+                }
               }
-            }
-            liveTranscriptBuffer = (committedText + (interimText ? ' ' + interimText.trim() : '')).trim();
-            if (liveTextEl && liveTranscriptBuffer) {
-              liveTextEl.textContent = liveTranscriptBuffer;
-            }
-          };
+              const merged = (committedSegments.join(' ') + (interimText ? ' ' + interimText.trim() : '')).trim();
+              if (merged) {
+                liveTranscriptBuffer = merged;
+                if (liveTextEl) liveTextEl.textContent = liveTranscriptBuffer;
+              }
+            };
 
-          rec.onerror = function (event) {
-            const errCode = event && event.error;
-            if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+            rec.onerror = function (event) {
+              const errCode = event && event.error;
+              if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+                micBlockedByUser = true;
+                if (!gotHardwareStream) {
+                  isHoldingMic = false;
+                  if (btnEl) btnEl.classList.remove('recording');
+                  if (popup) popup.classList.remove('active');
+                  showToast('Không thể truy cập Micro, hãy kiểm tra quyền ứng dụng.');
+                }
+              }
+            };
+
+            rec.onend = function () {
+              if (isHoldingMic && !micBlockedByUser && activeRecognition === rec) {
+                try {
+                  rec.start();
+                } catch (e) {}
+              }
+            };
+
+            rec.start();
+          } catch (err) {
+            if (!gotHardwareStream) {
               isHoldingMic = false;
-              micBlockedByUser = true;
               if (btnEl) btnEl.classList.remove('recording');
               if (popup) popup.classList.remove('active');
-              showToast('Micro chưa sẵn sàng hoặc đang bị ứng dụng khác dùng.');
+              showToast('Không thể khởi động Micro trên thiết bị này.');
             }
-          };
-
-          rec.onend = function () {
-            if (isHoldingMic && !micBlockedByUser && activeRecognition === rec) {
-              try {
-                rec.start();
-              } catch (e) {}
-            }
-          };
-
-          rec.start();
-        } catch (err) {
+          }
+        } else if (!gotHardwareStream) {
           isHoldingMic = false;
           if (btnEl) btnEl.classList.remove('recording');
           if (popup) popup.classList.remove('active');
-          showToast('Không thể mở nhận diện giọng nói.');
+          showToast('Thiết bị không hỗ trợ ghi âm trực tiếp.');
         }
+      }
+
+      function stopAndExportRecordedAudio() {
+        return new Promise(function (resolve) {
+          const mr = activeMediaRecorder;
+          const stream = activeAudioStream;
+          activeMediaRecorder = null;
+          activeAudioStream = null;
+          stopLiveWaveMeter();
+
+          function cleanupTracks() {
+            if (stream) {
+              try {
+                stream.getTracks().forEach(function (tr) { tr.stop(); });
+              } catch (e) {}
+            }
+          }
+
+          if (!mr || mr.state === 'inactive') {
+            cleanupTracks();
+            resolve('');
+            return;
+          }
+
+          let settled = false;
+          const fallbackTimer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              cleanupTracks();
+              resolve('');
+            }
+          }, 1200);
+
+          mr.onstop = function () {
+            cleanupTracks();
+            if (settled) return;
+            settled = true;
+            clearTimeout(fallbackTimer);
+            if (!recordedChunks || recordedChunks.length === 0) {
+              resolve('');
+              return;
+            }
+            const blob = new Blob(recordedChunks, { type: recordedMimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = function () {
+              resolve(typeof reader.result === 'string' ? reader.result : '');
+            };
+            reader.onerror = function () { resolve(''); };
+            reader.readAsDataURL(blob);
+          };
+
+          try {
+            mr.stop();
+          } catch (e) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(fallbackTimer);
+              cleanupTracks();
+              resolve('');
+            }
+          }
+        });
       }
 
       async function endHoldRecording(btnEl) {
         if (!isHoldingMic) return;
         isHoldingMic = false;
         const heldDuration = Date.now() - holdStartTimestamp;
+        const target = activeMicTarget;
 
         if (btnEl) btnEl.classList.remove('recording');
-        const popup = document.getElementById('voice-live-popup');
-        if (popup) popup.classList.remove('active');
         playChime('stop');
+
+        const popup = document.getElementById('voice-live-popup');
+        const popupTitle = document.getElementById('voice-popup-title');
+        const liveTextEl = document.getElementById('voice-live-text');
+
+        // Nếu chạm nhanh nút chính (< 280ms) -> hủy thu và mở bảng Nhật ký nói
+        if (heldDuration < 280 && target === 'main' && !liveTranscriptBuffer.trim()) {
+          if (popup) popup.classList.remove('active');
+          if (activeRecognition) {
+            const r = activeRecognition;
+            activeRecognition = null;
+            try { r.stop(); } catch (e) {}
+          }
+          await stopAndExportRecordedAudio();
+          openVoiceDiaryModal('');
+          return;
+        }
+
+        // Giữ mic thêm 350ms sau khi thả tay để hứng trọn âm tiết cuối câu
+        if (popupTitle) popupTitle.textContent = 'ĐANG XỬ LÝ GIỌNG NÓI...';
+        await new Promise(function (r) { setTimeout(r, 350); });
 
         if (activeRecognition) {
           const recToStop = activeRecognition;
@@ -3198,23 +3355,26 @@
           } catch (e) {}
         }
 
-        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
-          try {
-            activeMediaRecorder.stop();
-          } catch (e) {}
-          activeMediaRecorder = null;
+        const rawAudioDataUrl = await stopAndExportRecordedAudio();
+        const safeSavedAudio = (rawAudioDataUrl && rawAudioDataUrl.length <= 180000) ? rawAudioDataUrl : '';
+        let finalTranscript = (liveTranscriptBuffer || '').trim();
+        let analyzedItems = null;
+
+        // Ưu tiên gửi thẳng file ghi âm cho Gemini AI nghe & chép lời nếu có API Key + mạng
+        if (rawAudioDataUrl && state.geminiApiKey && navigator.onLine) {
+          if (popupTitle) popupTitle.textContent = '✨ GEMINI AI ĐANG NGHE & CHÉP LỜI...';
+          if (liveTextEl) liveTextEl.textContent = finalTranscript || 'Đang phân tích giọng nói rõ nét bằng AI...';
+          const aiAudioRes = await transcribeAndAnalyzeAudioWithGemini(rawAudioDataUrl, finalTranscript);
+          if (aiAudioRes && aiAudioRes.transcript) {
+            finalTranscript = aiAudioRes.transcript.trim();
+            analyzedItems = aiAudioRes.items || [];
+          }
         }
 
-        const spoken = (liveTranscriptBuffer || '').trim();
+        if (popup) popup.classList.remove('active');
 
-        // Nếu chạm nhanh nút chính dưới đáy mà chưa nói gì -> mở bảng Nhật ký nói
-        if (!spoken && heldDuration < 280 && activeMicTarget === 'main') {
-          openVoiceDiaryModal('');
-          return;
-        }
-
-        if (!spoken) {
-          if (activeMicTarget === 'main') {
+        if (!finalTranscript && !safeSavedAudio) {
+          if (target === 'main') {
             openVoiceDiaryModal('');
           } else {
             showToast('Chưa nghe rõ lời nói, bạn hãy giữ nút và nói lại nhé!');
@@ -3222,12 +3382,18 @@
           return;
         }
 
-        if (activeMicTarget === 'camera') {
-          const noteEl = document.getElementById('c-tx-note');
-          const curNote = (noteEl.value || '').trim();
-          noteEl.value = curNote ? (curNote + ' ' + spoken) : spoken;
+        const items = analyzedItems !== null
+          ? analyzedItems
+          : await analyzeFinancialTextSmart(finalTranscript);
 
-          const items = await analyzeFinancialTextSmart(spoken);
+        if (target === 'camera') {
+          if (safeSavedAudio) camAudioDataUrl = safeSavedAudio;
+          if (finalTranscript) {
+            const noteEl = document.getElementById('c-tx-note');
+            const curNote = (noteEl.value || '').trim();
+            noteEl.value = curNote ? (curNote + ' ' + finalTranscript) : finalTranscript;
+          }
+
           if (items.length > 0) {
             const hasExpense = items.some(function (it) { return it.type === 'expense'; });
             const targetType = hasExpense ? 'expense' : 'income';
@@ -3240,24 +3406,28 @@
             if (matchedItems.length > 1) {
               showToast('Đã cộng ' + matchedItems.length + ' khoản = ' + formatCurrency(totalAmt) + '!');
             } else {
-              showToast('Đã điền lời kể & tự nhận ' + formatCurrency(totalAmt) + '!');
+              showToast('Đã ghi âm & tự nhận ' + formatCurrency(totalAmt) + '!');
             }
           } else {
-            showToast('Đã ghi lời kể kỷ niệm vào ô ghi chú!');
+            showToast('Đã lưu lời kể & file ghi âm kỷ niệm!');
           }
           return;
         }
 
-        if (activeMicTarget === 'diary') {
-          const diaryEl = document.getElementById('diary-text-input');
-          const existing = (diaryEl.value || '').trim();
-          diaryEl.value = existing ? (existing + '. ' + spoken) : spoken;
-          await reanalyzeDiaryText();
+        if (target === 'diary') {
+          if (safeSavedAudio) diaryAudioDataUrl = safeSavedAudio;
+          if (finalTranscript) {
+            const diaryEl = document.getElementById('diary-text-input');
+            const existing = (diaryEl.value || '').trim();
+            diaryEl.value = existing ? (existing + '. ' + finalTranscript) : finalTranscript;
+          }
+          diaryParsedItems = items;
+          renderDiaryParsedItems();
+          showToast('Đã chép lời & tách xong các khoản Thu/Chi!');
           return;
         }
 
-        // Từ nút chính dưới đáy -> mở bảng Nhật ký nói với nội dung vừa nói & tự phân tích
-        openVoiceDiaryModal(spoken);
+        openVoiceDiaryModal(finalTranscript, items, safeSavedAudio);
       }
 
       function bindHoldMicButton(btnId, target) {
@@ -3283,7 +3453,7 @@
       }
 
       // =====================================================================
-      // 11. PHÂN TÍCH THU / CHI TIẾNG VIỆT (OFFLINE + GEMINI AI)
+      // 11. PHÂN TÍCH THU / CHI TIẾNG VIỆT (OFFLINE + GEMINI AI AUDIO/TEXT)
       // =====================================================================
       function extractVietnameseMoneyFromClause(clause) {
         const lower = clause.toLowerCase();
@@ -3363,47 +3533,42 @@
           const cur = matches[i];
           let segEnd = cur.end;
           const tailSlice = clean.slice(cur.end, i + 1 < matches.length ? matches[i + 1].index : clean.length);
-          const trailingMatch = tailSlice.match(/^\s*(?:nữa|thôi|nhé|nha|ạ)\b/i);
-          if (trailingMatch) {
-            segEnd += trailingMatch[0].length;
+          const punctMatch = tailSlice.match(/^([^,.;!?]*)[,.;!?]/);
+          if (punctMatch) {
+            segEnd = cur.end + punctMatch[0].length;
+          } else if (i === matches.length - 1) {
+            segEnd = clean.length;
           }
 
-          const rawSegment = clean.slice(prevEnd, segEnd).replace(/^[,.;!\s]+|[,.;!\s]+$/g, '');
+          const clause = clean.slice(prevEnd, segEnd).replace(/^[,.;!?\s]+|[,.;!?\s]+$/g, '').trim();
           prevEnd = segEnd;
 
-          const isInc = incomeKeywords.test(rawSegment);
-          let cat = isInc ? 'Thưởng / Tiền bo' : 'Khác';
-          if (!isInc) {
-            if (/(ăn|cơm|phở|bún|cà phê|cafe|trà sữa|nước|revive|nhậu|uống)/i.test(rawSegment)) cat = 'Ăn uống';
-            else if (/(xăng|đổ xăng|gửi xe|grab|taxi|sửa xe)/i.test(rawSegment)) cat = 'Xăng xe';
-            else if (/(mua|siêu thị|quần áo|thuốc|điện|mạng)/i.test(rawSegment)) cat = 'Mua sắm';
-          } else if (/lương/i.test(rawSegment)) {
-            cat = 'Lương';
-          }
-
-          const label = rawSegment || (isInc ? 'Khoản thu' : 'Khoản chi');
+          const isIncome = incomeKeywords.test(clause);
           results.push({
-            type: isInc ? 'income' : 'expense',
+            type: isIncome ? 'income' : 'expense',
             amount: cur.amount,
-            category: cat,
-            note: label.charAt(0).toUpperCase() + label.slice(1)
+            category: isIncome ? 'Thu nhập' : 'Chi tiêu',
+            note: clause || clean
           });
         }
 
         return results;
       }
 
-      async function callGeminiJSON(promptText, imageBase64) {
+      async function callGeminiJSON(promptText, mediaDataUrl) {
         const apiKey = (state.geminiApiKey || '').trim();
         if (!apiKey) return null;
 
         const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
         const parts = [{ text: promptText }];
-        if (imageBase64 && imageBase64.indexOf('base64,') !== -1) {
-          const b64 = imageBase64.split('base64,')[1];
+        if (mediaDataUrl && mediaDataUrl.indexOf('base64,') !== -1) {
+          const headerPart = mediaDataUrl.split('base64,')[0];
+          const b64 = mediaDataUrl.split('base64,')[1];
+          const mimeMatch = headerPart.match(/^data:([^;]+)/);
+          const cleanMime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
           parts.push({
             inlineData: {
-              mimeType: 'image/jpeg',
+              mimeType: cleanMime,
               data: b64
             }
           });
@@ -3441,6 +3606,33 @@
         return null;
       }
 
+      async function transcribeAndAnalyzeAudioWithGemini(audioDataUrl, hintText) {
+        const prompt =
+          'Nghe kỹ đoạn ghi âm tiếng Việt đính kèm và thực hiện 2 việc:\n' +
+          '1. Chép lại chính xác, đầy đủ toàn bộ câu nói tiếng Việt (sửa lỗi chính tả, giữ nguyên ý nghĩa và số tiền người nói nhắc tới).\n' +
+          '2. Tách riêng từng khoản Thu hoặc Chi nếu có nhắc đến tiền (ví dụ "hai chục" = 20000, "35k" = 35000, "trăm rưỡi" = 150000). Nếu chỉ tâm sự không có tiền thì để items rỗng [].\n' +
+          (hintText ? ('Gợi ý nhận diện sơ bộ (có thể bị thiếu/sai chữ, hãy ưu tiên nghe đúng từ file âm thanh): "' + hintText.replace(/"/g, '\\"') + '"\n') : '') +
+          'Trả về JSON duy nhất: {"transcript":"string","items":[{"type":"expense"|"income","amount":number,"category":"string","note":"string"}]}';
+        const res = await callGeminiJSON(prompt, audioDataUrl);
+        if (!res || typeof res.transcript !== 'string') return null;
+        const items = Array.isArray(res.items)
+          ? res.items
+              .filter(function (it) { return Number(it.amount) > 0; })
+              .map(function (it) {
+                return {
+                  type: it.type === 'income' ? 'income' : 'expense',
+                  amount: Math.round(Number(it.amount) || 0),
+                  category: String(it.category || (it.type === 'income' ? 'Thu nhập' : 'Chi tiêu')),
+                  note: String(it.note || res.transcript)
+                };
+              })
+          : [];
+        return {
+          transcript: res.transcript,
+          items: items
+        };
+      }
+
       async function analyzeFinancialTextSmart(text) {
         const clean = String(text || '').trim();
         if (!clean) return [];
@@ -3473,15 +3665,17 @@
       // =====================================================================
       // 12. NHẬT KÝ NÓI & AI ĐỌC HÓA ĐƠN
       // =====================================================================
-      window.openVoiceDiaryModal = function (initialText) {
-        diaryAudioDataUrl = '';
-        diaryParsedItems = [];
+      window.openVoiceDiaryModal = function (initialText, preParsedItems, preAudioDataUrl) {
+        diaryAudioDataUrl = preAudioDataUrl || '';
+        diaryParsedItems = Array.isArray(preParsedItems) ? preParsedItems : [];
         document.getElementById('diary-text-input').value = initialText || '';
         document.getElementById('diary-date-input').value = getTodayISO();
         populateWalletSelect('diary-wallet-select');
         updateAiAndMicStatusUI();
         openModal('modal-voice-diary');
-        if (initialText) {
+        if (Array.isArray(preParsedItems)) {
+          renderDiaryParsedItems();
+        } else if (initialText) {
           reanalyzeDiaryText();
         } else {
           renderDiaryParsedItems();
