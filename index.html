@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#065f46" />
+  <meta name="theme-color" content="#0f766e" />
   <title>NoMoney - Sổ Thu Chi & Đếm Tiền Mặt</title>
   <style>
     /* =========================================================================
@@ -25,12 +25,15 @@
        2. DESIGN TOKENS & MOBILE-FIRST RESET (100% SELF-CONTAINED)
        ========================================================================= */
     :root {
-      --emerald-950: #022c22;
-      --emerald-900: #064e3b;
-      --emerald-800: #065f46;
-      --emerald-700: #047857;
+      --teal-950: #042f2e;
+      --teal-900: #134e4a;
+      --teal-800: #115e59;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
       --emerald-600: #059669;
-      --emerald-500: #10b981;
       --emerald-100: #d1fae5;
       --emerald-50: #ecfdf5;
       --rose-600: #e11d48;
@@ -42,8 +45,6 @@
       --amber-600: #d97706;
       --amber-100: #fef3c7;
       --amber-50: #fffbeb;
-      --purple-600: #7c3aed;
-      --purple-50: #f5f3ff;
       --slate-900: #0f172a;
       --slate-800: #1e293b;
       --slate-700: #334155;
@@ -52,14 +53,13 @@
       --slate-400: #94a3b8;
       --slate-300: #cbd5e1;
       --slate-200: #e2e8f0;
-      --slate-100: #f3f4f6;
+      --slate-100: #f1f5f9;
       --slate-50: #f8fafc;
       --white: #ffffff;
-      --radius-xl: 22px;
       --radius-lg: 18px;
       --radius-md: 13px;
       --radius-sm: 9px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
 
@@ -71,7 +71,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--slate-100);
+      background-color: var(--slate-50);
       color: var(--slate-900);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-overflow-scrolling: touch;
@@ -85,7 +85,7 @@
       max-width: 100%;
       min-height: 100vh;
       overflow-x: clip;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     input, select, textarea, button {
@@ -116,16 +116,16 @@
     }
 
     /* =========================================================================
-       3. TOP HEADER (FULL SUBTITLE + BUG NOTE + BACKUP SHORTCUTS)
+       3. TOP HEADER (REFINED TEAL, DYNAMIC MOOD QUOTE & BUG BUTTON)
        ========================================================================= */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: linear-gradient(135deg, var(--emerald-800) 0%, var(--emerald-700) 100%);
+      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-800) 100%);
       color: var(--white);
       padding: max(12px, env(safe-area-inset-top)) 14px 13px;
-      box-shadow: 0 3px 14px rgba(6, 95, 70, 0.24);
+      box-shadow: 0 3px 14px rgba(15, 118, 110, 0.22);
     }
 
     .header-inner {
@@ -149,21 +149,21 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -173,12 +173,19 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: #fef08a;
-      color: #713f12;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       white-space: nowrap;
+      cursor: pointer;
     }
+    .satire-badge.tier-empty { background: #fef08a; color: #713f12; border-color: #fde047; }
+    .satire-badge.tier-low   { background: #fecdd3; color: #881337; border-color: #fda4af; }
+    .satire-badge.tier-mid   { background: #bae6fd; color: #0c4a6e; border-color: #7dd3fc; }
+    .satire-badge.tier-high  { background: #bbf7d0; color: #14532d; border-color: #86efac; }
+    .satire-badge.tier-rich  { background: #fde68a; color: #78350f; border-color: #fcd34d; }
 
     .header-actions {
       display: flex;
@@ -189,7 +196,7 @@
 
     .header-pill-btn {
       position: relative;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
       color: var(--white);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
@@ -217,99 +224,184 @@
 
     .header-subtitle {
       margin: 6px 0 0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: #d1fae5;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      word-break: break-word;
+      color: #ccfbf1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     /* =========================================================================
-       4. MAIN LAYOUT & CARDS
+       4. MAIN LAYOUT, OWNER STRIP & CARDS
        ========================================================================= */
     .app-main {
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px 12px 20px;
+      padding: 12px 12px 20px;
     }
 
     .tab-section {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card {
       background: var(--white);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--slate-200);
     }
 
+    /* Owner Profile Strip */
+    .owner-strip {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 15px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .owner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .owner-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--teal-50);
+      border: 1.5px solid var(--teal-500);
+      color: var(--teal-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .owner-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .owner-motto {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .hero-card {
-      background: linear-gradient(145deg, var(--emerald-800) 0%, #046c4e 100%);
+      background: linear-gradient(145deg, var(--teal-700) 0%, var(--teal-900) 100%);
       color: var(--white);
       border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      box-shadow: 0 6px 18px rgba(6, 95, 70, 0.22);
+      padding: 17px 16px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
     }
 
     .hero-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #a7f3d0;
+      color: #99f6e4;
     }
 
     .hero-amount {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 900;
-      margin: 4px 0 6px;
+      margin: 4px 0 8px;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
     .hero-tagline {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.14);
-      color: #ecfdf5;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      color: #f0fdfa;
+      padding: 5px 11px;
+      border-radius: 10px;
+      margin-bottom: 13px;
+      cursor: pointer;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .hero-stat-box {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 13px;
+      padding: 9px 11px;
     }
 
     .hero-stat-label {
       font-size: 11px;
-      color: #d1fae5;
+      color: #ccfbf1;
       font-weight: 600;
     }
 
     .hero-stat-val {
       font-size: 15px;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Quick Action Bar (Separate 1-Tap Manual Entry & Camera Entry) */
+    .quick-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .qa-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+    }
+    .qa-btn:active { transform: scale(0.97); }
+    .qa-btn.manual {
+      background: var(--teal-700);
+      color: var(--white);
+    }
+    .qa-btn.camera {
+      background: var(--white);
+      color: var(--teal-800);
+      border: 1.5px solid var(--teal-600);
     }
 
     /* =========================================================================
@@ -326,7 +418,7 @@
 
     .section-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--slate-900);
     }
@@ -354,7 +446,7 @@
     }
 
     .btn-sm {
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-size: 12px;
       border-radius: 10px;
     }
@@ -366,9 +458,9 @@
     }
 
     .btn-primary {
-      background: var(--emerald-600);
+      background: var(--teal-700);
       color: var(--white);
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.2);
     }
 
     .btn-sky {
@@ -379,7 +471,6 @@
     .btn-purple {
       background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
       color: var(--white);
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
     }
 
     .btn-slate {
@@ -407,7 +498,7 @@
     .btn-link {
       background: none;
       border: none;
-      color: var(--emerald-700);
+      color: var(--teal-700);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -420,13 +511,13 @@
     .wallet-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .wallet-card {
       background: var(--white);
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 15px;
+      padding: 11px 13px;
       border: 1px solid var(--slate-200);
       display: flex;
       align-items: center;
@@ -438,18 +529,18 @@
     .wallet-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .wallet-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       color: var(--white);
       flex-shrink: 0;
     }
@@ -476,23 +567,23 @@
     .wallet-badge {
       font-size: 10px;
       font-weight: 700;
-      background: var(--emerald-100);
-      color: var(--emerald-800);
+      background: var(--teal-100);
+      color: var(--teal-900);
       padding: 2px 6px;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
     .wallet-balance {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--slate-900);
       margin-top: 2px;
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 33px;
+      height: 33px;
       border-radius: 10px;
       border: none;
       background: var(--slate-100);
@@ -546,7 +637,7 @@
     }
 
     .cal-cell {
-      min-height: 52px;
+      min-height: 50px;
       border-radius: 10px;
       border: 1px solid var(--slate-100);
       background: var(--slate-50);
@@ -564,12 +655,12 @@
       cursor: default;
     }
     .cal-cell.today {
-      border-color: var(--emerald-500);
-      background: var(--emerald-50);
+      border-color: var(--teal-500);
+      background: var(--teal-50);
     }
     .cal-cell.selected {
-      border: 2px solid var(--emerald-700);
-      background: var(--emerald-100);
+      border: 2px solid var(--teal-700);
+      background: var(--teal-100);
     }
 
     .cal-day-num {
@@ -591,7 +682,7 @@
     .cal-mini-inc {
       font-size: 9px;
       font-weight: 700;
-      color: var(--emerald-700);
+      color: var(--emerald-600);
       white-space: nowrap;
       line-height: 1.15;
     }
@@ -616,9 +707,9 @@
       cursor: pointer;
     }
     .pill-tab.active {
-      background: var(--emerald-700);
+      background: var(--teal-700);
       color: var(--white);
-      border-color: var(--emerald-700);
+      border-color: var(--teal-700);
     }
 
     .tx-item {
@@ -634,7 +725,7 @@
       padding-bottom: 2px;
     }
     .tx-item.is-hidden-tx {
-      opacity: 0.72;
+      opacity: 0.75;
       background: var(--amber-50);
       margin: 0 -8px;
       padding: 11px 8px;
@@ -728,7 +819,7 @@
     .tx-amount.transfer { color: var(--sky-600); }
 
     /* =========================================================================
-       8. TAB 3: ĐẾM TIỀN & LỊCH SỬ ĐẾM TIỀN CHI TIẾT
+       8. TAB 3: ĐẾM TIỀN (CLEAN — NO DIFFERENCE/COMPARISON DISPLAY)
        ========================================================================= */
     .counter-top-row {
       display: flex;
@@ -737,37 +828,25 @@
       gap: 10px;
     }
 
-    .status-pill {
+    .notes-pill {
       display: inline-flex;
       align-items: center;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       white-space: nowrap;
       flex-shrink: 0;
-    }
-    .status-pill.ok {
-      background: rgba(16, 185, 129, 0.25);
-      color: #ecfdf5;
-      border: 1px solid rgba(167, 243, 208, 0.45);
-    }
-    .status-pill.diff-pos {
-      background: rgba(251, 191, 36, 0.25);
-      color: #fef3c7;
-      border: 1px solid rgba(252, 211, 77, 0.5);
-    }
-    .status-pill.diff-neg {
-      background: rgba(244, 63, 94, 0.28);
-      color: #ffe4e6;
-      border: 1px solid rgba(253, 164, 175, 0.5);
     }
 
     .counter-subline {
       font-size: 12px;
-      color: #d1fae5;
+      color: #ccfbf1;
       font-weight: 500;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .denom-header {
@@ -847,9 +926,9 @@
       flex-shrink: 0;
     }
     .step-btn.plus {
-      background: var(--emerald-50);
-      border-color: #a7f3d0;
-      color: var(--emerald-800);
+      background: var(--teal-50);
+      border-color: #99f6e4;
+      color: var(--teal-900);
     }
     .step-btn:active {
       transform: scale(0.92);
@@ -868,8 +947,8 @@
       outline: none;
     }
     .denom-input:focus {
-      border-color: var(--emerald-600);
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15);
     }
 
     .denom-sub {
@@ -886,53 +965,47 @@
 
     .counter-bottom-card {
       margin-top: 14px;
-      background: var(--emerald-50);
-      border: 1.5px solid #a7f3d0;
+      background: var(--teal-50);
+      border: 1.5px solid #99f6e4;
       border-radius: 16px;
       padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .bottom-card-title {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--emerald-800);
+      color: var(--teal-900);
       text-transform: uppercase;
     }
 
     .bottom-card-total {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
-      color: var(--emerald-900);
-      margin: 4px 0 10px;
+      color: var(--teal-950);
+      margin-top: 3px;
     }
 
-    .bottom-card-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(16, 185, 129, 0.25);
+    .bottom-notes-badge {
+      background: var(--white);
+      border: 1px solid #99f6e4;
+      color: var(--teal-900);
       font-size: 13px;
-      color: var(--slate-700);
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
     }
-
-    .bottom-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .diff-text-ok { color: var(--emerald-700); font-weight: 800; }
-    .diff-text-pos { color: var(--amber-600); font-weight: 800; }
-    .diff-text-neg { color: var(--rose-600); font-weight: 800; }
 
     .counter-actions {
       margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     /* Cash Count History Cards */
@@ -941,14 +1014,11 @@
       border: 1px solid var(--slate-200);
       border-radius: 14px;
       padding: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       cursor: pointer;
     }
     .count-hist-card:last-child {
       margin-bottom: 0;
-    }
-    .count-hist-card:active {
-      background: var(--slate-100);
     }
 
     .count-hist-top {
@@ -971,8 +1041,8 @@
       border-radius: 6px;
     }
     .count-hist-badge.sync {
-      background: var(--emerald-100);
-      color: var(--emerald-800);
+      background: var(--teal-100);
+      color: var(--teal-900);
     }
     .count-hist-badge.log {
       background: var(--slate-200);
@@ -989,7 +1059,7 @@
     .count-hist-amount {
       font-size: 18px;
       font-weight: 900;
-      color: var(--emerald-800);
+      color: var(--teal-800);
     }
 
     .count-hist-notes {
@@ -1015,7 +1085,87 @@
     }
 
     /* =========================================================================
-       9. BOTTOM NAVIGATION BAR (4 TABS + CENTER FLOATING LOCKET CAMERA)
+       9. TAB 4: COLLAPSIBLE ACCORDION SETTINGS (CLEAN & TIDY)
+       ========================================================================= */
+    .accordion-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-trigger:active {
+      background: var(--slate-50);
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .acc-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--teal-50);
+      color: var(--teal-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .acc-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .acc-sub {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-top: 1px;
+    }
+
+    .acc-arrow {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-400);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .accordion-card.open .acc-arrow {
+      transform: rotate(180deg);
+      color: var(--teal-700);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 2px 16px 16px;
+      border-top: 1px solid var(--slate-100);
+    }
+    .accordion-card.open .accordion-body {
+      display: block;
+    }
+
+    /* =========================================================================
+       10. BOTTOM NAVIGATION BAR (4 TABS + DEDICATED MANUAL & CAMERA BUTTONS)
        ========================================================================= */
     .bottom-nav {
       position: fixed;
@@ -1026,14 +1176,14 @@
       background: rgba(255, 255, 255, 0.98);
       border-top: 1px solid var(--slate-200);
       padding-bottom: env(safe-area-inset-bottom, 0px);
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
     }
 
     .bottom-nav-inner {
       max-width: 520px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr 68px 1fr 1fr;
+      grid-template-columns: 1fr 1fr 112px 1fr 1fr;
       align-items: center;
       padding: 6px 4px;
     }
@@ -1058,39 +1208,43 @@
       line-height: 1;
     }
     .nav-btn.active {
-      color: var(--emerald-700);
-      background: var(--emerald-50);
+      color: var(--teal-700);
+      background: var(--teal-50);
       font-weight: 800;
     }
 
-    .nav-center-wrap {
+    .nav-dual-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      gap: 6px;
+      margin-top: -18px;
     }
 
-    .nav-locket-btn {
-      width: 56px;
-      height: 56px;
+    .nav-fab {
+      width: 48px;
+      height: 48px;
       border-radius: 999px;
-      border: 3px solid var(--white);
-      background: linear-gradient(135deg, var(--emerald-600) 0%, #0d9488 100%);
-      color: var(--white);
-      font-size: 24px;
+      border: 2.5px solid var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 19px;
       cursor: pointer;
-      margin-top: -22px;
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.42);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     }
-    .nav-locket-btn:active {
-      transform: scale(0.92);
+    .nav-fab:active { transform: scale(0.92); }
+    .nav-fab.manual-fab {
+      background: var(--teal-700);
+      color: var(--white);
+    }
+    .nav-fab.cam-fab {
+      background: var(--slate-900);
+      color: var(--white);
     }
 
     /* =========================================================================
-       10. LOCKET CAMERA + AI SCANNER + MODALS
+       11. MODALS & FORMS
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1141,7 +1295,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
     }
 
@@ -1160,21 +1314,67 @@
     /* Locket Square Viewfinder */
     .locket-stage {
       width: 100%;
-      max-width: 310px;
+      max-width: 280px;
       aspect-ratio: 1 / 1;
       margin: 0 auto 12px;
-      border-radius: 36px;
+      border-radius: 30px;
       overflow: hidden;
-      background: #0f172a;
-      border: 3px solid var(--emerald-600);
+      background: var(--slate-900);
+      border: 2.5px solid var(--teal-600);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
     }
 
     .locket-video, .locket-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .locket-placeholder {
+      text-align: center;
+      color: #cbd5e1;
+      padding: 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .locket-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shutter-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 4px solid var(--teal-600);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .shutter-btn::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 999px;
+      background: var(--teal-700);
+    }
+    .shutter-btn:active {
+      transform: scale(0.92);
+    }
+
+    .locket-preview-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1192,33 +1392,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .shutter-btn {
-      width: 62px;
-      height: 62px;
-      border-radius: 999px;
-      border: 4px solid var(--emerald-600);
-      background: var(--white);
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .shutter-btn-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background: var(--emerald-600);
-    }
-    .shutter-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Form Controls */
     .form-group {
       margin-bottom: 12px;
     }
@@ -1241,7 +1419,7 @@
       outline: none;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--emerald-600);
+      border-color: var(--teal-600);
       background: var(--white);
     }
 
@@ -1254,24 +1432,19 @@
       border-radius: 14px;
       margin-bottom: 12px;
     }
-    .seg-tabs.three {
-      grid-template-columns: repeat(3, 1fr);
-    }
 
     .seg-btn {
       border: none;
       border-radius: 10px;
       padding: 9px 6px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       background: transparent;
       color: var(--slate-600);
       cursor: pointer;
     }
-    .seg-btn.active-neutral { background: var(--white); color: var(--slate-900); box-shadow: var(--shadow-sm); }
     .seg-btn.active-expense { background: var(--rose-600); color: var(--white); }
     .seg-btn.active-income { background: var(--emerald-600); color: var(--white); }
-    .seg-btn.active-transfer { background: var(--sky-600); color: var(--white); }
 
     .quick-grid {
       display: grid;
@@ -1312,9 +1485,9 @@
       cursor: pointer;
     }
     .cat-btn.active {
-      border-color: var(--emerald-600);
-      background: var(--emerald-50);
-      color: var(--emerald-900);
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+      color: var(--teal-900);
       font-weight: 800;
     }
 
@@ -1334,7 +1507,7 @@
     .toggle-box input[type="checkbox"] {
       width: 20px;
       height: 20px;
-      accent-color: var(--emerald-600);
+      accent-color: var(--teal-700);
       flex-shrink: 0;
     }
 
@@ -1369,8 +1542,8 @@
       cursor: pointer;
     }
     .icon-opt.active {
-      border-color: var(--emerald-600);
-      background: var(--emerald-50);
+      border-color: var(--teal-600);
+      background: var(--teal-50);
     }
 
     .color-wrap {
@@ -1391,7 +1564,6 @@
       transform: scale(1.12);
     }
 
-    /* Bug item */
     .bug-item {
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
@@ -1414,7 +1586,6 @@
       white-space: pre-wrap;
     }
 
-    /* Toast & Confirm */
     #toast-container {
       position: fixed;
       top: 16px;
@@ -1454,12 +1625,11 @@
 
     .empty-state {
       text-align: center;
-      padding: 24px 12px;
+      padding: 22px 12px;
       color: var(--slate-400);
       font-size: 13px;
     }
 
-    /* Full table in history detail modal */
     .detail-table {
       width: 100%;
       border-collapse: collapse;
@@ -1479,7 +1649,7 @@
       border-bottom: 1px solid var(--slate-100);
     }
     .detail-table tr.active-row {
-      background: var(--emerald-50);
+      background: var(--teal-50);
       font-weight: 800;
     }
   </style>
@@ -1497,17 +1667,18 @@
           <div class="brand-group">
             <div class="brand-icon" aria-hidden="true">👛</div>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-satire-badge" class="satire-badge">VÍ RỖNG</span>
+            <span id="header-satire-badge" class="satire-badge tier-empty" title="Bấm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div class="header-actions">
             <button type="button" class="header-pill-btn" onclick="openBugModal()">
-              <span>🐞 Lỗi</span>
+              <span>🐞 Ghi lỗi</span>
               <span id="header-bug-count" class="bug-count-dot hidden">0</span>
             </button>
-            <button type="button" class="header-pill-btn" onclick="switchTab('settings')">☁️ Sao lưu</button>
           </div>
         </div>
-        <p class="header-subtitle">Đếm đi đếm lại... vẫn no money!</p>
+        <p id="header-mood-quote" class="header-subtitle" title="Bấm để đổi câu mới" onclick="shuffleMoodQuote()">
+          <span>Đếm đi đếm lại... vẫn no money!</span>
+        </p>
       </div>
     </header>
 
@@ -1518,10 +1689,23 @@
 
       <!-- TAB 1: VÍ & TỔNG -->
       <section id="tab-overview" class="tab-section">
+        <!-- OWNER PROFILE STRIP -->
+        <div class="owner-strip">
+          <div class="owner-left">
+            <div class="owner-avatar" aria-hidden="true">👤</div>
+            <div style="min-width:0;">
+              <div id="ov-owner-name" class="owner-name">Chủ ví NoMoney</div>
+              <div id="ov-owner-motto" class="owner-motto">Quản lý chi tiêu thông minh</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-slate" onclick="openOwnerModal()">✏️ Sửa</button>
+        </div>
+
+        <!-- TOTAL BALANCE HERO CARD -->
         <div class="hero-card">
           <div class="hero-label">Tổng tài sản tất cả ví</div>
           <div id="ov-total-balance" class="hero-amount tabular">0 đ</div>
-          <div id="ov-tagline" class="hero-tagline">Ví sạch bóng không một hạt bụi 🕸️</div>
+          <div id="ov-tagline" class="hero-tagline" onclick="shuffleMoodQuote()">💬 Đếm đi đếm lại... vẫn no money!</div>
           <div class="hero-stats">
             <div class="hero-stat-box">
               <div class="hero-stat-label">↓ Thu tháng này</div>
@@ -1534,6 +1718,19 @@
           </div>
         </div>
 
+        <!-- DEDICATED 1-TAP ACTION BUTTONS (SEPARATED MANUAL & CAMERA ENTRY) -->
+        <div class="quick-action-bar">
+          <button type="button" class="qa-btn manual" onclick="openManualTxModal()">
+            <span>✍️</span>
+            <span>Ghi thu / chi</span>
+          </button>
+          <button type="button" class="qa-btn camera" onclick="openCameraTxModal()">
+            <span>📸</span>
+            <span>Chụp hóa đơn</span>
+          </button>
+        </div>
+
+        <!-- WALLETS LIST -->
         <div>
           <div class="section-head">
             <h2 class="section-title">Ví của tôi</h2>
@@ -1545,6 +1742,7 @@
           <div id="wallet-list" class="wallet-list"></div>
         </div>
 
+        <!-- RECENT TRANSACTIONS -->
         <div class="card">
           <div class="section-head" style="margin-bottom: 6px;">
             <h3 class="section-title" style="font-size: 15px;">Giao dịch gần đây</h3>
@@ -1556,6 +1754,17 @@
 
       <!-- TAB 2: SỔ & LỊCH CHI TIÊU -->
       <section id="tab-ledger" class="tab-section hidden">
+        <div class="quick-action-bar">
+          <button type="button" class="qa-btn manual" onclick="openManualTxModal()">
+            <span>✍️</span>
+            <span>Ghi thu / chi</span>
+          </button>
+          <button type="button" class="qa-btn camera" onclick="openCameraTxModal()">
+            <span>📸</span>
+            <span>Chụp hóa đơn</span>
+          </button>
+        </div>
+
         <div class="card">
           <div class="cal-header">
             <button type="button" class="icon-btn" onclick="changeCalMonth(-1)">◀</button>
@@ -1583,7 +1792,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: ĐẾM TIỀN & LỊCH SỬ ĐẾM TIỀN -->
+      <!-- TAB 3: ĐẾM TIỀN (CLEAN — NO DIFFERENCE / COMPARISON) -->
       <section id="tab-counter" class="tab-section hidden">
         <div class="hero-card">
           <div class="counter-top-row">
@@ -1591,12 +1800,12 @@
               <div class="hero-label">Tổng tiền vừa đếm</div>
               <div id="cnt-top-total" class="hero-amount tabular" style="margin-bottom: 2px;">0 đ</div>
             </div>
-            <span id="cnt-top-pill" class="status-pill ok">✓ Khớp ví Tiền mặt</span>
+            <span id="cnt-top-notes" class="notes-pill tabular">0 tờ</span>
           </div>
-          <div id="cnt-top-subline" class="counter-subline tabular">0 tờ • Ví Tiền mặt: 0 đ</div>
+          <div class="counter-subline">Tự động đưa về 0 mỗi lượt đếm mới</div>
           <div style="margin-top: 10px;">
             <button type="button" class="header-pill-btn" onclick="document.getElementById('count-history-section').scrollIntoView({behavior:'smooth'})">
-              📜 Xem lịch sử đếm (<span id="top-count-hist-num">0</span>) ↓
+              📜 Lịch sử đếm (<span id="top-count-hist-num">0</span>) ↓
             </button>
           </div>
         </div>
@@ -1610,30 +1819,19 @@
 
           <div id="denom-list"></div>
 
-          <!-- BOTTOM SUMMARY CARD NGAY DƯỚI 1.000 đ -->
+          <!-- BOTTOM SUMMARY BOX (TOTAL MONEY & TOTAL BILLS ONLY) -->
           <div class="counter-bottom-card">
-            <span class="bottom-card-title">TỔNG TIỀN VỪA ĐẾM</span>
-            <div id="cnt-bot-total" class="bottom-card-total tabular">0 đ</div>
-            <div class="bottom-card-meta">
-              <div class="bottom-meta-row">
-                <span>Tổng số tờ:</span>
-                <strong id="cnt-bot-notes" class="tabular">0 tờ</strong>
-              </div>
-              <div class="bottom-meta-row">
-                <span>Ví Tiền mặt trên sổ:</span>
-                <strong id="cnt-bot-cash" class="tabular">0 đ</strong>
-              </div>
-              <div class="bottom-meta-row">
-                <span>Chênh lệch:</span>
-                <span id="cnt-bot-status" class="diff-text-ok tabular">✓ Khớp ví</span>
-              </div>
+            <div>
+              <div class="bottom-card-title">TỔNG TIỀN VỪA ĐẾM</div>
+              <div id="cnt-bot-total" class="bottom-card-total tabular">0 đ</div>
             </div>
+            <div id="cnt-bot-notes" class="bottom-notes-badge tabular">0 tờ</div>
           </div>
 
           <!-- ACTION BUTTONS -->
           <div class="counter-actions">
-            <button type="button" class="btn btn-full btn-primary" onclick="saveCashCountSession(true)">💾 Lưu lịch sử & Khớp ví Tiền mặt</button>
-            <button type="button" class="btn btn-full btn-sky" onclick="saveCashCountSession(false)">📝 Chỉ lưu lịch sử đếm (không đổi ví)</button>
+            <button type="button" class="btn btn-full btn-primary" onclick="saveCashCountSession(false)">💾 Lưu lịch sử đếm</button>
+            <button type="button" class="btn btn-full btn-sky" onclick="saveCashCountSession(true)">💾 Lưu & Cập nhật ví Tiền mặt</button>
             <button type="button" class="btn btn-full btn-slate" onclick="resetActiveCounter(true)">↺ Đặt lại về 0</button>
           </div>
         </div>
@@ -1648,52 +1846,108 @@
         </div>
       </section>
 
-      <!-- TAB 4: TIỆN ÍCH, AI KEY, FEEDBACK & SAO LƯU -->
+      <!-- TAB 4: TIỆN ÍCH (COLLAPSIBLE ACCORDION SECTIONS) -->
       <section id="tab-settings" class="tab-section hidden">
-        <!-- AI RECEIPT SCANNER KEY -->
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom: 6px;">🤖 Cài đặt AI Đọc Hóa Đơn</h2>
-          <p style="margin: 0 0 10px; font-size: 12.5px; color: var(--slate-600); line-height: 1.5;">
-            Dán mã <strong>Gemini API Key miễn phí</strong> (lấy trong 30 giây tại <strong>aistudio.google.com</strong>, không cần thẻ ngân hàng) để chụp hóa đơn quán ăn/siêu thị tự động điền tiền & tên món.
-          </p>
-          <div style="display:flex; gap:8px;">
-            <input type="password" id="gemini-key-input" class="form-input" placeholder="Dán mã AIzaSy... vào đây" />
-            <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="saveGeminiKey()">Lưu mã</button>
+        <!-- 1. THÔNG TIN CHỦ SỞ HỮU -->
+        <div id="acc-owner" class="accordion-card">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion('acc-owner')">
+            <div class="acc-left">
+              <div class="acc-ico">👤</div>
+              <div>
+                <div class="acc-title">Thông tin chủ sở hữu</div>
+                <div id="acc-owner-preview" class="acc-sub">Chủ ví NoMoney</div>
+              </div>
+            </div>
+            <span class="acc-arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <div class="form-group" style="margin-top:10px;">
+              <label for="set-owner-name" class="form-label">Tên chủ ví</label>
+              <input type="text" id="set-owner-name" class="form-input" placeholder="Nhập tên của bạn..." />
+            </div>
+            <div class="form-group">
+              <label for="set-owner-motto" class="form-label">Khẩu hiệu / Mục tiêu tài chính</label>
+              <input type="text" id="set-owner-motto" class="form-input" placeholder="VD: Tiết kiệm mua xe, Quản lý chi tiêu..." />
+            </div>
+            <button type="button" class="btn btn-full btn-primary" onclick="saveOwnerFromSettings()">💾 Lưu thông tin chủ ví</button>
           </div>
         </div>
 
-        <!-- FEEDBACK / BUG NOTES -->
-        <div class="card">
-          <div class="section-head">
-            <h2 class="section-title">🐞 Sổ ghi chú lỗi & Ý tưởng</h2>
-            <button type="button" class="btn btn-sm btn-dark" onclick="copyAllBugs()">📋 Copy gửi AI sửa</button>
-          </div>
-          <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="settings-bug-input" class="form-input" placeholder="Ghi nhanh lỗi gặp phải hoặc tính năng muốn thêm..." />
-            <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="addBugFromSettings()">+ Ghi</button>
-          </div>
-          <div id="settings-bug-list"></div>
-        </div>
+        <!-- 2. SAO LƯU & KHÔI PHỤC DỮ LIỆU -->
+        <div id="acc-backup" class="accordion-card">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion('acc-backup')">
+            <div class="acc-left">
+              <div class="acc-ico">☁️</div>
+              <div>
+                <div class="acc-title">Sao lưu & Khôi phục dữ liệu</div>
+                <div class="acc-sub">Gửi Google Drive / Zalo hoặc dùng mã APK</div>
+              </div>
+            </div>
+            <span class="acc-arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <div style="display:flex; flex-direction:column; gap:9px; margin-top:10px;">
+              <button type="button" class="btn btn-full btn-primary" onclick="shareBackupFile()">📤 Gửi file sang Google Drive / Zalo</button>
+              <button type="button" class="btn btn-full btn-sky" onclick="downloadBackupFile()">⬇️ Tải file sao lưu (.json)</button>
+              <button type="button" class="btn btn-full btn-slate" onclick="document.getElementById('restore-file-input').click()">⬆️ Khôi phục từ file (.json)</button>
+              <input type="file" id="restore-file-input" accept=".json,application/json" class="hidden" onchange="handleRestoreFile(event)" />
 
-        <!-- BACKUP & RESTORE -->
-        <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
-          <h2 class="section-title" style="margin-bottom: 2px;">☁️ Sao lưu & Khôi phục dữ liệu</h2>
-          <p style="margin: 0 0 4px; font-size: 12.5px; color: var(--slate-600);">
-            Không cần đăng nhập Google trong app — bấm gửi file thẳng sang ứng dụng <strong>Google Drive</strong> hoặc <strong>Cloud Zalo</strong> có sẵn trên máy.
-          </p>
-          <button type="button" class="btn btn-full btn-primary" onclick="shareBackupFile()">📤 Gửi file sao lưu sang Google Drive / Zalo</button>
-          <button type="button" class="btn btn-full btn-sky" onclick="downloadBackupFile()">⬇️ Tải file sao lưu (.json)</button>
-          <button type="button" class="btn btn-full btn-slate" onclick="document.getElementById('restore-file-input').click()">⬆️ Khôi phục từ file (.json)</button>
-          <input type="file" id="restore-file-input" accept=".json,application/json" class="hidden" onchange="handleRestoreFile(event)" />
-
-          <div style="border-top: 1px solid var(--slate-200); padding-top: 10px; margin-top: 4px; display:flex; flex-direction:column; gap:8px;">
-            <button type="button" class="btn btn-full btn-dark" onclick="copyBackupCode()">📋 Sao chép mã sao lưu (APK)</button>
-            <textarea id="backup-code-box" rows="3" class="form-textarea" placeholder="Mã sao lưu sẽ hiện ở đây, hoặc dán mã cũ vào đây để khôi phục..."></textarea>
-            <button type="button" class="btn btn-full btn-primary" onclick="restoreFromCode()">📥 Khôi phục từ mã</button>
+              <div style="border-top: 1px solid var(--slate-200); padding-top: 10px; margin-top: 4px; display:flex; flex-direction:column; gap:8px;">
+                <button type="button" class="btn btn-full btn-dark" onclick="copyBackupCode()">📋 Sao chép mã sao lưu (APK)</button>
+                <textarea id="backup-code-box" rows="3" class="form-textarea" placeholder="Dán mã sao lưu cũ vào đây để khôi phục..."></textarea>
+                <button type="button" class="btn btn-full btn-primary" onclick="restoreFromCode()">📥 Khôi phục từ mã</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card">
+        <!-- 3. CẤU HÌNH AI ĐỌC HÓA ĐƠN -->
+        <div id="acc-ai" class="accordion-card">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion('acc-ai')">
+            <div class="acc-left">
+              <div class="acc-ico">🤖</div>
+              <div>
+                <div class="acc-title">Cấu hình AI đọc hóa đơn</div>
+                <div id="acc-ai-status" class="acc-sub">Tùy chọn (Chưa gắn mã API)</div>
+              </div>
+            </div>
+            <span class="acc-arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p style="margin: 10px 0; font-size: 12.5px; color: var(--slate-600); line-height: 1.5;">
+              Dán mã <strong>Gemini API Key miễn phí</strong> (lấy tại <strong>aistudio.google.com</strong>) nếu muốn chụp hóa đơn tự động điền tiền & tên món. Nếu không dùng AI, bạn vẫn chụp ảnh và nhập tay bình thường.
+            </p>
+            <div style="display:flex; gap:8px;">
+              <input type="password" id="gemini-key-input" class="form-input" placeholder="Dán mã AIzaSy... vào đây" />
+              <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="saveGeminiKey()">Lưu mã</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SỔ GHI CHÚ LỖI & Ý TƯỞNG -->
+        <div id="acc-bugs" class="accordion-card">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion('acc-bugs')">
+            <div class="acc-left">
+              <div class="acc-ico">🐞</div>
+              <div>
+                <div class="acc-title">Sổ ghi chú lỗi & Ý tưởng</div>
+                <div id="acc-bug-sub" class="acc-sub">0 ghi chú đã lưu</div>
+              </div>
+            </div>
+            <span class="acc-arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <div style="display:flex; gap:8px; margin:10px 0;">
+              <input type="text" id="settings-bug-input" class="form-input" placeholder="Ghi nhanh lỗi gặp phải hoặc ý tưởng mới..." />
+              <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="addBugFromSettings()">+ Ghi</button>
+            </div>
+            <button type="button" class="btn btn-full btn-dark" style="margin-bottom:10px;" onclick="copyAllBugs()">📋 Sao chép ghi chú</button>
+            <div id="settings-bug-list"></div>
+          </div>
+        </div>
+
+        <!-- RESET DATA -->
+        <div class="card" style="padding: 12px;">
           <button type="button" class="btn btn-full btn-danger-soft" onclick="confirmWipeAllData()">🗑️ Xóa toàn bộ dữ liệu về mặc định</button>
         </div>
       </section>
@@ -1701,7 +1955,7 @@
     </main>
 
     <!-- =======================================================================
-         BOTTOM NAVIGATION BAR (4 TABS + FLOATING CENTER LOCKET CAMERA)
+         BOTTOM NAVIGATION BAR (4 TABS + SEPARATE MANUAL & GALLERY BUTTONS)
          ======================================================================= -->
     <nav class="bottom-nav">
       <div class="bottom-nav-inner">
@@ -1713,8 +1967,9 @@
           <span class="nav-ico">📅</span>
           <span>Sổ & Lịch</span>
         </button>
-        <div class="nav-center-wrap">
-          <button type="button" class="nav-locket-btn" title="Chụp Locket / Quét hóa đơn / Ghi chi tiêu" onclick="openCaptureModal('camera')">📸</button>
+        <div class="nav-dual-actions">
+          <button type="button" class="nav-fab manual-fab" title="Ghi thu / chi tay nhanh" onclick="openManualTxModal()">✍️</button>
+          <button type="button" class="nav-fab cam-fab" title="Chụp hóa đơn / Bữa ăn kiểu Locket" onclick="openCameraTxModal()">📸</button>
         </div>
         <button type="button" id="nav-counter" class="nav-btn" onclick="switchTab('counter')">
           <span class="nav-ico">🧮</span>
@@ -1728,110 +1983,184 @@
     </nav>
 
     <!-- =======================================================================
-         MODAL 1: LOCKET CAMERA + AI RECEIPT SCANNER + MANUAL ENTRY
+         MODAL 1A: GHI THU / CHI TAY NHANH (CLEAN, NO CAMERA)
          ======================================================================= -->
-    <div id="capture-modal" class="modal-backdrop hidden">
+    <div id="manual-tx-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
         <div class="modal-header">
-          <h3 class="modal-title">Ghi chi tiêu & Chụp Locket</h3>
-          <button type="button" class="modal-close" onclick="closeCaptureModal()">✕</button>
+          <h3 class="modal-title">✍️ Ghi thu / chi nhanh</h3>
+          <button type="button" class="modal-close" onclick="closeManualTxModal()">✕</button>
         </div>
 
-        <div class="seg-tabs">
-          <button type="button" id="cap-mode-cam" class="seg-btn active-neutral" onclick="setCaptureView('camera')">📷 Chụp Locket / Hóa đơn</button>
-          <button type="button" id="cap-mode-manual" class="seg-btn" onclick="setCaptureView('manual')">✍️ Ghi tay nhanh</button>
-        </div>
-
-        <!-- CAMERA STAGE -->
-        <div id="locket-camera-section">
-          <div class="locket-stage">
-            <video id="locket-video" class="locket-video hidden" autoplay playsinline muted></video>
-            <img id="locket-preview" class="locket-preview-img hidden" alt="Ảnh giao dịch" />
-            <div id="locket-placeholder" class="locket-placeholder">
-              <div style="font-size: 32px; margin-bottom: 6px;">📸</div>
-              <div>Bấm chụp trực tiếp hoặc chọn ảnh hóa đơn / bữa ăn từ máy</div>
-            </div>
+        <form onsubmit="handleSaveManualTx(event)">
+          <div class="seg-tabs">
+            <button type="button" id="mtx-type-expense" class="seg-btn active-expense" onclick="setManualTxType('expense')">↑ Chi tiêu</button>
+            <button type="button" id="mtx-type-income" class="seg-btn" onclick="setManualTxType('income')">↓ Thu nhập</button>
           </div>
-
-          <div class="locket-controls" id="locket-live-btns">
-            <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Ảnh / Camera máy</button>
-            <button type="button" class="shutter-btn" title="Chụp ảnh" onclick="snapLocketPhoto()">
-              <span class="shutter-btn-inner"></span>
-            </button>
-            <button type="button" class="btn btn-sm btn-slate" onclick="flipLocketCamera()">🔄 Đổi cam</button>
-          </div>
-
-          <div class="locket-controls hidden" id="locket-captured-btns">
-            <button type="button" class="btn btn-sm btn-slate" onclick="retakeLocketPhoto()">↺ Chụp lại</button>
-            <button type="button" id="btn-ai-scan" class="btn btn-sm btn-purple" onclick="scanReceiptWithAI()">✨ AI đọc hóa đơn</button>
-          </div>
-
-          <input type="file" id="native-photo-input" accept="image/*" capture="environment" class="hidden" onchange="handleNativePhotoSelected(event)" />
-        </div>
-
-        <!-- TRANSACTION FORM -->
-        <form id="tx-form" onsubmit="handleSaveTx(event)">
-          <div class="seg-tabs" style="margin-top: 4px;">
-            <button type="button" id="tx-type-expense" class="seg-btn active-expense" onclick="setTxType('expense')">↑ Chi tiêu</button>
-            <button type="button" id="tx-type-income" class="seg-btn" onclick="setTxType('income')">↓ Thu nhập</button>
-          </div>
-          <input type="hidden" id="tx-type" value="expense" />
+          <input type="hidden" id="mtx-type" value="expense" />
 
           <div class="form-group">
-            <label for="tx-amount" class="form-label">Số tiền (đ)</label>
-            <input type="text" id="tx-amount" inputmode="numeric" class="form-input tabular" style="font-weight: 900; font-size: 20px;" placeholder="0" required oninput="formatMoneyInput(this)" />
+            <label for="mtx-amount" class="form-label">Số tiền (đ)</label>
+            <input type="text" id="mtx-amount" inputmode="numeric" class="form-input tabular" style="font-weight: 900; font-size: 21px;" placeholder="0" required oninput="formatMoneyInput(this)" />
             <div class="quick-grid">
-              <button type="button" class="quick-btn" onclick="quickAddTx(10000)">+10k</button>
-              <button type="button" class="quick-btn" onclick="quickAddTx(20000)">+20k</button>
-              <button type="button" class="quick-btn" onclick="quickAddTx(50000)">+50k</button>
-              <button type="button" class="quick-btn" onclick="quickAddTx(100000)">+100k</button>
-              <button type="button" class="quick-btn" onclick="quickAddTx(200000)">+200k</button>
-              <button type="button" class="quick-btn" onclick="quickAddTx(500000)">+500k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 10000)">+10k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 20000)">+20k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 50000)">+50k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 100000)">+100k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 200000)">+200k</button>
+              <button type="button" class="quick-btn" onclick="quickAddMoney('mtx-amount', 500000)">+500k</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="tx-wallet" class="form-label">Chọn ví</label>
-            <select id="tx-wallet" class="form-select"></select>
+            <label for="mtx-wallet" class="form-label">Chọn ví</label>
+            <select id="mtx-wallet" class="form-select"></select>
           </div>
 
           <div class="form-group">
             <span class="form-label">Danh mục</span>
-            <div id="tx-cat-grid" class="cat-grid"></div>
-            <input type="hidden" id="tx-category" value="Ăn uống" />
+            <div id="mtx-cat-grid" class="cat-grid"></div>
+            <input type="hidden" id="mtx-category" value="Ăn uống" />
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px;" class="form-group">
             <div>
-              <label for="tx-date" class="form-label">Ngày</label>
-              <input type="date" id="tx-date" class="form-input" required />
+              <label for="mtx-date" class="form-label">Ngày</label>
+              <input type="date" id="mtx-date" class="form-input" required />
             </div>
             <div>
-              <label for="tx-time" class="form-label">Giờ</label>
-              <input type="time" id="tx-time" class="form-input" required />
+              <label for="mtx-time" class="form-label">Giờ</label>
+              <input type="time" id="mtx-time" class="form-input" required />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="tx-note" class="form-label">Ghi chú / Tên món</label>
-            <input type="text" id="tx-note" class="form-input" placeholder="VD: Bún bò, Phúc Long, Hóa đơn siêu thị..." />
+            <label for="mtx-note" class="form-label">Ghi chú</label>
+            <input type="text" id="mtx-note" class="form-input" placeholder="VD: Ăn sáng, Đổ xăng, Tiền lương..." />
           </div>
 
-          <label class="toggle-box" for="tx-hide-stats">
+          <label class="toggle-box" for="mtx-hide-stats">
             <div>
               <div style="font-size:13px; font-weight:800; color:var(--slate-900);">👁️ Ẩn khỏi thống kê Thu/Chi</div>
-              <div style="font-size:11px; color:var(--slate-600);">Chỉ cộng/trừ số dư ví, không tính vào báo cáo ngày/tháng</div>
+              <div style="font-size:11px; color:var(--slate-600);">Chỉ cộng/trừ số dư ví, không tính vào báo cáo</div>
             </div>
-            <input type="checkbox" id="tx-hide-stats" />
+            <input type="checkbox" id="mtx-hide-stats" />
           </label>
 
-          <button type="submit" id="tx-submit-btn" class="btn btn-full btn-danger">💾 Lưu giao dịch</button>
+          <button type="submit" id="mtx-submit-btn" class="btn btn-full btn-danger">💾 Lưu giao dịch</button>
         </form>
       </div>
     </div>
 
     <!-- =======================================================================
-         MODAL 2: THÊM / SỬA SỐ DƯ GỐC VÍ
+         MODAL 1B: CHỤP HÓA ĐƠN / BỮA ĂN KIỂU LOCKET + CHỌN THƯ VIỆN
+         ======================================================================= -->
+    <div id="camera-tx-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 class="modal-title">📸 Chụp hóa đơn / Bữa ăn</h3>
+          <button type="button" class="modal-close" onclick="closeCameraTxModal()">✕</button>
+        </div>
+
+        <div class="locket-stage">
+          <video id="locket-video" class="locket-video hidden" autoplay playsinline muted></video>
+          <img id="locket-preview" class="locket-preview-img hidden" alt="Ảnh đã chụp" />
+          <div id="locket-placeholder" class="locket-placeholder" onclick="document.getElementById('native-photo-input').click()">
+            <div style="font-size: 32px; margin-bottom: 6px;">🖼️</div>
+            <div>Chạm để chọn ảnh từ thư viện</div>
+          </div>
+        </div>
+
+        <div class="locket-controls" id="locket-live-btns">
+          <button type="button" class="shutter-btn" title="Chụp ngay" onclick="snapLocketPhoto()"></button>
+          <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
+        </div>
+
+        <div class="locket-controls hidden" id="locket-captured-btns">
+          <button type="button" class="btn btn-sm btn-slate" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
+          <button type="button" class="btn btn-sm btn-slate" onclick="document.getElementById('native-photo-input').click()">🖼️ Thư viện</button>
+          <button type="button" id="btn-ai-scan" class="btn btn-sm btn-purple" onclick="scanReceiptWithAI()">✨ AI đọc hóa đơn</button>
+        </div>
+
+        <input type="file" id="native-photo-input" accept="image/*" class="hidden" onchange="handleNativePhotoSelected(event)" />
+
+        <form onsubmit="handleSaveCameraTx(event)">
+          <div class="seg-tabs">
+            <button type="button" id="ctx-type-expense" class="seg-btn active-expense" onclick="setCameraTxType('expense')">↑ Chi tiêu</button>
+            <button type="button" id="ctx-type-income" class="seg-btn" onclick="setCameraTxType('income')">↓ Thu nhập</button>
+          </div>
+          <input type="hidden" id="ctx-type" value="expense" />
+
+          <div class="form-group">
+            <label for="ctx-amount" class="form-label">Số tiền (đ)</label>
+            <input type="text" id="ctx-amount" inputmode="numeric" class="form-input tabular" style="font-weight: 900; font-size: 20px;" placeholder="0" required oninput="formatMoneyInput(this)" />
+          </div>
+
+          <div class="form-group">
+            <label for="ctx-wallet" class="form-label">Chọn ví</label>
+            <select id="ctx-wallet" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Danh mục</span>
+            <div id="ctx-cat-grid" class="cat-grid"></div>
+            <input type="hidden" id="ctx-category" value="Ăn uống" />
+          </div>
+
+          <div class="form-group">
+            <label for="ctx-note" class="form-label">Tên quán / Món đồ</label>
+            <input type="text" id="ctx-note" class="form-input" placeholder="VD: Phúc Long, Hóa đơn siêu thị..." />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px;" class="form-group">
+            <div>
+              <label for="ctx-date" class="form-label">Ngày</label>
+              <input type="date" id="ctx-date" class="form-input" required />
+            </div>
+            <div>
+              <label for="ctx-time" class="form-label">Giờ</label>
+              <input type="time" id="ctx-time" class="form-input" required />
+            </div>
+          </div>
+
+          <label class="toggle-box" for="ctx-hide-stats">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:var(--slate-900);">👁️ Ẩn khỏi thống kê Thu/Chi</div>
+              <div style="font-size:11px; color:var(--slate-600);">Chỉ cộng/trừ số dư ví, không tính vào báo cáo</div>
+            </div>
+            <input type="checkbox" id="ctx-hide-stats" />
+          </label>
+
+          <button type="submit" id="ctx-submit-btn" class="btn btn-full btn-danger">💾 Lưu ảnh & giao dịch</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 2: SỬA NHANH THÔNG TIN CHỦ SỞ HỮU (TỪ TRANG CHỦ)
+         ======================================================================= -->
+    <div id="owner-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 class="modal-title">👤 Thông tin chủ sở hữu</h3>
+          <button type="button" class="modal-close" onclick="closeOwnerModal()">✕</button>
+        </div>
+        <form onsubmit="handleSaveOwnerModal(event)">
+          <div class="form-group">
+            <label for="modal-owner-name" class="form-label">Tên chủ ví</label>
+            <input type="text" id="modal-owner-name" class="form-input" placeholder="Nhập tên của bạn..." required />
+          </div>
+          <div class="form-group">
+            <label for="modal-owner-motto" class="form-label">Khẩu hiệu / Mục tiêu tài chính</label>
+            <input type="text" id="modal-owner-motto" class="form-input" placeholder="VD: Quản lý chi tiêu thông minh" />
+          </div>
+          <button type="submit" class="btn btn-full btn-primary">💾 Lưu thông tin</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 3: THÊM / SỬA SỐ DƯ GỐC VÍ
          ======================================================================= -->
     <div id="wallet-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
@@ -1856,7 +2185,7 @@
           <div class="form-group">
             <label for="wallet-balance" class="form-label">Số dư thực tế hiện có (đ)</label>
             <input type="text" id="wallet-balance" inputmode="numeric" class="form-input tabular" placeholder="0" oninput="formatMoneyInput(this)" />
-            <div style="font-size:11px; color:var(--emerald-700); margin-top:4px; font-weight:600;">
+            <div style="font-size:11px; color:var(--teal-700); margin-top:4px; font-weight:600;">
               ✓ Cập nhật trực tiếp số dư ví mà không tạo khoản Thu/Chi ảo.
             </div>
           </div>
@@ -1879,7 +2208,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 3: CHUYỂN TIỀN GIỮA CÁC VÍ
+         MODAL 4: CHUYỂN TIỀN GIỮA CÁC VÍ
          ======================================================================= -->
     <div id="transfer-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
@@ -1911,7 +2240,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 4: CHI TIẾT LỊCH SỬ ĐẾM TIỀN (FULL 9 MỆNH GIÁ)
+         MODAL 5: CHI TIẾT LỊCH SỬ ĐẾM TIỀN (FULL 9 MỆNH GIÁ)
          ======================================================================= -->
     <div id="count-detail-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
@@ -1924,7 +2253,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 5: GHI CHÚ LỖI NHANH (TỪ HEADER)
+         MODAL 6: GHI CHÚ LỖI NHANH (CÓ KHUNG PREVIEW CHỌN TAY + COPY CHUẨN)
          ======================================================================= -->
     <div id="bug-modal" class="modal-backdrop hidden">
       <div class="modal-sheet">
@@ -1933,19 +2262,25 @@
           <button type="button" class="modal-close" onclick="closeBugModal()">✕</button>
         </div>
         <div class="form-group">
-          <label for="quick-bug-text" class="form-label">Mô tả lỗi hoặc tính năng muốn chỉnh (tự kèm giờ & tab hiện tại)</label>
-          <textarea id="quick-bug-text" rows="3" class="form-textarea" placeholder="VD: Chỗ lịch tháng bấm vào ngày 13 hơi nhỏ..."></textarea>
+          <label for="quick-bug-text" class="form-label">Mô tả lỗi hoặc tính năng muốn chỉnh (tự kèm giờ & tab)</label>
+          <textarea id="quick-bug-text" rows="3" class="form-textarea" placeholder="Nhập nội dung lỗi hoặc ý tưởng..."></textarea>
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:14px;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
           <button type="button" class="btn btn-full btn-primary" onclick="addBugFromModal()">💾 Lưu ghi chú</button>
-          <button type="button" class="btn btn-full btn-dark" onclick="copyAllBugs()">📋 Copy gửi AI</button>
+          <button type="button" class="btn btn-full btn-dark" onclick="copyAllBugs()">📋 Sao chép ghi chú</button>
         </div>
+
+        <div id="bug-copy-preview-wrap" class="form-group hidden">
+          <label for="bug-copy-preview" class="form-label">Bản tổng hợp sẵn sàng copy (chạm giữ để chọn nếu máy chặn copy tự động):</label>
+          <textarea id="bug-copy-preview" rows="4" class="form-textarea" readonly onclick="this.select(); this.setSelectionRange(0, 99999);"></textarea>
+        </div>
+
         <div id="modal-bug-list"></div>
       </div>
     </div>
 
     <!-- =======================================================================
-         MODAL 6: XEM ẢNH HÓA ĐƠN / LOCKET FULLSCREEN
+         MODAL 7: XEM ẢNH HÓA ĐƠN / LOCKET FULLSCREEN
          ======================================================================= -->
     <div id="photo-modal" class="modal-backdrop hidden" style="align-items:center;" onclick="closePhotoModal()">
       <div style="width:92%; max-width:420px; background:var(--white); border-radius:22px; padding:12px; box-shadow:var(--shadow-md);" onclick="event.stopPropagation()">
@@ -1956,7 +2291,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 7: HỘP THOẠI XÁC NHẬN IN-APP
+         MODAL 8: HỘP THOẠI XÁC NHẬN IN-APP
          ======================================================================= -->
     <div id="confirm-modal" class="modal-backdrop hidden" style="align-items:center;">
       <div class="confirm-box">
@@ -1995,7 +2330,7 @@
       } catch (e) {}
 
       // =======================================================================
-      // 2. CONSTANTS & DENOMINATIONS
+      // 2. CONSTANTS, DENOMINATIONS & DYNAMIC MOOD QUOTES
       // =======================================================================
       const STORAGE_KEY = 'nomoney_v3_data';
 
@@ -2011,6 +2346,69 @@
         { value: 1000,   label: '1.000 đ',   short: '1k',   color: '#475569' }
       ];
 
+      const MOOD_TIERS = [
+        {
+          id: 'empty',
+          max: 0,
+          cls: 'tier-empty',
+          badges: ['VÍ RỖNG', 'VÔ SẢN'],
+          quotes: [
+            'Đếm đi đếm lại... vẫn no money!',
+            'Ví mỏng như tờ giấy, gió thổi nhẹ là bay.',
+            'Tài khoản 0 đồng, tâm hồn thanh thản không lo mất trộm.',
+            'Hôm nay hít khí trời sống qua ngày vậy.'
+          ]
+        },
+        {
+          id: 'low',
+          max: 199999,
+          cls: 'tier-low',
+          badges: ['SINH TỒN', 'BÁO ĐỘNG'],
+          quotes: [
+            'Còn đúng cái nịt, tiêu pha nhớ nhìn trước ngó sau!',
+            'Chế độ mì gói cuối tháng chính thức kích hoạt.',
+            'Ví đang thở oxy, hạn chế mở app mua sắm nhé!',
+            'Tiền ít thì tiêu kiểu quý tộc nghèo vậy.'
+          ]
+        },
+        {
+          id: 'mid',
+          max: 1999999,
+          cls: 'tier-mid',
+          badges: ['TẠM ỔN', 'ĐỦ XÀI'],
+          quotes: [
+            'Đủ ăn đủ mặc, chưa giàu nhưng cũng không tới nỗi đói.',
+            'Cơm áo gạo tiền tạm ổn, giữ vững phong độ nhé!',
+            'Ví có chút hơi ấm rồi đấy, đừng vung tay quá trán.',
+            'Trà sữa vẫn uống được, nhưng nhớ chọn size M thôi.'
+          ]
+        },
+        {
+          id: 'high',
+          max: 9999999,
+          cls: 'tier-high',
+          badges: ['RỦNG RỈNH', 'KHÁ GIẢ'],
+          quotes: [
+            'Ví dày lên trông thấy, đi ăn không cần nhìn giá bên phải nữa!',
+            'Phong độ ổn định, tiếp tục tích tiểu thành đại nào!',
+            'Có của ăn của để rồi, nhớ trích một ít bỏ ống nhé.',
+            'Tài chính vững vàng, nhìn số dư mà mát cả lòng!'
+          ]
+        },
+        {
+          id: 'rich',
+          max: Infinity,
+          cls: 'tier-rich',
+          badges: ['ĐẠI GIA', 'CHỦ TỊCH'],
+          quotes: [
+            'Xin chào Chủ tịch! Hôm nay định giải ngân vào đâu đây?',
+            'Tiền đẻ ra tiền, nhìn số dư mà hoa cả mắt!',
+            'Đỉnh nóc kịch trần! Ví này không còn là NoMoney nữa rồi.',
+            'Đại gia giấu mặt là đây chứ đâu, ngưỡng mộ quá!'
+          ]
+        }
+      ];
+
       const WALLET_PRESETS = [
         { name: 'MoMo',        icon: '📱', color: '#a50064' },
         { name: 'BIDV',        icon: '🏦', color: '#005b52' },
@@ -2018,11 +2416,11 @@
         { name: 'MB Bank',     icon: '🏦', color: '#141ed2' },
         { name: 'Techcombank', icon: '🏦', color: '#d91c24' },
         { name: 'ZaloPay',     icon: '📱', color: '#0068ff' },
-        { name: 'Quỹ đen',     icon: '🕵️', color: '#334155' }
+        { name: 'Tiết kiệm',   icon: '🐷', color: '#d97706' }
       ];
 
       const WALLET_ICONS = ['💵', '🏦', '📱', '💳', '🐷', '🕵️', '💼'];
-      const WALLET_COLORS = ['#059669', '#a50064', '#005b52', '#006b3f', '#141ed2', '#d91c24', '#0068ff', '#d97706', '#7c3aed', '#334155'];
+      const WALLET_COLORS = ['#0f766e', '#a50064', '#005b52', '#006b3f', '#141ed2', '#d91c24', '#0068ff', '#d97706', '#7c3aed', '#334155'];
 
       const EXPENSE_CATS = [
         { name: 'Ăn uống',  icon: '🍜' },
@@ -2051,8 +2449,12 @@
 
       function defaultState() {
         return {
+          owner: {
+            name: 'Chủ ví NoMoney',
+            motto: 'Quản lý chi tiêu thông minh'
+          },
           wallets: [
-            { id: 'cash', name: 'Tiền mặt', icon: '💵', color: '#059669', balance: 0, isCash: true }
+            { id: 'cash', name: 'Tiền mặt', icon: '💵', color: '#0f766e', balance: 0, isCash: true }
           ],
           transactions: [],
           countHistory: [],
@@ -2061,9 +2463,11 @@
         };
       }
 
-      // Active counter state in memory (ALWAYS starts fresh at 0 on open / tab switch / after save)
       let activeCounts = emptyCounts();
       let currentTab = 'overview';
+      let currentMoodTierId = '';
+      let currentMoodBadge = 'VÍ RỖNG';
+      let currentMoodQuote = 'Đếm đi đếm lại... vẫn no money!';
 
       // =======================================================================
       // 3. STATE LOAD, NORMALIZE & SAVE
@@ -2072,20 +2476,25 @@
         const st = defaultState();
         if (!raw || typeof raw !== 'object') return st;
 
+        if (raw.owner && typeof raw.owner === 'object') {
+          st.owner.name = String(raw.owner.name || 'Chủ ví NoMoney');
+          st.owner.motto = String(raw.owner.motto || 'Quản lý chi tiêu thông minh');
+        }
+
         if (Array.isArray(raw.wallets) && raw.wallets.length > 0) {
           st.wallets = raw.wallets.map(function (w) {
             return {
               id: String(w.id || ('w_' + Date.now() + Math.random())),
               name: String(w.name || 'Ví'),
               icon: String(w.icon || '🏦'),
-              color: String(w.color || '#059669'),
+              color: String(w.color || '#0f766e'),
               balance: Number(w.balance) || 0,
               isCash: Boolean(w.isCash || w.id === 'cash')
             };
           });
         }
         if (!st.wallets.some(function (w) { return w.isCash || w.id === 'cash'; })) {
-          st.wallets.unshift({ id: 'cash', name: 'Tiền mặt', icon: '💵', color: '#059669', balance: 0, isCash: true });
+          st.wallets.unshift({ id: 'cash', name: 'Tiền mặt', icon: '💵', color: '#0f766e', balance: 0, isCash: true });
         }
 
         if (Array.isArray(raw.transactions)) {
@@ -2133,7 +2542,7 @@
               id: String(f.id || ('bug_' + Date.now() + Math.random())),
               text: String(f.text || ''),
               timestamp: String(f.timestamp || ''),
-              tab: String(f.tab || 'Tổng quan')
+              tab: String(f.tab || 'Ví & Tổng')
             };
           });
         }
@@ -2146,7 +2555,7 @@
       }
 
       function loadState() {
-        const keys = [STORAGE_KEY, 'nomoney_app_data', 'nomoney_v2_data'];
+        const keys = [STORAGE_KEY, 'nomoney_data', 'nomoney_v2', 'nomoney_state', 'nomoney_app_data', 'nomoney_v2_data'];
         for (let i = 0; i < keys.length; i++) {
           try {
             const raw = localStorage.getItem(keys[i]);
@@ -2167,7 +2576,7 @@
       }
 
       // =======================================================================
-      // 4. UTILITIES
+      // 4. UTILITIES & ROCK-SOLID CLIPBOARD HELPER
       // =======================================================================
       function getTodayISO() {
         const d = new Date();
@@ -2229,6 +2638,33 @@
         return '📌';
       }
 
+      function copyTextReliably(text) {
+        let copied = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            navigator.clipboard.writeText(text).catch(function () {});
+            copied = true;
+          } catch (e) {}
+        }
+        return copied;
+      }
+
       function showToast(msg, type) {
         const container = document.getElementById('toast-container');
         if (!container) return;
@@ -2262,7 +2698,7 @@
       });
 
       // =======================================================================
-      // 5. NAVIGATION (AUTO-RESETS COUNTER WHEN ENTERING 'ĐẾM TIỀN')
+      // 5. NAVIGATION & ACCORDION
       // =======================================================================
       const TAB_NAMES = {
         overview: 'Ví & Tổng',
@@ -2281,32 +2717,53 @@
           if (btn) btn.classList.toggle('active', t === tab);
         });
 
-        // CRITICAL: Every time user switches to 'Đếm tiền', start a fresh counting session at 0
         if (tab === 'counter') {
           window.resetActiveCounter(false);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
+      window.toggleAccordion = function (cardId) {
+        const el = document.getElementById(cardId);
+        if (el) el.classList.toggle('open');
+      };
+
       // =======================================================================
-      // 6. HEADER & TAB 1 (VÍ & TỔNG)
+      // 6. DYNAMIC MOOD QUOTES, OWNER STRIP & TAB 1 (VÍ & TỔNG)
       // =======================================================================
-      function updateHeaderSatire(total) {
-        const badge = document.getElementById('header-satire-badge');
-        const tagline = document.getElementById('ov-tagline');
-        if (total <= 0) {
-          badge.textContent = 'VÍ RỖNG';
-          tagline.textContent = 'Ví sạch bóng không một hạt bụi 🕸️';
-        } else if (total < 500000) {
-          badge.textContent = 'ĐANG THỞ OXY';
-          tagline.textContent = 'Cầm cự qua ngày bằng niềm tin & mì tôm 🍜';
-        } else if (total < 5000000) {
-          badge.textContent = 'TẠM SỐNG SÓT';
-          tagline.textContent = 'Đủ đổ xăng & cà phê chống buồn ngủ ☕';
-        } else {
-          badge.textContent = 'ĐẠI GIA GIẤY';
-          tagline.textContent = 'Nhìn số dư cũng oai nhưng tiêu phát là hết 😎';
+      function getTierForBalance(total) {
+        for (let i = 0; i < MOOD_TIERS.length; i++) {
+          if (total <= MOOD_TIERS[i].max) return MOOD_TIERS[i];
         }
+        return MOOD_TIERS[0];
+      }
+
+      function pickRandomItem(arr, exclude) {
+        if (!arr || arr.length === 0) return '';
+        if (arr.length === 1) return arr[0];
+        let candidate = arr[Math.floor(Math.random() * arr.length)];
+        if (candidate === exclude) {
+          candidate = arr[(arr.indexOf(candidate) + 1) % arr.length];
+        }
+        return candidate;
+      }
+
+      function updateMoodDisplay(forceNew) {
+        const total = state.wallets.reduce(function (s, w) { return s + (Number(w.balance) || 0); }, 0);
+        const tier = getTierForBalance(total);
+
+        if (forceNew || currentMoodTierId !== tier.id) {
+          currentMoodTierId = tier.id;
+          currentMoodBadge = pickRandomItem(tier.badges, currentMoodBadge);
+          currentMoodQuote = pickRandomItem(tier.quotes, currentMoodQuote);
+        }
+
+        const badge = document.getElementById('header-satire-badge');
+        badge.textContent = currentMoodBadge;
+        badge.className = 'satire-badge ' + tier.cls;
+
+        document.getElementById('header-mood-quote').textContent = currentMoodQuote;
+        document.getElementById('ov-tagline').textContent = '💬 ' + currentMoodQuote;
 
         const bugBadge = document.getElementById('header-bug-count');
         if (state.feedbackNotes.length > 0) {
@@ -2317,10 +2774,53 @@
         }
       }
 
+      window.shuffleMoodQuote = function () {
+        updateMoodDisplay(true);
+      };
+
+      function renderOwnerInfo() {
+        const name = state.owner.name || 'Chủ ví NoMoney';
+        const motto = state.owner.motto || 'Quản lý chi tiêu thông minh';
+        document.getElementById('ov-owner-name').textContent = name;
+        document.getElementById('ov-owner-motto').textContent = motto;
+        document.getElementById('acc-owner-preview').textContent = name + ' • ' + motto;
+        document.getElementById('set-owner-name').value = name;
+        document.getElementById('set-owner-motto').value = motto;
+      }
+
+      window.openOwnerModal = function () {
+        document.getElementById('modal-owner-name').value = state.owner.name || 'Chủ ví NoMoney';
+        document.getElementById('modal-owner-motto').value = state.owner.motto || 'Quản lý chi tiêu thông minh';
+        document.getElementById('owner-modal').classList.remove('hidden');
+      };
+
+      window.closeOwnerModal = function () {
+        document.getElementById('owner-modal').classList.add('hidden');
+      };
+
+      window.handleSaveOwnerModal = function (e) {
+        e.preventDefault();
+        state.owner.name = document.getElementById('modal-owner-name').value.trim() || 'Chủ ví NoMoney';
+        state.owner.motto = document.getElementById('modal-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
+        saveState();
+        renderOwnerInfo();
+        window.closeOwnerModal();
+        showToast('Đã cập nhật thông tin chủ sở hữu!');
+      };
+
+      window.saveOwnerFromSettings = function () {
+        state.owner.name = document.getElementById('set-owner-name').value.trim() || 'Chủ ví NoMoney';
+        state.owner.motto = document.getElementById('set-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
+        saveState();
+        renderOwnerInfo();
+        showToast('Đã lưu thông tin chủ sở hữu!');
+      };
+
       function renderOverview() {
+        renderOwnerInfo();
         const total = state.wallets.reduce(function (s, w) { return s + (Number(w.balance) || 0); }, 0);
         document.getElementById('ov-total-balance').textContent = formatVND(total);
-        updateHeaderSatire(total);
+        updateMoodDisplay(false);
 
         const curMonth = getTodayISO().slice(0, 7);
         let inc = 0, exp = 0;
@@ -2333,7 +2833,6 @@
         document.getElementById('ov-month-income').textContent = '+' + formatVND(inc);
         document.getElementById('ov-month-expense').textContent = '-' + formatVND(exp);
 
-        // Wallets
         document.getElementById('wallet-list').innerHTML = state.wallets.map(function (w) {
           const isCash = w.isCash || w.id === 'cash';
           return (
@@ -2343,7 +2842,7 @@
                 '<div class="wallet-info">' +
                   '<div class="wallet-name-row">' +
                     '<span class="wallet-name">' + escapeHtml(w.name) + '</span>' +
-                    (isCash ? '<span class="wallet-badge">Đếm tiền</span>' : '') +
+                    (isCash ? '<span class="wallet-badge">Tiền mặt</span>' : '') +
                   '</div>' +
                   '<div class="wallet-balance tabular">' + formatVND(w.balance) + '</div>' +
                 '</div>' +
@@ -2356,24 +2855,23 @@
           );
         }).join('');
 
-        // Recent visible transactions
         const visibleRecent = state.transactions.filter(function (t) { return !t.hiddenFromStats; }).slice(0, 5);
         const recentEl = document.getElementById('recent-tx-list');
         if (visibleRecent.length === 0) {
-          recentEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào. Bấm nút <strong>📸</strong> ở giữa thanh dưới để chụp hóa đơn hoặc ghi tay!</div>';
+          recentEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào. Bấm <strong>✍️ Ghi thu / chi</strong> hoặc <strong>📸 Chụp hóa đơn</strong> để bắt đầu!</div>';
         } else {
           recentEl.innerHTML = visibleRecent.map(function (tx) { return buildTxHtml(tx, false); }).join('');
         }
       }
 
       // =======================================================================
-      // 7. TAB 2: SỔ & LỊCH CHI TIÊU (MONTHLY CALENDAR + HIDDEN TRANSACTIONS)
+      // 7. TAB 2: SỔ & LỊCH CHI TIÊU
       // =======================================================================
       const nowD = new Date();
       let calYear = nowD.getFullYear();
-      let calMonth = nowD.getMonth(); // 0-11
+      let calMonth = nowD.getMonth();
       let selectedDayISO = null;
-      let ledgerFilter = 'visible'; // 'visible' | 'expense' | 'income' | 'hidden'
+      let ledgerFilter = 'visible';
 
       window.changeCalMonth = function (delta) {
         calMonth += delta;
@@ -2406,7 +2904,6 @@
         const monthPrefix = calYear + '-' + String(calMonth + 1).padStart(2, '0');
         document.getElementById('cal-month-label').textContent = 'Tháng ' + (calMonth + 1) + ' / ' + calYear;
 
-        // Aggregate daily visible income & expense
         const dayStats = {};
         state.transactions.forEach(function (tx) {
           if (tx.hiddenFromStats || !tx.date || !tx.date.startsWith(monthPrefix)) return;
@@ -2415,8 +2912,8 @@
           if (tx.type === 'income') dayStats[tx.date].inc += tx.amount;
         });
 
-        const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0 Sun .. 6 Sat
-        const startOffset = (firstDay + 6) % 7; // Monday = 0
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const startOffset = (firstDay + 6) % 7;
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
         const todayISO = getTodayISO();
 
@@ -2572,7 +3069,7 @@
       };
 
       // =======================================================================
-      // 8. TAB 3: ĐẾM TIỀN & LỊCH SỬ ĐẾM TIỀN CHI TIẾT TỪNG LẦN
+      // 8. TAB 3: ĐẾM TIỀN (BUG FIX 1: NO DIFFERENCE / COMPARISON DISPLAY)
       // =======================================================================
       function buildDenomRowsOnce() {
         const listEl = document.getElementById('denom-list');
@@ -2616,40 +3113,11 @@
           }
         });
 
-        const cashW = getCashWallet();
-        const bookCash = cashW ? (Number(cashW.balance) || 0) : 0;
-        const diff = total - bookCash;
-
-        // Top Card
         document.getElementById('cnt-top-total').textContent = formatVND(total);
-        document.getElementById('cnt-top-subline').textContent = totalNotes + ' tờ • Ví Tiền mặt: ' + formatVND(bookCash);
-        const topPill = document.getElementById('cnt-top-pill');
-        if (diff === 0) {
-          topPill.className = 'status-pill ok';
-          topPill.textContent = '✓ Khớp ví Tiền mặt';
-        } else if (diff > 0) {
-          topPill.className = 'status-pill diff-pos';
-          topPill.textContent = 'Lệch +' + formatVND(diff);
-        } else {
-          topPill.className = 'status-pill diff-neg';
-          topPill.textContent = 'Lệch ' + formatVND(diff);
-        }
+        document.getElementById('cnt-top-notes').textContent = totalNotes + ' tờ';
 
-        // Bottom Summary Card
         document.getElementById('cnt-bot-total').textContent = formatVND(total);
         document.getElementById('cnt-bot-notes').textContent = totalNotes + ' tờ';
-        document.getElementById('cnt-bot-cash').textContent = formatVND(bookCash);
-        const botStatus = document.getElementById('cnt-bot-status');
-        if (diff === 0) {
-          botStatus.className = 'diff-text-ok tabular';
-          botStatus.textContent = '✓ Khớp ví';
-        } else if (diff > 0) {
-          botStatus.className = 'diff-text-pos tabular';
-          botStatus.textContent = 'Thừa +' + formatVND(diff);
-        } else {
-          botStatus.className = 'diff-text-neg tabular';
-          botStatus.textContent = 'Thiếu ' + formatVND(diff);
-        }
       }
 
       window.stepDenom = function (val, delta) {
@@ -2710,29 +3178,14 @@
         if (syncToWallet) {
           const cashW = getCashWallet();
           if (cashW) {
-            const diff = total - (Number(cashW.balance) || 0);
             cashW.balance = total;
-            if (diff !== 0) {
-              state.transactions.unshift({
-                id: 'tx_' + Date.now(),
-                type: diff > 0 ? 'income' : 'expense',
-                amount: Math.abs(diff),
-                walletId: cashW.id,
-                category: 'Kiểm kê tiền mặt',
-                date: dateISO,
-                time: timeStr,
-                note: diff > 0 ? 'Khớp kiểm kê tiền mặt (dư)' : 'Khớp kiểm kê tiền mặt (thiếu)',
-                hiddenFromStats: true
-              });
-            }
           }
         }
 
         saveState();
-        // Reset counter immediately after saving so next session starts clean
         window.resetActiveCounter(false);
         renderAll();
-        showToast(syncToWallet ? ('Đã lưu lịch sử & khớp ví: ' + formatVND(total)) : ('Đã lưu lịch sử đếm: ' + formatVND(total)));
+        showToast(syncToWallet ? ('Đã lưu & cập nhật ví Tiền mặt: ' + formatVND(total)) : ('Đã lưu lịch sử đếm: ' + formatVND(total)));
       };
 
       function renderCountHistory() {
@@ -2753,7 +3206,7 @@
             '<div class="count-hist-card" onclick="openCountDetailModal(\'' + item.id + '\')">' +
               '<div class="count-hist-top">' +
                 '<span class="count-hist-time">🕒 ' + formatDateVN(item.date) + ' • ' + escapeHtml(item.time) + '</span>' +
-                '<span class="count-hist-badge ' + item.syncMode + '">' + (item.syncMode === 'sync' ? 'Đã khớp ví' : 'Chỉ ghi lịch sử') + '</span>' +
+                '<span class="count-hist-badge ' + item.syncMode + '">' + (item.syncMode === 'sync' ? 'Đã cập nhật ví' : 'Chỉ lưu lịch sử') + '</span>' +
               '</div>' +
               '<div class="count-hist-main">' +
                 '<span class="count-hist-amount tabular">' + formatVND(item.totalAmount) + '</span>' +
@@ -2782,17 +3235,17 @@
         }).join('');
 
         document.getElementById('count-detail-body').innerHTML =
-          '<div style="background:var(--emerald-50); border:1px solid #a7f3d0; border-radius:14px; padding:12px; margin-bottom:10px;">' +
-            '<div style="font-size:12px; color:var(--emerald-800); font-weight:700;">🕒 ' + formatDateVN(item.date) + ' lúc ' + escapeHtml(item.time) + '</div>' +
-            '<div style="font-size:24px; font-weight:900; color:var(--emerald-900); margin:4px 0;">' + formatVND(item.totalAmount) + '</div>' +
-            '<div style="font-size:12px; color:var(--slate-700); font-weight:700;">Tổng cộng: ' + item.totalNotes + ' tờ (' + (item.syncMode === 'sync' ? 'Đã khớp ví Tiền mặt' : 'Chỉ lưu lịch sử') + ')</div>' +
+          '<div style="background:var(--teal-50); border:1px solid #99f6e4; border-radius:14px; padding:12px; margin-bottom:10px;">' +
+            '<div style="font-size:12px; color:var(--teal-900); font-weight:700;">🕒 ' + formatDateVN(item.date) + ' lúc ' + escapeHtml(item.time) + '</div>' +
+            '<div style="font-size:24px; font-weight:900; color:var(--teal-950); margin:4px 0;">' + formatVND(item.totalAmount) + '</div>' +
+            '<div style="font-size:12px; color:var(--slate-700); font-weight:700;">Tổng cộng: ' + item.totalNotes + ' tờ (' + (item.syncMode === 'sync' ? 'Đã cập nhật ví Tiền mặt' : 'Chỉ lưu lịch sử') + ')</div>' +
           '</div>' +
           '<table class="detail-table">' +
             '<thead><tr><th>Mệnh giá</th><th style="text-align:center;">Số tờ</th><th style="text-align:right;">Thành tiền</th></tr></thead>' +
             '<tbody>' + rows + '</tbody>' +
           '</table>' +
           '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-            '<button type="button" class="btn btn-full btn-primary" onclick="loadCountIntoBoard(\'' + item.id + '\')">📥 Nạp lại lên bảng đếm</button>' +
+            '<button type="button" class="btn btn-full btn-primary" onclick="loadCountIntoBoard(\'' + item.id + '\')">📥 Nạp lên bảng đếm</button>' +
             '<button type="button" class="btn btn-full btn-danger-soft" onclick="deleteCountHistoryItem(\'' + item.id + '\')">🗑️ Xóa bản ghi</button>' +
           '</div>';
 
@@ -2826,56 +3279,148 @@
       };
 
       // =======================================================================
-      // 9. LOCKET CAMERA + AI RECEIPT SCANNER + MANUAL TX MODAL
+      // 9. BUG FIX 2: SEPARATE MANUAL ENTRY & CAMERA CAPTURE MODALS
       // =======================================================================
-      let cameraStream = null;
-      let facingMode = 'environment';
+      function populateWalletSelect(selectId) {
+        document.getElementById(selectId).innerHTML = state.wallets.map(function (w) {
+          return '<option value="' + w.id + '">' + escapeHtml(w.icon + ' ' + w.name + ' (' + formatVND(w.balance) + ')') + '</option>';
+        }).join('');
+      }
+
+      function renderCatGridFor(prefix, type) {
+        const list = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
+        const hiddenInput = document.getElementById(prefix + '-category');
+        let cur = hiddenInput.value;
+        if (!list.some(function (c) { return c.name === cur; })) cur = list[0].name;
+        hiddenInput.value = cur;
+
+        document.getElementById(prefix + '-cat-grid').innerHTML = list.map(function (c) {
+          return '<button type="button" class="cat-btn' + (c.name === cur ? ' active' : '') + '" onclick="selectCatFor(\'' + prefix + '\', \'' + c.name + '\')">' +
+            '<span style="font-size:18px;line-height:1;">' + c.icon + '</span>' +
+            '<span>' + c.name + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      window.selectCatFor = function (prefix, name) {
+        document.getElementById(prefix + '-category').value = name;
+        renderCatGridFor(prefix, document.getElementById(prefix + '-type').value);
+      };
+
+      window.quickAddMoney = function (inputId, add) {
+        const el = document.getElementById(inputId);
+        const next = parseMoney(el.value) + add;
+        el.value = next.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      };
+
+      // --- 9A. MANUAL ENTRY MODAL ---
+      window.setManualTxType = function (type) {
+        document.getElementById('mtx-type').value = type;
+        document.getElementById('mtx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
+        document.getElementById('mtx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
+        const btn = document.getElementById('mtx-submit-btn');
+        btn.className = 'btn btn-full ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
+        renderCatGridFor('mtx', type);
+      };
+
+      window.openManualTxModal = function () {
+        populateWalletSelect('mtx-wallet');
+        document.getElementById('mtx-amount').value = '';
+        document.getElementById('mtx-note').value = '';
+        document.getElementById('mtx-date').value = selectedDayISO || getTodayISO();
+        document.getElementById('mtx-time').value = getNowTimeStr();
+        document.getElementById('mtx-hide-stats').checked = false;
+        window.setManualTxType('expense');
+        document.getElementById('manual-tx-modal').classList.remove('hidden');
+      };
+
+      window.closeManualTxModal = function () {
+        document.getElementById('manual-tx-modal').classList.add('hidden');
+      };
+
+      window.handleSaveManualTx = function (e) {
+        e.preventDefault();
+        const type = document.getElementById('mtx-type').value;
+        const amount = parseMoney(document.getElementById('mtx-amount').value);
+        const wId = document.getElementById('mtx-wallet').value;
+        const cat = document.getElementById('mtx-category').value || 'Khác';
+        const date = document.getElementById('mtx-date').value || getTodayISO();
+        const time = document.getElementById('mtx-time').value || getNowTimeStr();
+        const note = document.getElementById('mtx-note').value.trim();
+        const hiddenFromStats = document.getElementById('mtx-hide-stats').checked;
+
+        if (amount <= 0) {
+          showToast('Vui lòng nhập số tiền lớn hơn 0!', 'error');
+          return;
+        }
+        const w = state.wallets.find(function (x) { return x.id === wId; });
+        if (!w) return;
+
+        if (type === 'expense') w.balance -= amount;
+        else w.balance += amount;
+
+        state.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: type,
+          amount: amount,
+          walletId: wId,
+          category: cat,
+          date: date,
+          time: time,
+          note: note || cat,
+          photo: '',
+          hiddenFromStats: hiddenFromStats
+        });
+
+        saveState();
+        window.closeManualTxModal();
+        renderAll();
+        showToast('Đã lưu giao dịch ' + formatVND(amount));
+      };
+
+      // --- 9B. LOCKET CAMERA & GALLERY PHOTO MODAL ---
+      let locketStream = null;
       let capturedPhotoDataUrl = '';
 
-      function stopCameraStream() {
-        if (cameraStream) {
+      function stopLocketCamera() {
+        if (locketStream) {
           try {
-            cameraStream.getTracks().forEach(function (t) { t.stop(); });
+            locketStream.getTracks().forEach(function (t) { t.stop(); });
           } catch (e) {}
-          cameraStream = null;
+          locketStream = null;
         }
         const vid = document.getElementById('locket-video');
         if (vid) vid.srcObject = null;
       }
 
       async function startLocketCamera() {
-        stopCameraStream();
+        capturedPhotoDataUrl = '';
         const vid = document.getElementById('locket-video');
         const prev = document.getElementById('locket-preview');
         const ph = document.getElementById('locket-placeholder');
-
         prev.classList.add('hidden');
         document.getElementById('locket-live-btns').classList.remove('hidden');
         document.getElementById('locket-captured-btns').classList.add('hidden');
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          vid.classList.add('hidden');
-          ph.classList.remove('hidden');
-          return;
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            locketStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: 'environment' },
+              audio: false
+            });
+            vid.srcObject = locketStream;
+            vid.classList.remove('hidden');
+            ph.classList.add('hidden');
+            return;
+          } catch (e) {}
         }
-
-        try {
-          cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: facingMode, width: { ideal: 720 }, height: { ideal: 720 } },
-            audio: false
-          });
-          vid.srcObject = cameraStream;
-          vid.classList.remove('hidden');
-          ph.classList.add('hidden');
-        } catch (err) {
-          vid.classList.add('hidden');
-          ph.classList.remove('hidden');
-        }
+        vid.classList.add('hidden');
+        ph.classList.remove('hidden');
       }
 
       function showCapturedPhoto(dataUrl) {
+        stopLocketCamera();
         capturedPhotoDataUrl = dataUrl;
-        stopCameraStream();
         document.getElementById('locket-video').classList.add('hidden');
         document.getElementById('locket-placeholder').classList.add('hidden');
         const prev = document.getElementById('locket-preview');
@@ -2887,30 +3432,23 @@
 
       window.snapLocketPhoto = function () {
         const vid = document.getElementById('locket-video');
-        if (!cameraStream || vid.classList.contains('hidden') || !vid.videoWidth) {
+        if (!locketStream || vid.classList.contains('hidden') || !vid.videoWidth) {
           document.getElementById('native-photo-input').click();
           return;
         }
-        const size = Math.min(vid.videoWidth, vid.videoHeight);
-        const sx = (vid.videoWidth - size) / 2;
-        const sy = (vid.videoHeight - size) / 2;
-        const target = Math.min(640, size);
+        const size = Math.min(vid.videoWidth, vid.videoHeight, 600);
+        const sx = (vid.videoWidth - Math.min(vid.videoWidth, vid.videoHeight)) / 2;
+        const sy = (vid.videoHeight - Math.min(vid.videoWidth, vid.videoHeight)) / 2;
+        const sDim = Math.min(vid.videoWidth, vid.videoHeight);
 
         const canvas = document.createElement('canvas');
-        canvas.width = target;
-        canvas.height = target;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(vid, sx, sy, size, size, 0, 0, target, target);
+        canvas.width = size;
+        canvas.height = size;
+        canvas.getContext('2d').drawImage(vid, sx, sy, sDim, sDim, 0, 0, size, size);
         showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.72));
       };
 
-      window.flipLocketCamera = function () {
-        facingMode = (facingMode === 'environment') ? 'user' : 'environment';
-        startLocketCamera();
-      };
-
       window.retakeLocketPhoto = function () {
-        capturedPhotoDataUrl = '';
         startLocketCamera();
       };
 
@@ -2921,7 +3459,7 @@
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
-            const maxDim = 720;
+            const maxDim = 600;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -2932,7 +3470,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.72));
+            showCapturedPhoto(canvas.toDataURL('image/jpeg', 0.7));
             e.target.value = '';
           };
           img.src = ev.target.result;
@@ -2942,16 +3480,17 @@
 
       window.scanReceiptWithAI = async function () {
         if (!capturedPhotoDataUrl) {
-          showToast('Hãy chụp hoặc chọn ảnh hóa đơn trước!', 'warn');
+          showToast('Hãy chọn ảnh hóa đơn từ thư viện trước!', 'warn');
           return;
         }
         if (!state.geminiApiKey) {
           openConfirmModal(
             'Chưa có mã AI miễn phí',
-            'Bạn cần dán Gemini API Key miễn phí trong tab Tiện ích để AI tự đọc hóa đơn. Mở cài đặt ngay?',
+            'Bạn cần dán Gemini API Key miễn phí trong tab Tiện ích → Cấu hình AI đọc hóa đơn. Mở cài đặt ngay?',
             function () {
-              window.closeCaptureModal();
+              window.closeCameraTxModal();
               window.switchTab('settings');
+              document.getElementById('acc-ai').classList.add('open');
               setTimeout(function () { document.getElementById('gemini-key-input').focus(); }, 200);
             }
           );
@@ -2981,9 +3520,7 @@
           });
 
           const data = await resp.json();
-          if (!resp.ok) {
-            throw new Error((data.error && data.error.message) || 'Lỗi API');
-          }
+          if (!resp.ok) throw new Error('Lỗi API');
 
           const rawText = data.candidates[0].content.parts[0].text || '';
           const jsonMatch = rawText.match(/\{[\s\S]*\}/);
@@ -2991,18 +3528,12 @@
           const parsed = JSON.parse(jsonMatch[0]);
 
           if (parsed.amount && Number(parsed.amount) > 0) {
-            const amtEl = document.getElementById('tx-amount');
+            const amtEl = document.getElementById('ctx-amount');
             amtEl.value = Math.round(Number(parsed.amount)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
           }
-          if (parsed.note) {
-            document.getElementById('tx-note').value = String(parsed.note);
-          }
-          if (parsed.type === 'income' || parsed.type === 'expense') {
-            window.setTxType(parsed.type);
-          }
-          if (parsed.category) {
-            window.selectTxCat(String(parsed.category));
-          }
+          if (parsed.note) document.getElementById('ctx-note').value = String(parsed.note);
+          if (parsed.type === 'income' || parsed.type === 'expense') window.setCameraTxType(parsed.type);
+          if (parsed.category) window.selectCatFor('ctx', String(parsed.category));
           showToast('✨ AI đã đọc xong hóa đơn!');
         } catch (err) {
           showToast('AI không đọc được ảnh này hoặc sai API Key!', 'error');
@@ -3012,92 +3543,47 @@
         }
       };
 
-      window.setCaptureView = function (view) {
-        const isCam = view === 'camera';
-        document.getElementById('cap-mode-cam').className = 'seg-btn' + (isCam ? ' active-neutral' : '');
-        document.getElementById('cap-mode-manual').className = 'seg-btn' + (!isCam ? ' active-neutral' : '');
-        document.getElementById('locket-camera-section').classList.toggle('hidden', !isCam);
-        if (isCam && !capturedPhotoDataUrl) {
-          startLocketCamera();
-        } else if (!isCam) {
-          stopCameraStream();
-        }
-      };
-
-      function populateTxWallets() {
-        document.getElementById('tx-wallet').innerHTML = state.wallets.map(function (w) {
-          return '<option value="' + w.id + '">' + escapeHtml(w.icon + ' ' + w.name + ' (' + formatVND(w.balance) + ')') + '</option>';
-        }).join('');
-      }
-
-      function renderTxCats(type) {
-        const list = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
-        let cur = document.getElementById('tx-category').value;
-        if (!list.some(function (c) { return c.name === cur; })) cur = list[0].name;
-        document.getElementById('tx-category').value = cur;
-
-        document.getElementById('tx-cat-grid').innerHTML = list.map(function (c) {
-          return '<button type="button" class="cat-btn' + (c.name === cur ? ' active' : '') + '" onclick="selectTxCat(\'' + c.name + '\')">' +
-            '<span style="font-size:18px;line-height:1;">' + c.icon + '</span>' +
-            '<span>' + c.name + '</span>' +
-          '</button>';
-        }).join('');
-      }
-
-      window.selectTxCat = function (name) {
-        document.getElementById('tx-category').value = name;
-        renderTxCats(document.getElementById('tx-type').value);
-      };
-
-      window.setTxType = function (type) {
-        document.getElementById('tx-type').value = type;
-        document.getElementById('tx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
-        document.getElementById('tx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
-        const btn = document.getElementById('tx-submit-btn');
+      window.setCameraTxType = function (type) {
+        document.getElementById('ctx-type').value = type;
+        document.getElementById('ctx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
+        document.getElementById('ctx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
+        const btn = document.getElementById('ctx-submit-btn');
         btn.className = 'btn btn-full ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
-        renderTxCats(type);
+        renderCatGridFor('ctx', type);
       };
 
-      window.quickAddTx = function (add) {
-        const el = document.getElementById('tx-amount');
-        const next = parseMoney(el.value) + add;
-        el.value = next.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      window.openCameraTxModal = function () {
+        populateWalletSelect('ctx-wallet');
+        document.getElementById('ctx-amount').value = '';
+        document.getElementById('ctx-note').value = '';
+        document.getElementById('ctx-date').value = selectedDayISO || getTodayISO();
+        document.getElementById('ctx-time').value = getNowTimeStr();
+        document.getElementById('ctx-hide-stats').checked = false;
+        window.setCameraTxType('expense');
+        document.getElementById('camera-tx-modal').classList.remove('hidden');
+        startLocketCamera();
       };
 
-      window.openCaptureModal = function (initialView) {
-        capturedPhotoDataUrl = '';
-        populateTxWallets();
-        document.getElementById('tx-amount').value = '';
-        document.getElementById('tx-note').value = '';
-        document.getElementById('tx-date').value = selectedDayISO || getTodayISO();
-        document.getElementById('tx-time').value = getNowTimeStr();
-        document.getElementById('tx-hide-stats').checked = false;
-        window.setTxType('expense');
-        document.getElementById('capture-modal').classList.remove('hidden');
-        window.setCaptureView(initialView || 'camera');
+      window.closeCameraTxModal = function () {
+        stopLocketCamera();
+        document.getElementById('camera-tx-modal').classList.add('hidden');
       };
 
-      window.closeCaptureModal = function () {
-        stopCameraStream();
-        document.getElementById('capture-modal').classList.add('hidden');
-      };
-
-      window.handleSaveTx = function (e) {
+      window.handleSaveCameraTx = function (e) {
         e.preventDefault();
-        const type = document.getElementById('tx-type').value;
-        const amount = parseMoney(document.getElementById('tx-amount').value);
-        const wId = document.getElementById('tx-wallet').value;
-        const cat = document.getElementById('tx-category').value || 'Khác';
-        const date = document.getElementById('tx-date').value || getTodayISO();
-        const time = document.getElementById('tx-time').value || getNowTimeStr();
-        const note = document.getElementById('tx-note').value.trim();
-        const hiddenFromStats = document.getElementById('tx-hide-stats').checked;
+        const type = document.getElementById('ctx-type').value;
+        const amount = parseMoney(document.getElementById('ctx-amount').value);
+        const wId = document.getElementById('ctx-wallet').value;
+        const cat = document.getElementById('ctx-category').value || 'Khác';
+        const date = document.getElementById('ctx-date').value || getTodayISO();
+        const time = document.getElementById('ctx-time').value || getNowTimeStr();
+        const note = document.getElementById('ctx-note').value.trim();
+        const hiddenFromStats = document.getElementById('ctx-hide-stats').checked;
 
         if (amount <= 0) {
           showToast('Vui lòng nhập số tiền lớn hơn 0!', 'error');
           return;
         }
-
         const w = state.wallets.find(function (x) { return x.id === wId; });
         if (!w) return;
 
@@ -3118,9 +3604,9 @@
         });
 
         saveState();
-        window.closeCaptureModal();
+        window.closeCameraTxModal();
         renderAll();
-        showToast((type === 'expense' ? 'Đã chi ' : 'Đã thu ') + formatVND(amount) + (hiddenFromStats ? ' (đã ẩn thống kê)' : ''));
+        showToast('Đã lưu ảnh & giao dịch ' + formatVND(amount));
       };
 
       // =======================================================================
@@ -3294,11 +3780,12 @@
       };
 
       // =======================================================================
-      // 11. TAB 4: AI KEY, BUG FEEDBACK & BACKUP
+      // 11. TAB 4: AI KEY, BUG FEEDBACK (BUG FIX 3) & BACKUP (BUG FIX 4)
       // =======================================================================
       window.saveGeminiKey = function () {
         state.geminiApiKey = document.getElementById('gemini-key-input').value.trim();
         saveState();
+        document.getElementById('acc-ai-status').textContent = state.geminiApiKey ? 'Đã gắn mã Gemini API ✓' : 'Tùy chọn (Chưa gắn mã API)';
         showToast(state.geminiApiKey ? 'Đã lưu Gemini API Key!' : 'Đã xóa API Key');
       };
 
@@ -3312,17 +3799,18 @@
           id: 'bug_' + Date.now(),
           text: clean,
           timestamp: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr(),
-          tab: TAB_NAMES[currentTab] || 'Tổng quan'
+          tab: TAB_NAMES[currentTab] || 'Ví & Tổng'
         });
         saveState();
         renderBugs();
-        updateHeaderSatire(state.wallets.reduce(function (s, w) { return s + (Number(w.balance) || 0); }, 0));
+        updateMoodDisplay(false);
         showToast('Đã lưu ghi chú lỗi!');
         return true;
       }
 
       window.openBugModal = function () {
         document.getElementById('quick-bug-text').value = '';
+        document.getElementById('bug-copy-preview-wrap').classList.add('hidden');
         renderBugs();
         document.getElementById('bug-modal').classList.remove('hidden');
       };
@@ -3345,10 +3833,11 @@
         state.feedbackNotes = state.feedbackNotes.filter(function (b) { return b.id !== id; });
         saveState();
         renderBugs();
-        updateHeaderSatire(state.wallets.reduce(function (s, w) { return s + (Number(w.balance) || 0); }, 0));
+        updateMoodDisplay(false);
       };
 
       function renderBugs() {
+        document.getElementById('acc-bug-sub').textContent = state.feedbackNotes.length + ' ghi chú đã lưu';
         const html = state.feedbackNotes.length === 0
           ? '<div class="empty-state" style="padding:14px;">Chưa có ghi chú lỗi nào.</div>'
           : state.feedbackNotes.map(function (b) {
@@ -3369,24 +3858,26 @@
         if (mList) mList.innerHTML = html;
       }
 
+      // BUG FIX 3: Reliable synchronous clipboard copy + visible selectable fallback box
       window.copyAllBugs = function () {
         if (state.feedbackNotes.length === 0) {
           showToast('Danh sách ghi chú đang trống!', 'warn');
           return;
         }
-        const report = 'DANH SÁCH FEEDBACK / LỖI APP NOMONEY:\n' +
+        const report = 'DANH SÁCH GHI CHÚ / LỖI APP NOMONEY:\n' +
           state.feedbackNotes.map(function (b, idx) {
             return (idx + 1) + '. [' + b.timestamp + ' - Tab: ' + b.tab + '] ' + b.text;
           }).join('\n');
 
-        const ta = document.createElement('textarea');
-        ta.value = report;
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) {}
-        ta.remove();
-        showToast(ok ? 'Đã copy toàn bộ danh sách lỗi! Dán vào chat để sửa.' : 'Không copy được tự động, hãy xem trong tab Tiện ích.');
+        const previewWrap = document.getElementById('bug-copy-preview-wrap');
+        const previewBox = document.getElementById('bug-copy-preview');
+        if (previewWrap && previewBox && !document.getElementById('bug-modal').classList.contains('hidden')) {
+          previewBox.value = report;
+          previewWrap.classList.remove('hidden');
+        }
+
+        const ok = copyTextReliably(report);
+        showToast(ok ? 'Đã sao chép toàn bộ ghi chú!' : 'Đã hiện khung bên dưới, bấm giữ để sao chép!');
       };
 
       // Backup & Restore
@@ -3428,22 +3919,23 @@
       };
 
       window.copyBackupCode = function () {
+        const code = JSON.stringify(state);
         const box = document.getElementById('backup-code-box');
-        box.value = JSON.stringify(state);
-        box.focus();
-        box.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) {}
+        box.value = code;
+        const ok = copyTextReliably(code);
         showToast(ok ? 'Đã sao chép mã sao lưu! Dán vào Cloud Zalo để lưu.' : 'Hãy bấm giữ vào ô bên dưới để sao chép!');
       };
 
+      // BUG FIX 4: Clear restore code box immediately after successful restoration
       function applyRestoredData(jsonText) {
         try {
           const parsed = JSON.parse(jsonText);
           state = normalizeState(parsed);
           saveState();
+          const box = document.getElementById('backup-code-box');
+          if (box) box.value = '';
           renderAll();
-          showToast('Khôi phục toàn bộ dữ liệu thành công!');
+          showToast('Khôi phục dữ liệu thành công & đã dọn sạch ô mã!');
         } catch (e) {
           showToast('File hoặc mã sao lưu không hợp lệ!', 'error');
         }
@@ -3461,7 +3953,8 @@
       };
 
       window.restoreFromCode = function () {
-        const text = document.getElementById('backup-code-box').value.trim();
+        const box = document.getElementById('backup-code-box');
+        const text = box.value.trim();
         if (!text) {
           showToast('Vui lòng dán mã sao lưu vào ô trước!', 'warn');
           return;
@@ -3490,6 +3983,7 @@
         renderBugs();
         const keyInput = document.getElementById('gemini-key-input');
         if (keyInput) keyInput.value = state.geminiApiKey || '';
+        document.getElementById('acc-ai-status').textContent = state.geminiApiKey ? 'Đã gắn mã Gemini API ✓' : 'Tùy chọn (Chưa gắn mã API)';
       }
 
       buildDenomRowsOnce();
