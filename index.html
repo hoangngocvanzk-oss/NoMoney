@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>NoMoney - Sổ Thu Chi & Đếm Tiền Mặt</title>
   <style>
     /* =========================================================================
@@ -183,6 +186,22 @@
     .satire-badge.tier-mid   { background: #e0f2fe; color: #0369a1; }
     .satire-badge.tier-high  { background: #d1fae5; color: #047857; }
     .satire-badge.tier-rich  { background: #fef08a; color: #854d0e; }
+
+    .version-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ccfbf1;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .version-pill:active {
+      transform: scale(0.94);
+    }
 
     .header-actions {
       display: flex;
@@ -1775,6 +1794,7 @@
           <div class="brand-group">
             <div class="brand-icon" aria-hidden="true">👛</div>
             <h1 class="brand-title">NoMoney</h1>
+            <span id="header-version-pill" class="version-pill" title="Bấm để tải lại phiên bản mới nhất" onclick="forceReloadLatestVersion()">v3.5</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Bấm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div class="header-actions">
@@ -2028,6 +2048,15 @@
             <button type="button" class="btn btn-full btn-dark" style="margin-bottom:10px;" onclick="copyAllBugs()">📋 Sao chép ghi chú</button>
             <div id="settings-bug-list"></div>
           </div>
+        </div>
+
+        <!-- VERSION & FORCE UPDATE -->
+        <div class="card" style="padding: 13px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:13.5px; font-weight:800; color:var(--slate-900);">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.5</span></div>
+            <div style="font-size:11.5px; color:var(--slate-500);">Xóa cache trình duyệt & tải bản mới (giữ nguyên dữ liệu)</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
         </div>
 
         <!-- RESET DATA -->
@@ -2568,8 +2597,41 @@
       // =======================================================================
       // 2. CONSTANTS, DENOMINATIONS & DYNAMIC MOOD QUOTES
       // =======================================================================
+      const APP_VERSION = 'v3.5';
       const STORAGE_KEY = 'nomoney_v3_data';
       const FEEDBACK_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby4gB7bQoB3JHQGWYky2WE7xgZ-aPtoxPpa104LWNmC6mPbueG0m_VQXU29RTFbWm2fTw/exec';
+
+      // Tự động dọn Service Worker / CacheStorage cũ để tránh bị kẹt phiên bản cũ (không đụng tới localStorage)
+      async function purgeStaleBrowserCaches() {
+        try {
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (let i = 0; i < regs.length; i++) {
+              await regs[i].unregister();
+            }
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            for (let i = 0; i < keys.length; i++) {
+              await caches.delete(keys[i]);
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.forceReloadLatestVersion = async function () {
+        showToast('Đang dọn bộ nhớ đệm & tải bản mới nhất...');
+        await purgeStaleBrowserCaches();
+        setTimeout(function () {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', Date.now().toString());
+            window.location.replace(url.toString());
+          } catch (e) {
+            window.location.reload(true);
+          }
+        }, 350);
+      };
 
       const DENOMINATIONS = [
         { value: 500000, label: '500.000đ', color: '#0284c7' },
@@ -5075,6 +5137,7 @@
         renderSettings();
       }
 
+      purgeStaleBrowserCaches();
       initCategoryPickers();
       initWalletModalPickers();
       buildDenomRowsOnce();
