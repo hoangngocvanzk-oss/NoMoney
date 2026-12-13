@@ -1048,18 +1048,22 @@
     }
 
     .modal-head {
+      position: sticky;
+      top: -16px;
+      z-index: 5;
+      background: var(--white);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin: -4px 0 12px;
+      padding: 6px 0 10px;
       border-bottom: 1px solid var(--slate-100);
     }
 
     .modal-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--slate-900);
     }
@@ -1076,6 +1080,7 @@
 
     .form-group {
       margin-bottom: 11px;
+      min-width: 0;
     }
 
     .form-label {
@@ -1084,17 +1089,26 @@
       font-weight: 800;
       color: var(--slate-700);
       margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .form-input, .form-select, .form-textarea {
       width: 100%;
+      min-width: 0;
+      height: 42px;
       border: 1.5px solid var(--slate-300);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-size: 14px;
       color: var(--slate-900);
       background: var(--white);
       outline: none;
+    }
+
+    .form-textarea {
+      height: auto;
     }
 
     .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -1104,6 +1118,7 @@
     .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      align-items: end;
       gap: 8px;
     }
 
@@ -1120,38 +1135,11 @@
     .seg-tab-btn {
       border: none;
       border-radius: 9px;
-      padding: 8px;
+      padding: 9px 6px;
       font-size: 13px;
       font-weight: 800;
       background: transparent;
       color: var(--slate-600);
-      cursor: pointer;
-    }
-
-    .seg-tab-btn.active.expense {
-      background: var(--rose-600);
-      color: var(--white);
-    }
-
-    .seg-tab-btn.active.income {
-      background: var(--emerald-600);
-      color: var(--white);
-    }
-
-    .mood-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .mood-chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--slate-200);
-      background: var(--slate-50);
-      font-size: 12px;
-      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -1478,81 +1466,63 @@
            TAB 4: TIỆN ÍCH & CÀI ĐẶT
            ================================================================= -->
       <section id="tab-tools" class="tab-panel">
-        <!-- VERSION -->
-        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div>
-            <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.9</span></div>
-            <div style="font-size:11.5px; color:var(--slate-500);">Xóa cache trình duyệt &amp; tải bản mới (giữ nguyên dữ liệu)</div>
+        <!-- GỘP CẤU HÌNH AI & PHIÊN BẢN -->
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--slate-100);">
+            <div>
+              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.9</span></div>
+              <div style="font-size:11.5px; color:var(--slate-500);">Xóa cache trình duyệt &amp; tải bản mới (giữ nguyên dữ liệu)</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
           </div>
-          <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <div style="font-weight:800; font-size:14px;">✨ Trợ lý Gemini AI</div>
+            <span id="tools-ai-status-chip" class="status-chip locked">🔒 AI đang khóa</span>
+          </div>
+          <div style="font-size:12px; color:var(--slate-600); margin-bottom:8px;">
+            Khi chưa có API Key, app dùng bộ lọc từ khóa cơ bản. Gắn <b>Gemini API Key miễn phí</b> để mở khóa <b>AI đọc hóa đơn</b> và <b>AI phân tích Nhật ký nói đa khoản</b>:
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="password" id="gemini-api-key-input" class="form-input" placeholder="Dán mã AIzaSy... vào đây" />
+            <button type="button" class="btn btn-sm btn-ai" style="flex-shrink:0;" onclick="saveGeminiApiKey()">Lưu Key</button>
+          </div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn-link" onclick="openAiGuideModal()">📖 Xem hướng dẫn 3 bước lấy mã AI miễn phí →</button>
+          </div>
         </div>
 
-        <!-- MIC PERMISSION & AI UNLOCK -->
+        <!-- GỘP DỮ LIỆU, ĐỐI CHIẾU & BÁO LỖI -->
         <div class="card">
           <div class="section-header">
-            <h2 class="section-title">🎙️ Quyền Micro &amp; Mở khóa AI</h2>
+            <h2 class="section-title">🧰 Dữ liệu &amp; Tiện ích hệ thống</h2>
           </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div style="padding:10px; border-radius:12px; background:var(--slate-50); border:1px solid var(--slate-200);">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                <div>
-                  <div style="font-weight:800; font-size:13px;">Quyền ghi âm Micro</div>
-                  <div id="mic-perm-status-text" style="font-size:11.5px; color:var(--slate-500);">Bấm nút bên cạnh để kiểm tra &amp; xin quyền Micro</div>
-                </div>
-                <button type="button" class="btn btn-sm btn-primary" onclick="requestMicrophonePermission(true)">🎤 Cấp quyền Micro</button>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--slate-100);">
+              <div>
+                <div style="font-size:13px; font-weight:800;">📜 Lịch sử thao tác &amp; Đối chiếu</div>
+                <div style="font-size:11.5px; color:var(--slate-500);">Xem chi tiết Trước → Sau mọi lần thêm, sửa, xóa</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-soft" style="flex-shrink:0;" onclick="openAuditModal()">Mở sổ</button>
+            </div>
+
+            <div style="padding-bottom:10px; border-bottom:1px solid var(--slate-100);">
+              <div style="font-size:13px; font-weight:800; margin-bottom:6px;">💾 Sao lưu &amp; Khôi phục dữ liệu</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="exportBackupJSON()">⬇️ Xuất file sao lưu (.json)</button>
+                <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('backup-file-input').click()">⬆️ Nhập file khôi phục</button>
+                <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
               </div>
             </div>
 
-            <div style="padding:10px; border-radius:12px; background:var(--slate-50); border:1px solid var(--slate-200);">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                <div style="font-weight:800; font-size:13px;">Trạng thái Gemini AI</div>
-                <span id="tools-ai-status-chip" class="status-chip locked">🔒 AI đang khóa</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-size:13px; font-weight:800;">🐞 Báo lỗi &amp; Góp ý (Google Sheets)</div>
+                <div style="font-size:11.5px; color:var(--slate-500);">Đồng bộ ghi chú trực tiếp về Google Sheets</div>
               </div>
-              <div style="font-size:12px; color:var(--slate-600); margin-bottom:8px;">
-                Khi chưa có API Key, app dùng bộ lọc từ khóa cơ bản. Gắn <b>Gemini API Key miễn phí</b> để mở khóa <b>AI đọc hóa đơn</b> và <b>AI phân tích Nhật ký nói đa khoản</b> siêu mượt:
-              </div>
-              <div style="display:flex; gap:6px;">
-                <input type="password" id="gemini-api-key-input" class="form-input" placeholder="Dán mã AIzaSy... vào đây" />
-                <button type="button" class="btn btn-sm btn-ai" style="flex-shrink:0;" onclick="saveGeminiApiKey()">Lưu Key</button>
-              </div>
-              <div style="margin-top:6px;">
-                <button type="button" class="btn-link" onclick="openAiGuideModal()">📖 Xem hướng dẫn 3 bước lấy mã AI miễn phí →</button>
-              </div>
+              <button type="button" class="btn btn-sm btn-soft" style="flex-shrink:0;" onclick="openFeedbackModal()">Gửi ghi chú</button>
             </div>
-          </div>
-        </div>
-
-        <!-- AUDIT LOG -->
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">📜 Lịch sử thao tác &amp; Đối chiếu</h2>
-            <button type="button" class="btn btn-sm btn-soft" onclick="openAuditModal()">Mở sổ đối chiếu</button>
-          </div>
-          <div style="font-size:12px; color:var(--slate-600);">
-            Tự động ghi lại chi tiết <b>Trước → Sau</b> mỗi lần thêm, sửa, xóa giao dịch, đổi số dư ví hoặc đếm tiền mặt để đối chiếu khi cần.
-          </div>
-        </div>
-
-        <!-- BACKUP & RESTORE -->
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">💾 Sao lưu &amp; Khôi phục dữ liệu</h2>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-primary" onclick="exportBackupJSON()">⬇️ Xuất file sao lưu (.json)</button>
-            <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('backup-file-input').click()">⬆️ Nhập file khôi phục</button>
-            <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
-          </div>
-        </div>
-
-        <!-- FEEDBACK -->
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">🐞 Báo lỗi &amp; Góp ý (Google Sheets)</h2>
-            <button type="button" class="btn btn-sm btn-soft" onclick="openFeedbackModal()">Gửi ghi chú</button>
-          </div>
-          <div style="font-size:12px; color:var(--slate-600);">
-            Ghi nhận lỗi giao diện hoặc ý tưởng mới và đồng bộ trực tiếp về bảng tính Google Sheets của bạn.
           </div>
         </div>
       </section>
@@ -1695,20 +1665,20 @@
         </div>
         <div class="seg-tabs">
           <button type="button" id="c-type-expense" class="seg-tab-btn active expense" onclick="setCamTxType('expense')">↑ Chi tiêu</button>
-          <button type="button" id="c-type-income" class="seg-tab-btn" onclick="setCamTxType('income')">↓ Thu nhập / Kỷ niệm</button>
+          <button type="button" id="c-type-income" class="seg-tab-btn" onclick="setCamTxType('income')">↓ Thu / Kỷ niệm</button>
         </div>
         <div class="form-row-2">
           <div class="form-group">
-            <label class="form-label">Số tiền (0 = chỉ lưu kỷ niệm)</label>
+            <label class="form-label">Số tiền (0 = kỷ niệm)</label>
             <input type="number" id="c-tx-amount" class="form-input" inputmode="numeric" placeholder="0" />
           </div>
           <div class="form-group">
-            <label class="form-label">Ví</label>
+            <label class="form-label">Ví thanh toán</label>
             <select id="c-tx-wallet" class="form-select"></select>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Ghi chú / Lời kể kỷ niệm (có thể nhấn giữ nút nói bên dưới)</label>
+          <label class="form-label">Ghi chú / Lời kể (giữ nút nói bên dưới)</label>
           <textarea id="c-tx-note" class="form-textarea" rows="2" placeholder="Ví dụ: Khách bo chai nước và 20.000đ..."></textarea>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--slate-700); margin-bottom:8px;">
@@ -1916,31 +1886,7 @@
       </div>
     </div>
 
-    <!-- 7. MICROPHONE PERMISSION GUIDE MODAL -->
-    <div id="modal-mic-help" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-mic-help')">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <h3 class="modal-title">🎤 Cấp quyền Micro để nói</h3>
-          <button type="button" class="modal-close-btn" onclick="closeModal('modal-mic-help')">✕</button>
-        </div>
-        <p style="font-size:13px; color:var(--slate-700); margin-top:0;">
-          Điện thoại của bạn hiện đang chặn quyền <b>Micro</b> cho ứng dụng <b>NoMoney</b>. Bạn làm theo 1 trong 2 cách sau:
-        </p>
-        <div style="background:var(--teal-50); border:1px solid var(--teal-100); border-radius:12px; padding:11px; font-size:12.5px; margin-bottom:10px;">
-          <b>Cách 1 (Hỏi lại quyền ngay):</b> Bấm nút <b>"🎤 Xin quyền Micro ngay"</b> bên dưới, khi điện thoại hiện bảng hỏi thì chọn <b>"Trong khi dùng ứng dụng" (Cho phép)</b>.
-        </div>
-        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:11px; font-size:12.5px; margin-bottom:10px;">
-          <b>Cách 2 (Nếu máy không hiện bảng hỏi):</b><br/>
-          Mở <b>Cài đặt điện thoại</b> → <b>Ứng dụng</b> → <b>NoMoney</b> → <b>Quyền (Permissions)</b> → <b>Micro</b> → chọn <b>Cho phép</b>.
-        </div>
-        <div class="modal-thumb-bar">
-          <button type="button" class="btn btn-soft" onclick="closeModal('modal-mic-help')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeModal('modal-mic-help'); requestMicrophonePermission(true);">🎤 Xin quyền Micro ngay</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. AI GUIDE MODAL -->
+    <!-- 7. AI GUIDE MODAL -->
     <div id="modal-ai-guide" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-ai-guide')">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -2327,7 +2273,7 @@
         const sel = document.getElementById(selectId);
         if (!sel) return;
         sel.innerHTML = state.wallets.map(function (w) {
-          return '<option value="' + w.id + '">' + w.icon + ' ' + escapeHtml(w.name) + ' (' + formatCurrency(w.balance) + ')</option>';
+          return '<option value="' + w.id + '">' + w.icon + ' ' + escapeHtml(w.name) + '</option>';
         }).join('');
         if (selectedId) sel.value = selectedId;
       }
@@ -3100,8 +3046,8 @@
           osc.type = 'sine';
           const now = ctx.currentTime;
           if (kind === 'start') {
-            osc.frequency.setValueAtTime(587.33, now);       // D5
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); // A5 ("Tưng!")
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
           } else {
             osc.frequency.setValueAtTime(784, now);
             osc.frequency.exponentialRampToValueAtTime(523.25, now + 0.14);
@@ -3115,101 +3061,92 @@
         } catch (e) {}
       }
 
-      window.requestMicrophonePermission = async function (showFeedback) {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          if (showFeedback) showToast('Thiết bị này không hỗ trợ xin quyền Micro qua web.');
-          return false;
-        }
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          stream.getTracks().forEach(function (t) { t.stop(); });
-          micBlockedByUser = false;
-          updateAiAndMicStatusUI();
-          if (showFeedback) showToast('✅ Đã cấp quyền Micro thành công!');
-          return true;
-        } catch (err) {
-          micBlockedByUser = true;
-          updateAiAndMicStatusUI();
-          if (showFeedback) openModal('modal-mic-help');
-          return false;
-        }
-      };
+      let holdStartTimestamp = 0;
 
       async function beginHoldRecording(target, btnEl) {
         if (isHoldingMic) return;
         isHoldingMic = true;
-        activeMicTarget = target;
+        activeMicTarget = target || 'main';
+        holdStartTimestamp = Date.now();
         liveTranscriptBuffer = '';
+        recordedChunks = [];
+        micBlockedByUser = false;
 
         if (btnEl) btnEl.classList.add('recording');
-        if (navigator.vibrate) {
-          try { navigator.vibrate(35); } catch (e) {}
-        }
         playChime('start');
+        try {
+          if (navigator.vibrate) navigator.vibrate(25);
+        } catch (e) {}
 
         const popup = document.getElementById('voice-live-popup');
+        const popupTitle = document.getElementById('voice-popup-title');
         const liveTextEl = document.getElementById('voice-live-text');
-        const titleEl = document.getElementById('voice-popup-title');
-        if (titleEl) {
-          titleEl.textContent = target === 'camera'
-            ? 'ĐANG GHI LỜI KỂ CHO ẢNH...'
-            : 'ĐANG NGHE NHẬT KÝ NÓI...';
+        if (popupTitle) {
+          popupTitle.textContent = target === 'camera'
+            ? 'ĐANG NGHE LỜI KỂ KỶ NIỆM...'
+            : 'ĐANG NGHE GIỌNG NÓI...';
         }
         if (liveTextEl) {
-          liveTextEl.textContent = 'Đang lắng nghe giọng nói của bạn...';
+          liveTextEl.textContent = 'Hãy nói tự nhiên (ví dụ: "Sáng đổ xăng 50k, trưa ăn cơm 35k")...';
         }
         if (popup) popup.classList.add('active');
 
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRec) {
-          // Dự phòng ghi âm bằng MediaRecorder nếu WebView không có SpeechRecognition
+          // Fallback: ghi âm bằng MediaRecorder nếu trình duyệt không hỗ trợ SpeechRecognition
           try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+              throw new Error('No mediaDevices');
+            }
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            recordedChunks = [];
             activeMediaRecorder = new MediaRecorder(stream);
             activeMediaRecorder.ondataavailable = function (ev) {
               if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
             };
             activeMediaRecorder.onstop = function () {
-              stream.getTracks().forEach(function (t) { t.stop(); });
-              const blob = new Blob(recordedChunks, { type: 'audio/webm' });
-              const reader = new FileReader();
-              reader.onloadend = function () {
-                if (target === 'camera') camAudioDataUrl = reader.result;
-                else diaryAudioDataUrl = reader.result;
-              };
-              reader.readAsDataURL(blob);
+              stream.getTracks().forEach(function (tr) { tr.stop(); });
+              if (recordedChunks.length > 0) {
+                const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                  if (activeMicTarget === 'camera') camAudioDataUrl = reader.result;
+                  else diaryAudioDataUrl = reader.result;
+                };
+                reader.readAsDataURL(blob);
+              }
             };
             activeMediaRecorder.start();
-            if (liveTextEl) liveTextEl.textContent = '🎙️ Đang thu âm giọng nói (máy không hỗ trợ chuyển chữ trực tiếp)...';
+            if (liveTextEl) {
+              liveTextEl.textContent = '🎙️ Đang thu âm giọng nói (máy không hỗ trợ chuyển chữ trực tiếp)...';
+            }
           } catch (e) {
             isHoldingMic = false;
             if (btnEl) btnEl.classList.remove('recording');
             if (popup) popup.classList.remove('active');
-            openModal('modal-mic-help');
+            showToast('Không thể khởi động Micro, hãy thử lại.');
           }
           return;
         }
 
         try {
           const rec = new SpeechRec();
+          activeRecognition = rec;
           rec.lang = 'vi-VN';
           rec.continuous = true;
           rec.interimResults = true;
-          activeRecognition = rec;
 
-          let finalChunk = '';
+          let committedText = '';
           rec.onresult = function (event) {
-            let interim = '';
+            let interimText = '';
             for (let i = event.resultIndex; i < event.results.length; i++) {
-              const transcript = event.results[i][0].transcript;
+              const part = event.results[i][0] ? event.results[i][0].transcript : '';
               if (event.results[i].isFinal) {
-                finalChunk += transcript + ' ';
+                committedText += (committedText ? ' ' : '') + part.trim();
               } else {
-                interim += transcript;
+                interimText += part;
               }
             }
-            liveTranscriptBuffer = (finalChunk + interim).trim();
+            liveTranscriptBuffer = (committedText + (interimText ? ' ' + interimText.trim() : '')).trim();
             if (liveTextEl && liveTranscriptBuffer) {
               liveTextEl.textContent = liveTranscriptBuffer;
             }
@@ -3218,20 +3155,19 @@
           rec.onerror = function (event) {
             const errCode = event && event.error;
             if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
-              // Dừng ngay lập tức — tuyệt đối không khởi động lại vòng lặp!
               isHoldingMic = false;
               micBlockedByUser = true;
               if (btnEl) btnEl.classList.remove('recording');
               if (popup) popup.classList.remove('active');
-              updateAiAndMicStatusUI();
-              openModal('modal-mic-help');
+              showToast('Micro chưa sẵn sàng hoặc đang bị ứng dụng khác dùng.');
             }
           };
 
           rec.onend = function () {
-            // Chỉ tiếp tục nếu người dùng VẪN đang giữ ngón tay VÀ chưa bị chặn quyền
             if (isHoldingMic && !micBlockedByUser && activeRecognition === rec) {
-              try { rec.start(); } catch (e) {}
+              try {
+                rec.start();
+              } catch (e) {}
             }
           };
 
@@ -3240,56 +3176,99 @@
           isHoldingMic = false;
           if (btnEl) btnEl.classList.remove('recording');
           if (popup) popup.classList.remove('active');
-          openModal('modal-mic-help');
+          showToast('Không thể mở nhận diện giọng nói.');
         }
       }
 
-      function endHoldRecording(btnEl) {
+      async function endHoldRecording(btnEl) {
         if (!isHoldingMic) return;
         isHoldingMic = false;
-        if (btnEl) btnEl.classList.remove('recording');
-        playChime('stop');
+        const heldDuration = Date.now() - holdStartTimestamp;
 
+        if (btnEl) btnEl.classList.remove('recording');
         const popup = document.getElementById('voice-live-popup');
         if (popup) popup.classList.remove('active');
+        playChime('stop');
 
         if (activeRecognition) {
-          const r = activeRecognition;
+          const recToStop = activeRecognition;
           activeRecognition = null;
-          try { r.stop(); } catch (e) {}
-        }
-        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
-          try { activeMediaRecorder.stop(); } catch (e) {}
+          try {
+            recToStop.stop();
+          } catch (e) {}
         }
 
-        const spoken = liveTranscriptBuffer.trim();
-        if (activeMicTarget === 'camera') {
-          if (spoken) {
-            const noteEl = document.getElementById('c-tx-note');
-            noteEl.value = noteEl.value ? (noteEl.value + ' ' + spoken) : spoken;
-            const parsed = parseVietnameseFinancialOffline(spoken);
-            if (parsed.length > 0) {
-              document.getElementById('c-tx-amount').value = parsed[0].amount;
-              setCamTxType(parsed[0].type);
-              showToast('Đã điền lời nói & nhận diện ' + formatCurrency(parsed[0].amount) + '!');
-            } else {
-              showToast('Đã ghi lời kể vào ảnh!');
-            }
-          }
-        } else {
-          openVoiceDiaryModalWithText(spoken);
+        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+          try {
+            activeMediaRecorder.stop();
+          } catch (e) {}
+          activeMediaRecorder = null;
         }
+
+        const spoken = (liveTranscriptBuffer || '').trim();
+
+        // Nếu chạm nhanh nút chính dưới đáy mà chưa nói gì -> mở bảng Nhật ký nói
+        if (!spoken && heldDuration < 280 && activeMicTarget === 'main') {
+          openVoiceDiaryModal('');
+          return;
+        }
+
+        if (!spoken) {
+          if (activeMicTarget === 'main') {
+            openVoiceDiaryModal('');
+          } else {
+            showToast('Chưa nghe rõ lời nói, bạn hãy giữ nút và nói lại nhé!');
+          }
+          return;
+        }
+
+        if (activeMicTarget === 'camera') {
+          const noteEl = document.getElementById('c-tx-note');
+          const curNote = (noteEl.value || '').trim();
+          noteEl.value = curNote ? (curNote + ' ' + spoken) : spoken;
+
+          const items = await analyzeFinancialTextSmart(spoken);
+          if (items.length > 0) {
+            const hasExpense = items.some(function (it) { return it.type === 'expense'; });
+            const targetType = hasExpense ? 'expense' : 'income';
+            const matchedItems = items.filter(function (it) { return it.type === targetType; });
+            const totalAmt = matchedItems.reduce(function (sum, it) { return sum + (Number(it.amount) || 0); }, 0);
+            if (totalAmt > 0) {
+              document.getElementById('c-tx-amount').value = totalAmt;
+            }
+            setCamTxType(targetType);
+            if (matchedItems.length > 1) {
+              showToast('Đã cộng ' + matchedItems.length + ' khoản = ' + formatCurrency(totalAmt) + '!');
+            } else {
+              showToast('Đã điền lời kể & tự nhận ' + formatCurrency(totalAmt) + '!');
+            }
+          } else {
+            showToast('Đã ghi lời kể kỷ niệm vào ô ghi chú!');
+          }
+          return;
+        }
+
+        if (activeMicTarget === 'diary') {
+          const diaryEl = document.getElementById('diary-text-input');
+          const existing = (diaryEl.value || '').trim();
+          diaryEl.value = existing ? (existing + '. ' + spoken) : spoken;
+          await reanalyzeDiaryText();
+          return;
+        }
+
+        // Từ nút chính dưới đáy -> mở bảng Nhật ký nói với nội dung vừa nói & tự phân tích
+        openVoiceDiaryModal(spoken);
       }
 
-      function bindHoldMicButton(btnId, targetName) {
+      function bindHoldMicButton(btnId, target) {
         const btn = document.getElementById(btnId);
         if (!btn) return;
         btn.addEventListener('pointerdown', function (e) {
           e.preventDefault();
-          if (btn.setPointerCapture && e.pointerId !== undefined) {
-            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-          }
-          beginHoldRecording(targetName, btn);
+          try {
+            btn.setPointerCapture(e.pointerId);
+          } catch (err) {}
+          beginHoldRecording(target, btn);
         });
         btn.addEventListener('pointerup', function (e) {
           e.preventDefault();
@@ -3298,143 +3277,259 @@
         btn.addEventListener('pointercancel', function () {
           endHoldRecording(btn);
         });
-      }
-
-      // =====================================================================
-      // 11. PHÂN TÍCH NHẬT KÝ NÓI & GEMINI AI
-      // =====================================================================
-      function parseVietnameseAmountToken(raw) {
-        const s = String(raw || '').toLowerCase().replace(/,/g, '.').trim();
-        const m = s.match(/(\d+(?:\.\d+)?)\s*(tr|triệu|củ|k|nghìn|ngàn|chục)?/);
-        if (!m) return 0;
-        const num = parseFloat(m[1]);
-        const unit = m[2] || '';
-        if (unit === 'tr' || unit === 'triệu' || unit === 'củ') return Math.round(num * 1000000);
-        if (unit === 'k' || unit === 'nghìn' || unit === 'ngàn') return Math.round(num * 1000);
-        if (unit === 'chục') return Math.round(num * 10000);
-        if (num < 1000) return Math.round(num * 1000);
-        return Math.round(num);
-      }
-
-      function parseVietnameseFinancialOffline(text) {
-        const clean = String(text || '').trim();
-        if (!clean) return [];
-        const clauses = clean.split(/[,.;\n]+|\bvà\b|\brồi\b/i);
-        const items = [];
-        const incomeHints = /(lương|thưởng|bo\b|được cho|bán được|nhận|thu\b|lãi|trúng)/i;
-
-        clauses.forEach(function (part) {
-          const p = part.trim();
-          if (!p) return;
-          const moneyMatch = p.match(/(\d+(?:[.,]\d+)?\s*(?:tr|triệu|củ|k|nghìn|ngàn|chục|đ|vnđ)?)/i);
-          if (!moneyMatch) return;
-          const amt = parseVietnameseAmountToken(moneyMatch[1]);
-          if (amt <= 0) return;
-          const isIncome = incomeHints.test(p);
-          items.push({
-            type: isIncome ? 'income' : 'expense',
-            amount: amt,
-            category: isIncome ? 'Thưởng / Tiền bo' : 'Ăn uống',
-            note: p.charAt(0).toUpperCase() + p.slice(1)
-          });
+        btn.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
         });
-        return items;
       }
 
-      async function analyzeTextWithGeminiOrOffline(text) {
-        const clean = String(text || '').trim();
-        if (!clean) return [];
-        const apiKey = (state.geminiApiKey || '').trim();
-        if (!apiKey) {
-          return parseVietnameseFinancialOffline(clean);
+      // =====================================================================
+      // 11. PHÂN TÍCH THU / CHI TIẾNG VIỆT (OFFLINE + GEMINI AI)
+      // =====================================================================
+      function extractVietnameseMoneyFromClause(clause) {
+        const lower = clause.toLowerCase();
+
+        // Từ lóng phổ biến: "hai chục", "ba chục", "năm chục", "một trăm", "trăm rưỡi"
+        const slangMap = [
+          { re: /(?:một|1)\s*triệu\s*rưỡi/, val: 1500000 },
+          { re: /(?:hai|2)\s*triệu\s*rưỡi/, val: 2500000 },
+          { re: /trăm\s*rưỡi/, val: 150000 },
+          { re: /(?:một|1)\s*chục/, val: 10000 },
+          { re: /(?:hai|2)\s*chục/, val: 20000 },
+          { re: /(?:ba|3)\s*chục/, val: 30000 },
+          { re: /(?:bốn|4)\s*chục/, val: 40000 },
+          { re: /(?:năm|lăm|5)\s*chục/, val: 50000 },
+          { re: /(?:sáu|6)\s*chục/, val: 60000 },
+          { re: /(?:bảy|7)\s*chục/, val: 70000 },
+          { re: /(?:tám|8)\s*chục/, val: 80000 },
+          { re: /(?:chín|9)\s*chục/, val: 90000 },
+          { re: /(?:một|1)\s*trăm(?:\s*nghìn|\s*ngàn|\s*k)?/, val: 100000 },
+          { re: /(?:hai|2)\s*trăm(?:\s*nghìn|\s*ngàn|\s*k)?/, val: 200000 },
+          { re: /(?:ba|3)\s*trăm(?:\s*nghìn|\s*ngàn|\s*k)?/, val: 300000 },
+          { re: /(?:năm|5)\s*trăm(?:\s*nghìn|\s*ngàn|\s*k)?/, val: 500000 }
+        ];
+        for (let i = 0; i < slangMap.length; i++) {
+          if (slangMap[i].re.test(lower)) return slangMap[i].val;
         }
 
-        const prompt = 'Phân tích câu nhật ký thu chi tiếng Việt sau thành mảng JSON các khoản thu/chi. ' +
-          'Chỉ trả về JSON thuần dạng [{"type":"expense"|"income","amount":số_nguyên_VND,"category":"tên_danh_mục","note":"mô_tả_ngắn"}]. ' +
-          'Nếu không có khoản tiền nào trả về []. Câu nói: "' + clean.replace(/"/g, '\\"') + '"';
+        // Dạng "1tr5", "2 triệu 3"
+        const trCombo = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:tr|triệu)\s*(\d+)?/);
+        if (trCombo) {
+          const base = parseFloat(trCombo[1].replace(',', '.')) * 1000000;
+          const extra = trCombo[2] ? parseInt(trCombo[2], 10) * 100000 : 0;
+          return Math.round(base + extra);
+        }
 
-        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-        for (let i = 0; i < models.length; i++) {
+        // Dạng "50k", "50 nghìn", "50 ngàn"
+        const kMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:k|nghìn|ngàn)\b/);
+        if (kMatch) {
+          return Math.round(parseFloat(kMatch[1].replace(',', '.')) * 1000);
+        }
+
+        // Dạng số đầy đủ "20.000", "50000"
+        const rawNum = lower.match(/(\d{1,3}(?:[.,]\d{3})+|\d{4,9})/);
+        if (rawNum) {
+          const digits = rawNum[1].replace(/[.,]/g, '');
+          return parseInt(digits, 10) || 0;
+        }
+
+        return 0;
+      }
+
+      function parseVietnameseMoneyOffline(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return [];
+
+        const incomeKeywords = /(lương|thưởng|bo\b|tiền bo|được cho|được tặng|bán được|nhận được|hoàn tiền|lãi|thu nhập|khách trả|khách bo)/i;
+        const moneyTokenRe = /((?:\d+(?:[.,]\d+)?\s*(?:tr|triệu)(?:\s*\d+)?)|(?:\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn)\b)|(?:(?:một|1|hai|2|ba|3|bốn|4|năm|lăm|5|sáu|6|bảy|7|tám|8|chín|9)\s*(?:chục|trăm|triệu)(?:\s*rưỡi)?(?:\s*(?:nghìn|ngàn|k))?)|(?:trăm\s*rưỡi)|(?:\d{1,3}(?:[.,]\d{3})+|\d{4,9}))\s*(?:đ|đồng|vnđ)?/gi;
+
+        const matches = [];
+        let m;
+        while ((m = moneyTokenRe.exec(clean)) !== null) {
+          const val = extractVietnameseMoneyFromClause(m[0]);
+          if (val > 0) {
+            matches.push({
+              index: m.index,
+              end: m.index + m[0].length,
+              amount: val
+            });
+          }
+        }
+
+        if (matches.length === 0) return [];
+
+        const results = [];
+        let prevEnd = 0;
+        for (let i = 0; i < matches.length; i++) {
+          const cur = matches[i];
+          let segEnd = cur.end;
+          const tailSlice = clean.slice(cur.end, i + 1 < matches.length ? matches[i + 1].index : clean.length);
+          const trailingMatch = tailSlice.match(/^\s*(?:nữa|thôi|nhé|nha|ạ)\b/i);
+          if (trailingMatch) {
+            segEnd += trailingMatch[0].length;
+          }
+
+          const rawSegment = clean.slice(prevEnd, segEnd).replace(/^[,.;!\s]+|[,.;!\s]+$/g, '');
+          prevEnd = segEnd;
+
+          const isInc = incomeKeywords.test(rawSegment);
+          let cat = isInc ? 'Thưởng / Tiền bo' : 'Khác';
+          if (!isInc) {
+            if (/(ăn|cơm|phở|bún|cà phê|cafe|trà sữa|nước|revive|nhậu|uống)/i.test(rawSegment)) cat = 'Ăn uống';
+            else if (/(xăng|đổ xăng|gửi xe|grab|taxi|sửa xe)/i.test(rawSegment)) cat = 'Xăng xe';
+            else if (/(mua|siêu thị|quần áo|thuốc|điện|mạng)/i.test(rawSegment)) cat = 'Mua sắm';
+          } else if (/lương/i.test(rawSegment)) {
+            cat = 'Lương';
+          }
+
+          const label = rawSegment || (isInc ? 'Khoản thu' : 'Khoản chi');
+          results.push({
+            type: isInc ? 'income' : 'expense',
+            amount: cur.amount,
+            category: cat,
+            note: label.charAt(0).toUpperCase() + label.slice(1)
+          });
+        }
+
+        return results;
+      }
+
+      async function callGeminiJSON(promptText, imageBase64) {
+        const apiKey = (state.geminiApiKey || '').trim();
+        if (!apiKey) return null;
+
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+        const parts = [{ text: promptText }];
+        if (imageBase64 && imageBase64.indexOf('base64,') !== -1) {
+          const b64 = imageBase64.split('base64,')[1];
+          parts.push({
+            inlineData: {
+              mimeType: 'image/jpeg',
+              data: b64
+            }
+          });
+        }
+
+        for (let m = 0; m < models.length; m++) {
           try {
-            const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(apiKey), {
+            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[m] + ':generateContent?key=' + encodeURIComponent(apiKey);
+            const genCfg = {
+              temperature: 0.1,
+              responseMimeType: 'application/json'
+            };
+            if (models[m].indexOf('2.5') !== -1) {
+              genCfg.thinkingConfig = { thinkingBudget: 0 };
+            }
+            const resp = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }]
+                contents: [{ parts: parts }],
+                generationConfig: genCfg
               })
             });
             if (!resp.ok) continue;
             const data = await resp.json();
-            const rawOut = data && data.candidates && data.candidates[0] &&
+            let rawText = data && data.candidates && data.candidates[0] &&
               data.candidates[0].content && data.candidates[0].content.parts &&
               data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-            if (rawOut) {
-              const jsonMatch = rawOut.match(/\[[\s\S]*\]/);
-              if (jsonMatch) {
-                const arr = JSON.parse(jsonMatch[0]);
-                if (Array.isArray(arr)) {
-                  return arr.filter(function (x) { return Number(x.amount) > 0; }).map(function (x) {
-                    return {
-                      type: x.type === 'income' ? 'income' : 'expense',
-                      amount: Math.round(Number(x.amount)),
-                      category: String(x.category || 'Khác'),
-                      note: String(x.note || clean)
-                    };
-                  });
-                }
-              }
+            if (rawText) {
+              rawText = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+              return JSON.parse(rawText);
             }
           } catch (e) {}
         }
-        return parseVietnameseFinancialOffline(clean);
+        return null;
       }
 
-      async function openVoiceDiaryModalWithText(spokenText) {
-        updateAiAndMicStatusUI();
-        populateWalletSelect('diary-wallet-select');
+      async function analyzeFinancialTextSmart(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return [];
+
+        if (state.geminiApiKey && navigator.onLine) {
+          const prompt =
+            'Phân tích câu nói tiếng Việt sau và TÁCH RIÊNG TỪNG KHOẢN thu hoặc chi tài chính (không bỏ sót bất kỳ khoản nào). ' +
+            'Ví dụ: "hôm nay tiêu 50.000đ được cho thêm 10.000" -> 2 khoản: expense 50000 và income 10000. ' +
+            'Ví dụ: "cơm 35.000đ chai nước 10.000" -> 2 khoản: expense 35000 và expense 10000. ' +
+            'Trả về JSON dạng {"items":[{"type":"expense"|"income","amount":number,"category":"string","note":"string"}]}. ' +
+            'Câu nói: "' + clean.replace(/"/g, '\\"') + '"';
+          const aiRes = await callGeminiJSON(prompt, '');
+          if (aiRes && Array.isArray(aiRes.items) && aiRes.items.length > 0) {
+            return aiRes.items
+              .filter(function (it) { return Number(it.amount) > 0; })
+              .map(function (it) {
+                return {
+                  type: it.type === 'income' ? 'income' : 'expense',
+                  amount: Math.round(Number(it.amount) || 0),
+                  category: String(it.category || (it.type === 'income' ? 'Thu nhập' : 'Chi tiêu')),
+                  note: String(it.note || clean)
+                };
+              });
+          }
+        }
+
+        return parseVietnameseMoneyOffline(clean);
+      }
+
+      // =====================================================================
+      // 12. NHẬT KÝ NÓI & AI ĐỌC HÓA ĐƠN
+      // =====================================================================
+      window.openVoiceDiaryModal = function (initialText) {
+        diaryAudioDataUrl = '';
+        diaryParsedItems = [];
+        document.getElementById('diary-text-input').value = initialText || '';
         document.getElementById('diary-date-input').value = getTodayISO();
-        const inputEl = document.getElementById('diary-text-input');
-        if (spokenText) {
-          inputEl.value = inputEl.value ? (inputEl.value + ' ' + spokenText) : spokenText;
-        }
+        populateWalletSelect('diary-wallet-select');
+        updateAiAndMicStatusUI();
         openModal('modal-voice-diary');
-        await reanalyzeDiaryText();
-      }
-
-      window.reanalyzeDiaryText = async function () {
-        const text = document.getElementById('diary-text-input').value.trim();
-        const listEl = document.getElementById('diary-parsed-list');
-        if (!text) {
-          diaryParsedItems = [];
-          listEl.textContent = 'Chưa có nội dung — nhấn giữ nút "Giữ nói" ở góc phải dưới để nói.';
-          return;
-        }
-        listEl.textContent = state.geminiApiKey ? '✨ Gemini AI đang phân tích câu nói...' : 'Đang tách khoản Thu / Chi...';
-        diaryParsedItems = await analyzeTextWithGeminiOrOffline(text);
-        if (diaryParsedItems.length === 0) {
-          listEl.textContent = 'Không có khoản tiền — sẽ lưu thành Nhật ký tâm sự (' + diaryMood + ').';
+        if (initialText) {
+          reanalyzeDiaryText();
         } else {
-          listEl.innerHTML = diaryParsedItems.map(function (it) {
-            const color = it.type === 'income' ? '#059669' : '#e11d48';
-            const sign = it.type === 'income' ? '+' : '-';
-            return '<div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed #cbd5e1;">' +
-              '<span>' + escapeHtml(it.note) + '</span>' +
-              '<b style="color:' + color + ';">' + sign + formatCurrency(it.amount) + '</b>' +
-            '</div>';
-          }).join('');
+          renderDiaryParsedItems();
         }
       };
 
-      window.selectDiaryMood = function (btn) {
-        diaryMood = btn.getAttribute('data-mood') || '😄 Vui vẻ';
-        document.querySelectorAll('#diary-mood-chips .mood-chip').forEach(function (el) {
-          el.classList.toggle('active', el === btn);
+      window.selectDiaryMood = function (chipEl) {
+        diaryMood = chipEl.getAttribute('data-mood') || '😄 Vui vẻ';
+        const chips = document.querySelectorAll('#diary-mood-chips .mood-chip');
+        chips.forEach(function (c) {
+          c.classList.toggle('active', c === chipEl);
         });
       };
 
+      function renderDiaryParsedItems() {
+        const listEl = document.getElementById('diary-parsed-list');
+        if (!listEl) return;
+        if (!diaryParsedItems || diaryParsedItems.length === 0) {
+          listEl.innerHTML = 'Chưa phát hiện số tiền — sẽ lưu thành <b>Nhật ký tâm sự</b>.';
+          return;
+        }
+        listEl.innerHTML = diaryParsedItems.map(function (it) {
+          const isInc = it.type === 'income';
+          return '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px dashed #99f6e4;">' +
+            '<span>' + (isInc ? '↓' : '↑') + ' <b>' + escapeHtml(it.note) + '</b> (' + escapeHtml(it.category) + ')</span>' +
+            '<span class="tabular" style="font-weight:900; color:' + (isInc ? '#059669' : '#e11d48') + ';">' +
+              (isInc ? '+' : '-') + formatCurrency(it.amount) +
+            '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.reanalyzeDiaryText = async function () {
+        const txt = (document.getElementById('diary-text-input').value || '').trim();
+        const listEl = document.getElementById('diary-parsed-list');
+        if (!txt) {
+          diaryParsedItems = [];
+          renderDiaryParsedItems();
+          return;
+        }
+        if (listEl) listEl.textContent = '⏳ Đang phân tích nội dung...';
+        diaryParsedItems = await analyzeFinancialTextSmart(txt);
+        renderDiaryParsedItems();
+      };
+
       window.saveVoiceDiary = function () {
-        const text = document.getElementById('diary-text-input').value.trim();
-        if (!text && diaryParsedItems.length === 0 && !diaryAudioDataUrl) {
+        const text = (document.getElementById('diary-text-input').value || '').trim();
+        if (!text && !diaryAudioDataUrl) {
           showToast('Hãy nói hoặc nhập nội dung nhật ký trước khi lưu!');
           return;
         }
@@ -3443,21 +3538,7 @@
         const time = getNowTimeStr();
         const w = getWalletById(walletId);
 
-        if (diaryParsedItems.length === 0) {
-          state.transactions.unshift({
-            id: 'tx_' + Date.now(),
-            type: 'memory',
-            amount: 0,
-            walletId: walletId,
-            category: 'Nhật ký nói',
-            note: text || 'Ghi âm nhật ký',
-            mood: diaryMood,
-            date: date,
-            time: time,
-            audio: diaryAudioDataUrl,
-            hideFromStats: false
-          });
-        } else {
+        if (diaryParsedItems.length > 0) {
           diaryParsedItems.forEach(function (it, idx) {
             if (w) {
               if (it.type === 'income') w.balance += it.amount;
@@ -3470,70 +3551,64 @@
               walletId: walletId,
               category: it.category,
               note: it.note,
-              mood: idx === 0 ? diaryMood : '',
+              mood: diaryMood,
               date: date,
               time: time,
               audio: idx === 0 ? diaryAudioDataUrl : '',
               hideFromStats: false
             });
           });
+          recordAuditLog('diary', 'NHẬT KÝ NÓI + THU/CHI', 'Lưu ' + diaryParsedItems.length + ' khoản từ nhật ký nói', [text]);
+          showToast('Đã lưu Nhật ký & cập nhật ' + diaryParsedItems.length + ' khoản Thu/Chi!');
+        } else {
+          state.transactions.unshift({
+            id: 'tx_' + Date.now(),
+            type: 'memory',
+            amount: 0,
+            walletId: walletId,
+            category: 'Nhật ký',
+            note: text || 'Ghi âm nhật ký',
+            mood: diaryMood,
+            date: date,
+            time: time,
+            audio: diaryAudioDataUrl,
+            hideFromStats: false
+          });
+          recordAuditLog('diary', 'LƯU NHẬT KÝ NÓI', text || 'Ghi âm nhật ký', []);
+          showToast('Đã lưu Nhật ký tâm sự!');
         }
 
-        recordAuditLog('diary', 'LƯU NHẬT KÝ NÓI', text || 'Ghi âm nhật ký', [
-          'Tách tự động ' + diaryParsedItems.length + ' khoản thu/chi'
-        ]);
-        document.getElementById('diary-text-input').value = '';
-        diaryAudioDataUrl = '';
-        diaryParsedItems = [];
         saveState();
         renderAll();
         closeModal('modal-voice-diary');
-        showToast('Đã lưu Nhật ký nói & cập nhật ví!');
       };
 
       window.runAiReadReceipt = async function () {
-        if (!state.geminiApiKey) {
-          openAiGuideModal();
-          return;
-        }
         if (!camPhotoDataUrl) {
           showToast('Hãy chụp hoặc chọn ảnh hóa đơn trước!');
           return;
         }
+        if (!state.geminiApiKey) {
+          openAiGuideModal();
+          return;
+        }
         showToast('✨ Gemini AI đang đọc hóa đơn...');
-        try {
-          const base64Data = camPhotoDataUrl.split(',')[1];
-          const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiApiKey), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: 'Đọc hóa đơn trong ảnh và trả về JSON duy nhất: {"type":"expense"|"income","amount":tổng_tiền_số_nguyên,"note":"tên_cửa_hàng_hoặc_món_chính"}' },
-                  { inline_data: { mime_type: 'image/jpeg', data: base64Data } }
-                ]
-              }]
-            })
-          });
-          const data = await resp.json();
-          const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content.parts[0].text;
-          const m = txt && txt.match(/\{[\s\S]*\}/);
-          if (m) {
-            const obj = JSON.parse(m[0]);
-            if (obj.amount) document.getElementById('c-tx-amount').value = Math.round(Number(obj.amount));
-            if (obj.note) document.getElementById('c-tx-note').value = String(obj.note);
-            if (obj.type === 'income' || obj.type === 'expense') setCamTxType(obj.type);
-            showToast('✨ AI đã đọc xong hóa đơn!');
-          } else {
-            showToast('AI chưa đọc rõ số tiền trên ảnh này.');
-          }
-        } catch (e) {
-          showToast('Lỗi kết nối Gemini AI. Kiểm tra lại API Key hoặc mạng.');
+        const prompt =
+          'Đọc ảnh hóa đơn hoặc giao dịch chuyển khoản này và trả về JSON duy nhất: ' +
+          '{"type":"expense"|"income","amount":number,"note":"tên cửa hàng hoặc nội dung ngắn gọn tiếng Việt"}.';
+        const res = await callGeminiJSON(prompt, camPhotoDataUrl);
+        if (res && Number(res.amount) > 0) {
+          document.getElementById('c-tx-amount').value = Math.round(Number(res.amount));
+          if (res.note) document.getElementById('c-tx-note').value = String(res.note);
+          setCamTxType(res.type === 'income' ? 'income' : 'expense');
+          showToast('✨ AI đã đọc xong: ' + formatCurrency(res.amount));
+        } else {
+          showToast('AI chưa đọc được số tiền rõ ràng, bạn nhập tay giúp nhé!');
         }
       };
 
       // =====================================================================
-      // 12. QUẢN LÝ API KEY, AUDIT LOG, SAO LƯU & GOOGLE SHEETS
+      // 13. CẤU HÌNH GEMINI API KEY, ĐỐI CHIẾU, SAO LƯU & BÁO LỖI
       // =====================================================================
       function updateAiAndMicStatusUI() {
         const hasKey = Boolean((state.geminiApiKey || '').trim());
@@ -3541,22 +3616,27 @@
         const diaryChip = document.getElementById('diary-ai-status-chip');
         const keyInput = document.getElementById('gemini-api-key-input');
 
-        if (keyInput) keyInput.value = state.geminiApiKey || '';
         if (toolsChip) {
-          toolsChip.textContent = hasKey ? '✨ AI Gemini đã mở khóa' : '🔒 AI đang khóa';
+          toolsChip.textContent = hasKey ? '✨ AI đã mở khóa' : '🔒 AI đang khóa';
           toolsChip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
         }
         if (diaryChip) {
-          diaryChip.textContent = hasKey ? '✨ Gemini AI đang bật' : '🔒 AI đang khóa · Chạm để mở';
+          diaryChip.textContent = hasKey
+            ? '✨ Gemini AI đang bật'
+            : '🔒 AI đang khóa · Chạm để mở';
           diaryChip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
+        }
+        if (keyInput && hasKey && !keyInput.value) {
+          keyInput.value = state.geminiApiKey;
         }
       }
 
       window.saveGeminiApiKey = function () {
-        state.geminiApiKey = (document.getElementById('gemini-api-key-input').value || '').trim();
+        const val = (document.getElementById('gemini-api-key-input').value || '').trim();
+        state.geminiApiKey = val;
         saveState();
         updateAiAndMicStatusUI();
-        showToast(state.geminiApiKey ? '✨ Đã mở khóa Gemini AI!' : 'Đã xóa API Key (chuyển về chế độ cơ bản).');
+        showToast(val ? '✨ Đã lưu API Key & mở khóa Gemini AI!' : 'Đã xóa API Key (chuyển về chế độ cơ bản).');
       };
 
       window.openAiGuideModal = function () {
@@ -3565,28 +3645,35 @@
       };
 
       window.saveApiKeyFromGuide = function () {
-        state.geminiApiKey = (document.getElementById('guide-api-key-input').value || '').trim();
+        const val = (document.getElementById('guide-api-key-input').value || '').trim();
+        if (!val) {
+          showToast('Hãy dán mã API Key bắt đầu bằng AIzaSy... vào ô!');
+          return;
+        }
+        state.geminiApiKey = val;
         saveState();
         updateAiAndMicStatusUI();
         closeModal('modal-ai-guide');
-        showToast(state.geminiApiKey ? '✨ Đã mở khóa Gemini AI!' : 'Bạn chưa nhập mã API Key.');
+        showToast('✨ Đã mở khóa Gemini AI thành công!');
       };
 
       window.openAuditModal = function () {
         const listEl = document.getElementById('audit-log-list');
-        if (!state.auditLogs.length) {
+        if (!listEl) return;
+        if (!state.auditLogs || state.auditLogs.length === 0) {
           listEl.innerHTML = '<div class="empty-state">Chưa có lịch sử thao tác nào được ghi lại.</div>';
         } else {
-          listEl.innerHTML = state.auditLogs.map(function (a) {
-            const det = (a.details || []).map(function (d) {
-              return '<div style="font-size:11.5px; color:var(--slate-600);">• ' + escapeHtml(d) + '</div>';
+          listEl.innerHTML = state.auditLogs.map(function (log) {
+            const detailsHtml = (log.details || []).map(function (d) {
+              return '<div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">• ' + escapeHtml(d) + '</div>';
             }).join('');
-            return '<div style="padding:10px; border-radius:12px; background:var(--slate-50); border:1px solid var(--slate-200);">' +
-              '<div style="display:flex; justify-content:space-between; font-size:11px; color:var(--slate-500);">' +
-                '<b>' + escapeHtml(a.title) + '</b><span>' + escapeHtml(a.at) + '</span>' +
+            return '<div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:10px;">' +
+              '<div style="display:flex; justify-content:space-between; gap:6px; font-size:11px; color:var(--slate-500);">' +
+                '<span style="font-weight:800; color:var(--teal-800);">' + escapeHtml(log.title) + '</span>' +
+                '<span>' + escapeHtml(log.at) + '</span>' +
               '</div>' +
-              '<div style="font-size:13px; font-weight:800; color:var(--slate-900); margin:3px 0;">' + escapeHtml(a.summary) + '</div>' +
-              det +
+              '<div style="font-size:13px; font-weight:800; color:var(--slate-900); margin-top:3px;">' + escapeHtml(log.summary) + '</div>' +
+              detailsHtml +
             '</div>';
           }).join('');
         }
@@ -3595,50 +3682,51 @@
 
       window.exportAuditTxt = function () {
         const lines = ['=== SỔ ĐỐI CHIẾU THAO TÁC NOMONEY (' + APP_VERSION + ') ===', ''];
-        state.auditLogs.forEach(function (a) {
-          lines.push('[' + a.at + '] ' + a.title + ' - ' + a.summary);
-          (a.details || []).forEach(function (d) { lines.push('   ' + d); });
+        (state.auditLogs || []).forEach(function (log) {
+          lines.push('[' + log.at + '] ' + log.title + ': ' + log.summary);
+          (log.details || []).forEach(function (d) { lines.push('   - ' + d); });
         });
         const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
+        a.href = URL.createObjectURL(blob);
         a.download = 'NoMoney_DoiChieu_' + getTodayISO() + '.txt';
         a.click();
-        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống tệp đối chiếu .txt!');
       };
 
       window.sendAuditToSheet = async function () {
-        const text = state.auditLogs.slice(0, 30).map(function (a) {
-          return '[' + a.at + '] ' + a.title + ': ' + a.summary;
-        }).join('\n');
+        if (!state.auditLogs || state.auditLogs.length === 0) {
+          showToast('Chưa có dữ liệu đối chiếu để gửi!');
+          return;
+        }
+        showToast('☁️ Đang gửi sổ đối chiếu lên Google Sheet...');
         try {
+          const text = state.auditLogs.slice(0, 30).map(function (l) {
+            return '[' + l.at + '] ' + l.title + ': ' + l.summary;
+          }).join('\n');
           await fetch(FEEDBACK_WEBHOOK_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              type: 'Đối chiếu thao tác',
-              content: text || 'Trống',
-              version: APP_VERSION,
-              time: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr()
+              type: 'Sổ đối chiếu ' + APP_VERSION,
+              content: text,
+              owner: state.owner.name
             })
           });
-          showToast('☁️ Đã gửi bản đối chiếu lên Google Sheet!');
+          showToast('✅ Đã gửi sổ đối chiếu lên Google Sheet!');
         } catch (e) {
-          showToast('Không thể gửi lúc này, hãy kiểm tra mạng.');
+          showToast('Không thể kết nối mạng lúc này.');
         }
       };
 
       window.exportBackupJSON = function () {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
+        a.href = URL.createObjectURL(blob);
         a.download = 'NoMoney_Backup_' + getTodayISO() + '.json';
         a.click();
-        URL.revokeObjectURL(url);
-        showToast('Đã xuất tệp sao lưu!');
+        showToast('Đã xuất file sao lưu dữ liệu!');
       };
 
       window.importBackupJSON = function (e) {
@@ -3648,13 +3736,18 @@
         reader.onload = function (ev) {
           try {
             const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.wallets)) {
+              showToast('File sao lưu không hợp lệ!');
+              return;
+            }
             localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
             state = loadState();
+            recordAuditLog('restore', 'KHÔI PHỤC DỮ LIỆU', 'Khôi phục từ file ' + file.name, []);
             saveState();
             renderAll();
-            showToast('✅ Đã khôi phục dữ liệu thành công!');
+            showToast('✅ Đã khôi phục toàn bộ dữ liệu thành công!');
           } catch (err) {
-            showToast('Tệp sao lưu không hợp lệ!');
+            showToast('Lỗi đọc file JSON!');
           }
         };
         reader.readAsText(file);
@@ -3668,41 +3761,44 @@
 
       window.submitFeedback = async function () {
         const type = document.getElementById('fb-type-select').value;
-        const content = document.getElementById('fb-content-input').value.trim();
-        if (!content) { showToast('Vui lòng nhập nội dung ghi chú!'); return; }
+        const content = (document.getElementById('fb-content-input').value || '').trim();
+        if (!content) {
+          showToast('Vui lòng nhập nội dung ghi chú trước khi gửi!');
+          return;
+        }
+        showToast('📤 Đang gửi ghi chú về Google Sheets...');
         try {
           await fetch(FEEDBACK_WEBHOOK_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              type: type,
+              type: type + ' (' + APP_VERSION + ')',
               content: content,
-              version: APP_VERSION,
-              time: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr()
+              owner: state.owner.name
             })
           });
           closeModal('modal-feedback');
-          showToast('✅ Đã gửi ghi chú về Google Sheets!');
+          showToast('✅ Đã gửi ghi chú thành công!');
         } catch (e) {
-          showToast('Lỗi mạng, chưa gửi được ghi chú.');
+          showToast('Không có kết nối mạng, vui lòng thử lại sau.');
         }
       };
 
       // =====================================================================
-      // 13. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
+      // 14. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
       // =====================================================================
       function renderAll() {
         renderOverview();
-        renderLedger();
-        renderCashCounter();
+        if (currentTab === 'ledger') renderLedger();
+        if (currentTab === 'counter') renderCashCounter();
         updateAiAndMicStatusUI();
       }
 
       bindHoldMicButton('main-hold-mic-btn', 'main');
       bindHoldMicButton('cam-hold-mic-btn', 'camera');
       bindHoldMicButton('diary-hold-mic-btn', 'diary');
-
+      renderCashCounter();
       renderAll();
     })();
   </script>
