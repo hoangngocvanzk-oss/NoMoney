@@ -90,7 +90,7 @@
       max-width: 100%;
       min-height: 100vh;
       overflow-x: clip;
-      padding-bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
     }
 
     input, select, textarea, button {
@@ -257,19 +257,19 @@
     .app-main {
       max-width: 520px;
       margin: 0 auto;
-      padding: 13px 13px 20px;
+      padding: 10px 11px 18px;
     }
 
     .tab-section {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 11px;
     }
 
     .card {
       background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 15px;
+      border-radius: 16px;
+      padding: 12px 13px;
       border: 1px solid var(--slate-200);
       box-shadow: var(--shadow-sm);
     }
@@ -284,7 +284,7 @@
 
     .section-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--slate-900);
     }
@@ -453,13 +453,13 @@
     .hero-card {
       background: linear-gradient(140deg, var(--teal-900) 0%, var(--teal-700) 65%, var(--teal-600) 100%);
       color: var(--white);
-      border-radius: 22px;
-      padding: 17px 16px;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+      border-radius: 19px;
+      padding: 14px 14px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.2);
     }
 
     .hero-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #ccfbf1;
       text-transform: uppercase;
@@ -467,44 +467,44 @@
     }
 
     .hero-amount {
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 900;
       letter-spacing: -0.02em;
-      margin: 4px 0 6px;
+      margin: 3px 0 6px;
       word-break: break-word;
     }
 
     .hero-tagline {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #f0fdfa;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 12px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
       cursor: pointer;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 8px;
     }
 
     .hero-stat-box {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 9px 11px;
+      border-radius: 12px;
+      padding: 8px 10px;
     }
 
     .hero-stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #ccfbf1;
     }
 
     .hero-stat-val {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       margin-top: 2px;
     }
@@ -512,37 +512,37 @@
     .wallet-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .wallet-card {
       background: var(--white);
       border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 12px 13px;
+      border-radius: 14px;
+      padding: 10px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: var(--shadow-sm);
     }
 
     .wallet-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .wallet-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
@@ -553,11 +553,11 @@
     .wallet-name-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .wallet-name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--slate-900);
       white-space: nowrap;
@@ -577,55 +577,51 @@
     }
 
     .wallet-balance {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--slate-800);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .tx-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
+      gap: 8px;
+      padding: 9px 0;
       border-bottom: 1px solid var(--slate-100);
     }
     .tx-item:last-child {
       border-bottom: none;
-      padding-bottom: 2px;
     }
     .tx-item.is-hidden-tx {
-      opacity: 0.65;
+      opacity: 0.72;
     }
 
     .tx-left {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 9px;
       min-width: 0;
     }
 
+    .tx-icon, .tx-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
     .tx-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
       background: var(--slate-100);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      font-size: 17px;
     }
-
     .tx-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
       object-fit: cover;
-      border: 1.5px solid var(--teal-600);
+      border: 1px solid var(--slate-200);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .tx-info {
@@ -636,7 +632,9 @@
       font-size: 13.5px;
       font-weight: 800;
       color: var(--slate-900);
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-sub {
@@ -644,9 +642,9 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 5px;
-      margin-top: 3px;
       font-size: 11px;
       color: var(--slate-500);
+      margin-top: 2px;
     }
 
     .tx-wallet-tag {
@@ -674,7 +672,7 @@
     }
 
     .tx-amount {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -683,7 +681,7 @@
     .tx-amount.transfer { color: var(--sky-600); }
 
     /* =========================================================================
-       6. LEDGER & MONTHLY CALENDAR
+       6. MONTHLY CALENDAR & LEDGER FILTERS
        ========================================================================= */
     .cal-header {
       display: flex;
@@ -694,7 +692,7 @@
     }
 
     .cal-month-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--slate-900);
     }
@@ -706,7 +704,7 @@
       font-size: 11px;
       font-weight: 800;
       color: var(--slate-400);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .cal-grid {
@@ -716,7 +714,7 @@
     }
 
     .cal-cell {
-      min-height: 50px;
+      min-height: 46px;
       border-radius: 10px;
       border: 1px solid var(--slate-100);
       background: var(--slate-50);
@@ -734,46 +732,41 @@
       cursor: default;
     }
     .cal-cell.today {
-      border-color: var(--teal-600);
+      border-color: var(--teal-500);
       background: var(--teal-50);
     }
     .cal-cell.selected {
-      background: var(--teal-700);
       border-color: var(--teal-700);
-      color: var(--white);
-    }
-    .cal-cell.selected .cal-mini-exp,
-    .cal-cell.selected .cal-mini-inc {
-      color: var(--white);
+      background: var(--teal-100);
     }
 
     .cal-day-num {
       font-size: 12px;
       font-weight: 800;
-      line-height: 1.2;
+      color: var(--slate-800);
     }
 
     .cal-mini-exp {
       font-size: 9px;
       font-weight: 800;
       color: var(--rose-600);
-      line-height: 1.15;
-      margin-top: 2px;
+      line-height: 1.1;
     }
 
     .cal-mini-inc {
       font-size: 9px;
       font-weight: 800;
       color: var(--emerald-600);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .filter-pills {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--slate-100);
     }
 
     .pill-tab {
@@ -782,7 +775,7 @@
       color: var(--slate-600);
       border-radius: 999px;
       padding: 6px 11px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -795,80 +788,85 @@
     }
 
     /* =========================================================================
-       7. CASH COUNTER TAB
+       7. CASH COUNTER & HISTORY
        ========================================================================= */
     .counter-top-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .notes-pill {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       white-space: nowrap;
     }
 
     .counter-subline {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #ccfbf1;
-      margin-top: 4px;
     }
 
     .denom-header {
       display: grid;
-      grid-template-columns: 102px 1fr 96px;
-      gap: 6px;
-      font-size: 11px;
+      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 86px);
+      gap: 4px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--slate-400);
       text-transform: uppercase;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1.5px solid var(--slate-100);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .denom-header span:nth-child(2) { text-align: center; }
     .denom-header span:nth-child(3) { text-align: right; }
 
     .denom-row {
       display: grid;
-      grid-template-columns: 102px 1fr 96px;
+      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 86px);
       align-items: center;
-      gap: 6px;
-      padding: 7px 0;
+      gap: 4px;
+      padding: 6px 0;
       border-bottom: 1px solid var(--slate-100);
     }
 
     .denom-pill {
       color: var(--white);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 7px 8px;
-      border-radius: 10px;
+      padding: 6px 4px;
+      border-radius: 9px;
       text-align: center;
+      white-space: nowrap;
     }
 
     .denom-stepper {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 3px;
+      min-width: 0;
     }
 
     .step-btn {
-      width: 34px;
-      height: 36px;
-      border-radius: 10px;
+      width: 28px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid var(--slate-200);
       background: var(--slate-100);
       color: var(--slate-900);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 900;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -877,15 +875,16 @@
     }
 
     .denom-input {
-      width: 56px;
-      height: 36px;
+      width: 42px;
+      height: 32px;
       text-align: center;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1.5px solid var(--slate-200);
       background: var(--white);
+      font-size: 14px;
       font-weight: 900;
       color: var(--slate-900);
-      padding: 0 4px;
+      padding: 0 2px;
     }
     .denom-input:focus {
       border-color: var(--teal-600);
@@ -894,32 +893,34 @@
 
     .denom-sub {
       text-align: right;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--slate-700);
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .counter-bottom-card {
-      margin-top: 12px;
+      margin-top: 10px;
       background: var(--teal-50);
       border: 1.5px solid var(--teal-100);
-      border-radius: 16px;
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .bottom-card-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--teal-800);
     }
 
     .bottom-card-total {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--teal-900);
       margin-top: 2px;
@@ -928,9 +929,9 @@
     .bottom-notes-badge {
       background: var(--teal-700);
       color: var(--white);
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 900;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -939,7 +940,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .hist-item {
@@ -960,7 +961,7 @@
     .hist-meta {
       font-size: 11.5px;
       color: var(--slate-500);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* =========================================================================
@@ -969,16 +970,16 @@
     .accordion-card {
       background: var(--white);
       border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
 
     .accordion-trigger {
       width: 100%;
-      background: none;
       border: none;
-      padding: 14px 15px;
+      background: var(--white);
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -990,24 +991,24 @@
     .acc-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .acc-ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: var(--teal-50);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
     .acc-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--slate-900);
     }
@@ -1015,7 +1016,9 @@
     .acc-sub {
       font-size: 11.5px;
       color: var(--slate-500);
-      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .acc-arrow {
@@ -1053,29 +1056,63 @@
     .thumb-dock-inner {
       max-width: 520px;
       margin: 0 auto;
-      padding: 6px 12px 6px;
+      padding: 5px 11px 5px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
     .thumb-pill-btn {
-      height: 46px;
+      height: 40px;
       border-radius: 999px;
       border: 1.5px solid var(--slate-200);
       background: var(--white);
       color: var(--slate-800);
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.11);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .thumb-pill-btn:active {
+      transform: scale(0.94);
+    }
+    .thumb-pill-btn.manual {
+      background: var(--white);
+      color: var(--teal-800);
+      border-color: #99f6e4;
+    }
+    .thumb-pill-btn.camera {
+      background: var(--slate-900);
+      color: var(--white);
+      border-color: var(--slate-900);
+    }
+
+    .thumb-mic-orb {
+      height: 46px;
+      min-width: 98px;
       padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--white);
+      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-600) 100%);
+      color: var(--white);
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 5px 15px rgba(15, 118, 110, 0.3);
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
@@ -1112,7 +1149,8 @@
       box-shadow: 0 6px 18px rgba(15, 118, 110, 0.34);
       user-select: none;
       -webkit-user-select: none;
-      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      touch-action: none;
     }
     .thumb-mic-orb:active,
     .thumb-mic-orb.recording {
@@ -1121,16 +1159,115 @@
       transform: scale(0.96);
     }
 
-    .hold-voice-banner {
-      max-width: 496px;
-      margin: 0 auto 6px;
-      background: var(--slate-900);
+    /* Global Floating Voice Recording Pop-up HUD (Visible above all modals) */
+    .voice-live-hud {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 115;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.96);
       color: var(--white);
-      border-radius: 18px;
-      padding: 11px 14px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      pointer-events: auto;
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.42);
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      pointer-events: none;
+      animation: hudPopIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes hudPopIn {
+      from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .hud-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hud-rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fda4af;
+      letter-spacing: 0.02em;
+    }
+
+    .hud-red-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f43f5e;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.28);
+      animation: dotBlink 0.9s infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .hud-wave-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 4px 12px;
+      margin-bottom: 9px;
+    }
+
+    .hud-bar {
+      width: 4px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #14b8a6, #5eead4);
+      transition: height 0.07s ease-out;
+    }
+
+    .hud-live-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 8px 11px;
+      min-height: 38px;
+      word-break: break-word;
+    }
+
+    .ai-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ai-status-banner.locked {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .ai-status-banner.unlocked {
+      background: #ede9fe;
+      border: 1px solid #c4b5fd;
+      color: #5b21b6;
     }
 
     .bottom-nav {
@@ -1645,7 +1782,8 @@
       gap: 6px;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      touch-action: none;
       box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
     }
     .mic-hold-btn.recording {
@@ -1786,6 +1924,31 @@
     <div id="toast-container"></div>
 
     <!-- =======================================================================
+         GLOBAL FLOATING VOICE RECORDING POP-UP HUD (SOUND BARS + LIVE TEXT)
+         ======================================================================= -->
+    <div id="voice-live-hud" class="voice-live-hud hidden" aria-live="polite">
+      <div class="hud-top-row">
+        <div class="hud-rec-pill">
+          <span class="hud-red-dot"></span>
+          <span id="hud-mode-label">ĐANG NGHE & GHI ÂM...</span>
+        </div>
+        <span id="hud-hint-label" style="font-size:11px; color:#99f6e4; font-weight:700;">Thả tay để xong</span>
+      </div>
+      <div id="hud-wave-box" class="hud-wave-box">
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+        <span class="hud-bar"></span>
+      </div>
+      <div id="hud-live-text" class="hud-live-text">Hãy nói tự nhiên, mình đang nghe đây...</div>
+    </div>
+
+    <!-- =======================================================================
          TOP HEADER
          ======================================================================= -->
     <header class="app-header">
@@ -1794,7 +1957,7 @@
           <div class="brand-group">
             <div class="brand-icon" aria-hidden="true">👛</div>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Bấm để tải lại phiên bản mới nhất" onclick="forceReloadLatestVersion()">v3.5</span>
+            <span id="header-version-pill" class="version-pill" title="Bấm để tải lại phiên bản mới nhất" onclick="forceReloadLatestVersion()">v3.6</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Bấm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div class="header-actions">
@@ -2053,7 +2216,7 @@
         <!-- VERSION & FORCE UPDATE -->
         <div class="card" style="padding: 13px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <div>
-            <div style="font-size:13.5px; font-weight:800; color:var(--slate-900);">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.5</span></div>
+            <div style="font-size:13.5px; font-weight:800; color:var(--slate-900);">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v3.6</span></div>
             <div style="font-size:11.5px; color:var(--slate-500);">Xóa cache trình duyệt & tải bản mới (giữ nguyên dữ liệu)</div>
           </div>
           <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -2071,15 +2234,7 @@
          RIGHT-HAND ONE-THUMB BOTTOM DOCK (ALL 3 ACTIONS AT THUMB RESTING ZONE)
          ======================================================================= -->
     <div class="bottom-dock-wrap">
-      <!-- Live floating banner when pressing & holding bottom-right mic -->
-      <div id="quick-hold-voice-banner" class="hold-voice-banner hidden">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-          <span style="font-size:12px; font-weight:800; color:#fda4af;">🔴 Đang thu âm & chuyển chữ...</span>
-          <span style="font-size:11px; color:#99f6e4; font-weight:700;">Thả ngón cái để AI tính</span>
-        </div>
-        <div id="dock-hold-status-text" style="font-size:13px; color:#f8fafc; line-height:1.4;">Hãy nói tự nhiên (VD: "Hôm nay thưởng 500k, ăn cơm 35k")...</div>
-        <textarea id="dock-live-transcript-buffer" class="hidden"></textarea>
-      </div>
+      <textarea id="dock-live-transcript-buffer" class="hidden"></textarea>
 
       <!-- Ergonomic Right-Thumb Action Row -->
       <div class="thumb-dock-inner">
@@ -2093,6 +2248,7 @@
         </button>
         <button type="button" id="dock-hold-mic-orb" class="thumb-mic-orb"
           title="Chạm mở Nhật ký nói hoặc Nhấn giữ để nói ngay"
+          oncontextmenu="return false;"
           onpointerdown="startDockHoldVoice(event)"
           onpointerup="endDockHoldVoice(event)"
           onpointercancel="endDockHoldVoice(event)">
@@ -2291,11 +2447,17 @@
             <input type="checkbox" id="ctx-hide-stats" />
           </label>
 
+          <!-- AI Lock / Unlock Honest Banner inside Camera Modal -->
+          <div id="cam-ai-status-banner" class="ai-status-banner locked" onclick="openAiGuideModal('camera')">
+            <span>🔒 AI đọc hóa đơn & giọng nói đang khóa</span>
+            <span style="text-decoration:underline;">Mở khóa →</span>
+          </div>
+
           <!-- Voice status & preview right above sticky thumb footer -->
           <div class="voice-rec-panel" style="margin-bottom:8px;">
             <div class="voice-status-bar" style="margin-top:0;">
               <span id="cam-voice-status">Giữ nút mic góc phải dưới để kể nhanh</span>
-              <button type="button" id="cam-ai-parse-btn" class="btn-link" onclick="analyzeCameraVoiceWithAI()">✨ AI tách tiền</button>
+              <button type="button" id="cam-ai-parse-btn" class="btn-link" onclick="analyzeCameraVoiceWithAI()">✨ Tách tiền</button>
             </div>
             <audio id="cam-audio-preview" class="audio-mini-player hidden" controls></audio>
           </div>
@@ -2307,6 +2469,7 @@
               <span>⏺️</span>
             </button>
             <button type="button" id="cam-hold-mic-btn" class="mic-hold-btn" style="height:46px; padding:0 15px; flex-shrink:0;"
+              oncontextmenu="return false;"
               onpointerdown="startCamHoldVoice(event)"
               onpointerup="stopCamHoldVoice(event)"
               onpointercancel="stopCamHoldVoice(event)">
@@ -2515,9 +2678,15 @@
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
             <label for="vd-transcript" class="form-label" style="margin:0;">Nội dung nhật ký (tự ra chữ & sửa tay được)</label>
-            <button type="button" id="vd-ai-analyze-btn" class="btn btn-sm btn-purple" onclick="runDiaryAIAnalysis()">✨ AI phân tích</button>
+            <button type="button" id="vd-ai-analyze-btn" class="btn btn-sm btn-purple" onclick="runDiaryAIAnalysis(true)">✨ Phân tích tiền</button>
           </div>
           <textarea id="vd-transcript" rows="4" class="form-textarea" placeholder="VD: Hôm nay chạy xe giao hàng hơi nắng nhưng được khách bo thêm hai chục với chai nước, trưa ăn cơm tấm hết 35k, chiều nhận thưởng 500 nghìn..."></textarea>
+        </div>
+
+        <!-- AI Lock / Unlock Honest Banner inside Voice Diary Modal -->
+        <div id="vd-ai-status-banner" class="ai-status-banner locked" onclick="openAiGuideModal('diary')">
+          <span>🔒 AI thông minh đang khóa (Chỉ tách từ khóa cơ bản)</span>
+          <span style="text-decoration:underline;">Mở khóa AI →</span>
         </div>
 
         <div class="voice-rec-panel">
@@ -2530,8 +2699,8 @@
 
         <div id="vd-ai-results-box" class="ai-extracted-card hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:12.5px; font-weight:800; color:#5b21b6;">✨ AI phát hiện khoản Thu / Chi:</span>
-            <span id="vd-ai-engine-tag" style="font-size:10.5px; font-weight:800; background:#ede9fe; color:#5b21b6; padding:2px 7px; border-radius:6px;">Gemini AI</span>
+            <span style="font-size:12.5px; font-weight:800; color:#5b21b6;">📊 Khoản Thu / Chi phát hiện được:</span>
+            <span id="vd-ai-engine-tag" style="font-size:10.5px; font-weight:800; background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:6px;">Chế độ cơ bản</span>
           </div>
           <div id="vd-ai-summary-text" style="font-size:12px; color:var(--slate-700); margin-top:4px;"></div>
           <div id="vd-ai-items-list"></div>
@@ -2559,12 +2728,59 @@
             <span>⏺️</span>
           </button>
           <button type="button" id="vd-hold-mic-btn" class="mic-hold-btn" style="height:46px; padding:0 15px; flex-shrink:0;"
+            oncontextmenu="return false;"
             onpointerdown="startDiaryHoldVoice(event)"
             onpointerup="stopDiaryHoldVoice(event)"
             onpointercancel="stopDiaryHoldVoice(event)">
             <span>🎙️</span>
             <span>Giữ nói</span>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL 10: HƯỚNG DẪN MỞ KHÓA AI (GEMINI API KEY MIỄN PHÍ)
+         ======================================================================= -->
+    <div id="ai-guide-modal" class="modal-backdrop hidden" style="z-index: 95;" onclick="if (event.target === this) closeAiGuideModal()">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 class="modal-title">🤖 Mở khóa AI Thông Minh</h3>
+          <button type="button" class="modal-close" onclick="closeAiGuideModal()">✕</button>
+        </div>
+
+        <div id="ai-guide-reason" style="background:var(--amber-50); border:1px solid #fcd34d; color:#92400e; border-radius:13px; padding:10px 12px; font-size:12.5px; font-weight:700; margin-bottom:12px;">
+          ⚠️ Tính năng AI thông minh hiện đang bị khóa vì chưa gắn Gemini API Key.
+        </div>
+
+        <div style="font-size:13px; color:var(--slate-700); line-height:1.55; margin-bottom:12px;">
+          <p style="margin:0 0 8px;"><strong>Khi chưa có AI (Chế độ cơ bản):</strong></p>
+          <ul style="margin:0 0 10px; padding-left:18px;">
+            <li>❌ Không tự đọc số tiền từ ảnh chụp hóa đơn.</li>
+            <li>⚠️ Giọng nói chỉ tách được các câu ngắn theo từ khóa cơ bản (dễ sót nếu nói dài, nói lóng hoặc kể chuyện nhiều ý).</li>
+          </ul>
+          <p style="margin:0 0 6px;"><strong>Khi mở khóa Gemini AI (Miễn phí 100%):</strong></p>
+          <ul style="margin:0; padding-left:18px;">
+            <li>✅ Chụp hóa đơn là AI tự đọc tổng tiền, tên quán và danh mục.</li>
+            <li>✅ Nói tự nhiên như tâm sự (<em>"khách bo hai chục với chai nước, trưa ăn cơm 35k..."</em>), AI hiểu ngữ cảnh và tách chuẩn từng khoản Thu/Chi.</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:14px; padding:11px 12px; margin-bottom:12px; font-size:12.5px; color:var(--slate-700);">
+          <div style="font-weight:800; color:var(--slate-900); margin-bottom:4px;">📌 Cách lấy mã miễn phí trong 30 giây:</div>
+          <div>1. Mở trang <strong>aistudio.google.com</strong> bằng tài khoản Google.</div>
+          <div>2. Bấm <strong>Get API key → Create API key</strong> rồi sao chép mã bắt đầu bằng <code>AIzaSy...</code>.</div>
+          <div>3. Dán mã vào ô bên dưới để mở khóa ngay lập tức:</div>
+        </div>
+
+        <div class="form-group">
+          <label for="guide-gemini-key-input" class="form-label">Dán Gemini API Key của bạn vào đây:</label>
+          <input type="text" id="guide-gemini-key-input" class="form-input" placeholder="AIzaSy..." />
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn btn-full btn-purple" onclick="saveGeminiKeyFromGuide()">🔓 Lưu mã & Mở khóa AI ngay</button>
+          <button type="button" id="ai-guide-fallback-btn" class="btn btn-full btn-slate" onclick="runOfflineFallbackFromGuide()">Tiếp tục dùng chế độ cơ bản (Không cần AI)</button>
         </div>
       </div>
     </div>
@@ -2597,7 +2813,7 @@
       // =======================================================================
       // 2. CONSTANTS, DENOMINATIONS & DYNAMIC MOOD QUOTES
       // =======================================================================
-      const APP_VERSION = 'v3.5';
+      const APP_VERSION = 'v3.6';
       const STORAGE_KEY = 'nomoney_v3_data';
       const FEEDBACK_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby4gB7bQoB3JHQGWYky2WE7xgZ-aPtoxPpa104LWNmC6mPbueG0m_VQXU29RTFbWm2fTw/exec';
 
@@ -2819,17 +3035,52 @@
               balance: Number(w.balance) || 0,
               icon: String(w.icon || '🏦'),
               color: String(w.color || '#0f766e'),
-              isDefault: Boolean(w.isDefault || w.id === 'w_cash')
+              isDefault: Boolean(w.isDefault)
             };
           });
         }
-        if (!st.wallets.some(function (w) { return w.id === 'w_cash' || w.isDefault; })) {
-          st.wallets.unshift({ id: 'w_cash', name: 'Tiền mặt', balance: 0, icon: '💵', color: '#0f766e', isDefault: true });
+
+        // Gộp & loại bỏ ví 'Tiền mặt' mặc định 0đ bị sinh trùng nếu người dùng đã có ví 'Tiền mặt' sẵn trước đó
+        const cashNamedWallets = st.wallets.filter(function (w) {
+          return w.name.trim().toLowerCase() === 'tiền mặt';
+        });
+        if (cashNamedWallets.length > 1) {
+          const phantomEmpty = cashNamedWallets.find(function (w) {
+            return w.id === 'w_cash' && Number(w.balance) === 0;
+          });
+          const realCash = cashNamedWallets.find(function (w) {
+            return w !== phantomEmpty;
+          });
+          if (phantomEmpty && realCash) {
+            st.wallets = st.wallets.filter(function (w) { return w !== phantomEmpty; });
+            realCash.isDefault = true;
+          }
+        }
+
+        if (!st.wallets.some(function (w) { return w.isDefault; })) {
+          const existingCash = st.wallets.find(function (w) {
+            return w.id === 'w_cash' || w.name.trim().toLowerCase() === 'tiền mặt';
+          });
+          if (existingCash) {
+            existingCash.isDefault = true;
+          } else {
+            st.wallets.unshift({ id: 'w_cash', name: 'Tiền mặt', balance: 0, icon: '💵', color: '#0f766e', isDefault: true });
+          }
         }
 
         if (Array.isArray(raw.transactions)) {
           st.transactions = raw.transactions.map(function (t, idx) {
             const validTypes = ['income', 'expense', 'transfer', 'memory'];
+            const noteStr = String(t.note || '');
+            const isLegacyHidden = Boolean(
+              t.hideFromStats ||
+              t.hidden ||
+              t.isHidden ||
+              t.excludeFromStats ||
+              t.noStats ||
+              t.hideStats ||
+              /^khớp kiểm kê/i.test(noteStr.trim())
+            );
             return {
               id: String(t.id || ('tx_' + Date.now() + '_' + idx)),
               type: validTypes.indexOf(t.type) !== -1 ? t.type : 'expense',
@@ -2837,12 +3088,12 @@
               walletId: String(t.walletId || st.wallets[0].id),
               toWalletId: t.toWalletId ? String(t.toWalletId) : '',
               category: String(t.category || 'Khác'),
-              note: String(t.note || ''),
+              note: noteStr,
               date: String(t.date || getTodayISO()),
               time: String(t.time || '12:00'),
               photo: t.photo ? String(t.photo) : '',
               audio: t.audio ? String(t.audio) : '',
-              hideFromStats: Boolean(t.hideFromStats)
+              hideFromStats: isLegacyHidden
             };
           });
         }
@@ -2864,25 +3115,21 @@
 
         if (Array.isArray(raw.cashCountHistory)) {
           st.cashCountHistory = raw.cashCountHistory.map(function (c, idx) {
-            const counts = {};
-            DENOMINATIONS.forEach(function (d) {
-              counts[d.value] = Math.max(0, parseInt((c.counts && c.counts[d.value]) || 0, 10) || 0);
-            });
             return {
               id: String(c.id || ('cnt_' + Date.now() + '_' + idx)),
               timestamp: String(c.timestamp || ''),
               totalAmount: Number(c.totalAmount) || 0,
               totalNotes: Number(c.totalNotes) || 0,
               syncedToCash: Boolean(c.syncedToCash),
-              counts: counts
+              counts: (c.counts && typeof c.counts === 'object') ? c.counts : {}
             };
           });
         }
 
         if (Array.isArray(raw.feedbackNotes)) {
-          st.feedbackNotes = raw.feedbackNotes.map(function (f) {
+          st.feedbackNotes = raw.feedbackNotes.map(function (f, idx) {
             return {
-              id: String(f.id || ('bug_' + Date.now() + Math.random())),
+              id: String(f.id || ('bug_' + Date.now() + '_' + idx)),
               text: String(f.text || ''),
               timestamp: String(f.timestamp || ''),
               tab: String(f.tab || 'Ví & Tổng'),
@@ -2900,41 +3147,57 @@
 
       function loadState() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) return createDefaultState();
-          return normalizeLoadedState(JSON.parse(saved));
+          const rawStr = localStorage.getItem(STORAGE_KEY);
+          if (!rawStr) {
+            const fresh = createDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+            return fresh;
+          }
+          const parsed = JSON.parse(rawStr);
+          const normalized = normalizeLoadedState(parsed);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+          return normalized;
         } catch (e) {
           return createDefaultState();
         }
       }
 
       let state = loadState();
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          showToast('Bộ nhớ đầy! Hãy sao lưu file .json và xóa bớt ảnh cũ.', 'error');
-        }
-      }
-
-      // Active Runtime UI States
       let currentTab = 'overview';
       let calYear = new Date().getFullYear();
       let calMonth = new Date().getMonth();
       let selectedCalDate = '';
       let ledgerFilter = 'visible';
-
       let activeCounts = {};
-      DENOMINATIONS.forEach(function (d) { activeCounts[d.value] = 0; });
+      let currentQuoteIdx = 0;
 
-      let currentMoodQuote = '';
-      let currentMoodTierKey = '';
-      let currentModalPhotoSrc = '';
-      let currentModalPhotoName = 'nomoney_photo.jpg';
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Bộ nhớ đầy, hãy xóa bớt ảnh/ghi âm cũ hoặc sao lưu dữ liệu!', 'warn');
+        }
+      }
+
+      function getWalletById(id) {
+        return state.wallets.find(function (w) { return w.id === id; }) || state.wallets[0] || null;
+      }
+
+      function populateWalletOptions(selectId, excludeId) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        const prev = sel.value;
+        const list = state.wallets.filter(function (w) { return w.id !== excludeId; });
+        sel.innerHTML = list.map(function (w) {
+          return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.icon + ' ' + w.name + ' (' + formatCurrency(w.balance) + ')') + '</option>';
+        }).join('');
+        if (prev && list.some(function (w) { return w.id === prev; })) {
+          sel.value = prev;
+        }
+      }
 
       // =======================================================================
-      // 4. TOAST & CUSTOM CONFIRM MODAL (NO ALERT / CONFIRM)
+      // 4. TOAST & IN-APP CONFIRM DIALOG
       // =======================================================================
       function showToast(msg, type) {
         const container = document.getElementById('toast-container');
@@ -2945,84 +3208,76 @@
         container.appendChild(el);
         setTimeout(function () {
           el.style.opacity = '0';
-          el.style.transform = 'translateY(-8px)';
+          el.style.transform = 'translateY(-6px)';
           setTimeout(function () { el.remove(); }, 220);
-        }, 2400);
+        }, 2600);
       }
 
-      let confirmCallback = null;
+      let pendingConfirmAction = null;
       function openConfirmModal(title, msg, onConfirm) {
-        document.getElementById('confirm-title').textContent = title;
-        document.getElementById('confirm-msg').textContent = msg;
-        confirmCallback = onConfirm;
+        document.getElementById('confirm-title').textContent = title || 'Xác nhận';
+        document.getElementById('confirm-msg').textContent = msg || '';
+        pendingConfirmAction = typeof onConfirm === 'function' ? onConfirm : null;
         document.getElementById('confirm-modal').classList.remove('hidden');
       }
 
       window.closeConfirmModal = function () {
+        pendingConfirmAction = null;
         document.getElementById('confirm-modal').classList.add('hidden');
-        confirmCallback = null;
       };
 
       document.getElementById('confirm-ok-btn').addEventListener('click', function () {
-        const fn = confirmCallback;
+        const fn = pendingConfirmAction;
         window.closeConfirmModal();
-        if (typeof fn === 'function') fn();
+        if (fn) fn();
       });
 
-      window.formatMoneyInput = function (el) {
-        const raw = el.value.replace(/\D/g, '');
-        el.value = raw ? parseInt(raw, 10).toLocaleString('vi-VN') : '';
-      };
-
-      window.quickAddMoney = function (inputId, addVal) {
-        const el = document.getElementById(inputId);
-        if (!el) return;
-        const cur = parseFormattedMoney(el.value);
-        el.value = (cur + addVal).toLocaleString('vi-VN');
-      };
-
       // =======================================================================
-      // 5. DYNAMIC MOOD QUOTES & NAVIGATION
+      // 5. DYNAMIC SATIRE BADGE & MOOD QUOTES
       // =======================================================================
-      function getTierKeyForBalance(total) {
-        if (total <= 0) return 'empty';
-        if (total < 200000) return 'low';
-        if (total < 2000000) return 'mid';
-        if (total < 10000000) return 'high';
-        return 'rich';
+      function getTotalAssets() {
+        return state.wallets.reduce(function (sum, w) {
+          return sum + (Number(w.balance) || 0);
+        }, 0);
       }
 
-      function updateMoodDisplay(forceRandom) {
-        const total = state.wallets.reduce(function (sum, w) { return sum + (Number(w.balance) || 0); }, 0);
-        const tierKey = getTierKeyForBalance(total);
+      function updateMoodDisplay(advance) {
+        const total = getTotalAssets();
+        let tierKey = 'empty';
+        if (total <= 0) tierKey = 'empty';
+        else if (total < 200000) tierKey = 'low';
+        else if (total < 2000000) tierKey = 'mid';
+        else if (total < 20000000) tierKey = 'high';
+        else tierKey = 'rich';
+
         const tier = MOOD_TIERS[tierKey];
-
-        if (forceRandom || tierKey !== currentMoodTierKey || !currentMoodQuote) {
-          currentMoodTierKey = tierKey;
-          const pool = tier.quotes;
-          let next = pool[Math.floor(Math.random() * pool.length)];
-          if (pool.length > 1 && next === currentMoodQuote) {
-            next = pool[(pool.indexOf(next) + 1) % pool.length];
-          }
-          currentMoodQuote = next;
-        }
-
-        const badge = document.getElementById('header-satire-badge');
-        badge.textContent = tier.badge;
-        badge.className = 'satire-badge ' + tier.cls;
-
-        document.getElementById('header-mood-quote').innerHTML = '<span>' + escapeHtml(currentMoodQuote) + '</span>';
-        const heroTag = document.getElementById('ov-tagline');
-        if (heroTag) {
-          heroTag.textContent = '💬 ' + currentMoodQuote;
-        }
-
-        const bugDot = document.getElementById('header-bug-count');
-        if (state.feedbackNotes.length > 0) {
-          bugDot.textContent = state.feedbackNotes.length;
-          bugDot.classList.remove('hidden');
+        if (advance) {
+          currentQuoteIdx = (currentQuoteIdx + 1) % tier.quotes.length;
         } else {
-          bugDot.classList.add('hidden');
+          currentQuoteIdx = currentQuoteIdx % tier.quotes.length;
+        }
+
+        const badgeEl = document.getElementById('header-satire-badge');
+        if (badgeEl) {
+          badgeEl.textContent = tier.badge;
+          badgeEl.className = 'satire-badge ' + tier.cls;
+        }
+
+        const quoteText = tier.quotes[currentQuoteIdx];
+        const headerSub = document.getElementById('header-mood-quote');
+        if (headerSub) headerSub.textContent = quoteText;
+
+        const ovTagline = document.getElementById('ov-tagline');
+        if (ovTagline) ovTagline.textContent = '💬 ' + quoteText;
+
+        const bugCountEl = document.getElementById('header-bug-count');
+        if (bugCountEl) {
+          if (state.feedbackNotes.length > 0) {
+            bugCountEl.textContent = String(state.feedbackNotes.length);
+            bugCountEl.classList.remove('hidden');
+          } else {
+            bugCountEl.classList.add('hidden');
+          }
         }
       }
 
@@ -3030,35 +3285,171 @@
         updateMoodDisplay(true);
       };
 
+      // =======================================================================
+      // 6. NAVIGATION & TAB SWITCHING
+      // =======================================================================
       window.switchTab = function (tabName) {
         currentTab = tabName;
         ['overview', 'ledger', 'counter', 'settings'].forEach(function (t) {
           const sec = document.getElementById('tab-' + t);
-          const btn = document.getElementById('nav-' + t);
+          const nav = document.getElementById('nav-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tabName);
-          if (btn) btn.classList.toggle('active', t === tabName);
+          if (nav) nav.classList.toggle('active', t === tabName);
         });
-        if (tabName === 'ledger') renderLedgerAndCalendar();
-        if (tabName === 'counter') {
-          resetActiveCounter(false);
-          renderCountHistory();
-        }
-        if (tabName === 'settings') renderSettings();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tabName === 'overview') renderOverview();
+        else if (tabName === 'ledger') renderLedgerAndCalendar();
+        else if (tabName === 'counter') renderCountHistory();
+        else if (tabName === 'settings') renderSettings();
       };
 
       // =======================================================================
-      // 6. OWNER PROFILE MANAGEMENT
+      // 7. OVERVIEW TAB, WALLETS, OWNER & TRANSFERS
       // =======================================================================
-      function renderOwnerUI() {
-        const name = (state.owner && state.owner.name) || 'Chủ ví NoMoney';
-        const motto = (state.owner && state.owner.motto) || 'Quản lý chi tiêu thông minh';
-        document.getElementById('ov-owner-name').textContent = name;
-        document.getElementById('ov-owner-motto').textContent = motto;
-        const accPrev = document.getElementById('acc-owner-preview');
-        if (accPrev) accPrev.textContent = name + ' • ' + motto;
+      function getCategoryIcon(catName) {
+        const found = CATEGORIES.find(function (c) { return c.name === catName; });
+        return found ? found.icon : '📦';
       }
 
+      function renderTransactionItemHTML(tx) {
+        const w = getWalletById(tx.walletId);
+        const wName = w ? w.name : 'Ví';
+        const wColor = w ? w.color : '#0f766e';
+        const isInc = tx.type === 'income';
+        const isExp = tx.type === 'expense';
+        const isTr = tx.type === 'transfer';
+        const isMem = tx.type === 'memory' || tx.amount === 0;
+
+        let amtClass = 'expense';
+        let amtText = '-' + formatCurrency(tx.amount);
+        if (isMem) {
+          amtClass = 'memory';
+          amtText = '✨ Kỷ niệm';
+        } else if (isInc) {
+          amtClass = 'income';
+          amtText = '+' + formatCurrency(tx.amount);
+        } else if (isTr) {
+          amtClass = 'transfer';
+          const toW = getWalletById(tx.toWalletId);
+          amtText = '⇄ ' + formatCurrency(tx.amount) + (toW ? ' → ' + toW.name : '');
+        }
+
+        const titleText = tx.note || (isTr ? 'Chuyển tiền giữa ví' : tx.category);
+        const leftVisual = tx.photo
+          ? '<img src="' + tx.photo + '" alt="Ảnh" class="tx-thumb" onclick="openPhotoModal(\'' + tx.id + '\')" />'
+          : '<div class="tx-icon">' + (isTr ? '⇄' : getCategoryIcon(tx.category)) + '</div>';
+
+        const audioRow = tx.audio
+          ? '<audio class="audio-mini-player" controls src="' + tx.audio + '"></audio>'
+          : '';
+
+        return (
+          '<div class="tx-item' + (tx.hideFromStats ? ' is-hidden-tx' : '') + '">' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div class="tx-left">' +
+                leftVisual +
+                '<div class="tx-info">' +
+                  '<div class="tx-title">' + escapeHtml(titleText) + '</div>' +
+                  '<div class="tx-sub">' +
+                    '<span class="tx-wallet-tag" style="background:' + escapeHtml(wColor) + ';">' + escapeHtml(wName) + '</span>' +
+                    '<span>' + escapeHtml(formatDateVN(tx.date) + ' ' + tx.time) + '</span>' +
+                    (tx.hideFromStats ? '<span class="tx-hidden-badge">Đã ẩn</span>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              audioRow +
+            '</div>' +
+            '<div class="tx-right">' +
+              '<span class="tx-amount tabular ' + amtClass + '">' + escapeHtml(amtText) + '</span>' +
+              '<button type="button" class="icon-btn' + (tx.hideFromStats ? ' hidden-active' : '') + '" title="' + (tx.hideFromStats ? 'Hiện lại thống kê' : 'Ẩn khỏi thống kê') + '" onclick="toggleTxHidden(\'' + tx.id + '\')">' + (tx.hideFromStats ? '🙈' : '👁️') + '</button>' +
+              '<button type="button" class="icon-btn del" title="Xóa giao dịch" onclick="deleteTransaction(\'' + tx.id + '\')">🗑️</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      window.toggleTxHidden = function (id) {
+        const tx = state.transactions.find(function (t) { return t.id === id; });
+        if (!tx) return;
+        tx.hideFromStats = !tx.hideFromStats;
+        saveState();
+        renderAll();
+        showToast(tx.hideFromStats ? 'Đã ẩn giao dịch khỏi báo cáo Thu/Chi' : 'Đã hiện lại giao dịch trên báo cáo');
+      };
+
+      window.deleteTransaction = function (id) {
+        const idx = state.transactions.findIndex(function (t) { return t.id === id; });
+        if (idx === -1) return;
+        const tx = state.transactions[idx];
+        openConfirmModal('Xóa giao dịch này?', 'Số dư ví liên quan sẽ được hoàn lại tự động.', function () {
+          const w = getWalletById(tx.walletId);
+          if (w && tx.amount > 0) {
+            if (tx.type === 'income') w.balance -= tx.amount;
+            else if (tx.type === 'expense') w.balance += tx.amount;
+            else if (tx.type === 'transfer') {
+              w.balance += tx.amount;
+              const toW = getWalletById(tx.toWalletId);
+              if (toW) toW.balance -= tx.amount;
+            }
+          }
+          state.transactions.splice(idx, 1);
+          saveState();
+          renderAll();
+          showToast('Đã xóa giao dịch & hoàn lại số dư ví');
+        });
+      };
+
+      function renderOverview() {
+        document.getElementById('ov-owner-name').textContent = state.owner.name || 'Chủ ví NoMoney';
+        document.getElementById('ov-owner-motto').textContent = state.owner.motto || 'Quản lý chi tiêu thông minh';
+
+        const totalAssets = getTotalAssets();
+        document.getElementById('ov-total-balance').textContent = formatCurrency(totalAssets);
+        updateMoodDisplay(false);
+
+        const nowPrefix = getTodayISO().slice(0, 7);
+        let monthIncome = 0;
+        let monthExpense = 0;
+        state.transactions.forEach(function (t) {
+          if (t.hideFromStats) return;
+          if ((t.date || '').slice(0, 7) === nowPrefix) {
+            if (t.type === 'income') monthIncome += t.amount;
+            else if (t.type === 'expense') monthExpense += t.amount;
+          }
+        });
+
+        document.getElementById('ov-month-income').textContent = '+' + formatCurrency(monthIncome);
+        document.getElementById('ov-month-expense').textContent = '-' + formatCurrency(monthExpense);
+
+        const walletListEl = document.getElementById('wallet-list');
+        walletListEl.innerHTML = state.wallets.map(function (w) {
+          return (
+            '<div class="wallet-card">' +
+              '<div class="wallet-left">' +
+                '<div class="wallet-avatar" style="background:' + escapeHtml(w.color) + ';">' + escapeHtml(w.icon) + '</div>' +
+                '<div class="wallet-info">' +
+                  '<div class="wallet-name-row">' +
+                    '<span class="wallet-name">' + escapeHtml(w.name) + '</span>' +
+                    (w.isDefault ? '<span class="wallet-badge">Mặc định</span>' : '') +
+                  '</div>' +
+                  '<div class="wallet-balance tabular">' + formatCurrency(w.balance) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="icon-btn" title="Sửa ví" onclick="openWalletModal(\'' + w.id + '\')">✏️</button>' +
+                (!w.isDefault ? '<button type="button" class="icon-btn del" title="Xóa ví" onclick="deleteWallet(\'' + w.id + '\')">🗑️</button>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const recentVisible = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 5);
+        const recentEl = document.getElementById('recent-tx-list');
+        recentEl.innerHTML = recentVisible.length
+          ? recentVisible.map(renderTransactionItemHTML).join('')
+          : '<div class="empty-state">Chưa có giao dịch nào. Chạm nút ✍️ Ghi, 📸 Chụp hoặc giữ 🎙️ Giữ nói ở góc dưới nhé!</div>';
+      }
+
+      // Owner Modal
       window.openOwnerModal = function () {
         document.getElementById('modal-owner-name').value = state.owner.name || '';
         document.getElementById('modal-owner-motto').value = state.owner.motto || '';
@@ -3071,188 +3462,44 @@
 
       window.handleSaveOwnerModal = function (e) {
         e.preventDefault();
-        const name = document.getElementById('modal-owner-name').value.trim() || 'Chủ ví NoMoney';
-        const motto = document.getElementById('modal-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
-        state.owner = { name: name, motto: motto };
+        state.owner.name = document.getElementById('modal-owner-name').value.trim() || 'Chủ ví NoMoney';
+        state.owner.motto = document.getElementById('modal-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
         saveState();
-        renderOwnerUI();
+        renderAll();
         window.closeOwnerModal();
-        showToast('Đã cập nhật thông tin chủ ví!');
-      };
-
-      window.saveOwnerFromSettings = function () {
-        const name = document.getElementById('set-owner-name').value.trim() || 'Chủ ví NoMoney';
-        const motto = document.getElementById('set-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
-        state.owner = { name: name, motto: motto };
-        saveState();
-        renderOwnerUI();
         showToast('Đã lưu thông tin chủ ví!');
       };
 
-      // =======================================================================
-      // 7. TAB 1: OVERVIEW & WALLETS
-      // =======================================================================
-      function getWalletById(id) {
-        return state.wallets.find(function (w) { return w.id === id; }) || state.wallets[0];
-      }
+      window.saveOwnerFromSettings = function () {
+        state.owner.name = document.getElementById('set-owner-name').value.trim() || 'Chủ ví NoMoney';
+        state.owner.motto = document.getElementById('set-owner-motto').value.trim() || 'Quản lý chi tiêu thông minh';
+        saveState();
+        renderAll();
+        showToast('Đã cập nhật thông tin chủ ví!');
+      };
 
-      function renderOverview() {
-        renderOwnerUI();
-        const total = state.wallets.reduce(function (sum, w) { return sum + (Number(w.balance) || 0); }, 0);
-        document.getElementById('ov-total-balance').textContent = formatCurrency(total);
-        updateMoodDisplay(false);
-
-        const nowMonthPrefix = getTodayISO().slice(0, 7);
-        let monthIncome = 0;
-        let monthExpense = 0;
-        state.transactions.forEach(function (t) {
-          if (t.hideFromStats) return;
-          if ((t.date || '').startsWith(nowMonthPrefix)) {
-            if (t.type === 'income') monthIncome += t.amount;
-            if (t.type === 'expense') monthExpense += t.amount;
-          }
-        });
-
-        document.getElementById('ov-month-income').textContent = '+' + formatCurrency(monthIncome);
-        document.getElementById('ov-month-expense').textContent = '-' + formatCurrency(monthExpense);
-
-        const walletListEl = document.getElementById('wallet-list');
-        walletListEl.innerHTML = state.wallets.map(function (w) {
-          const isCash = w.id === 'w_cash' || w.isDefault;
-          return (
-            '<div class="wallet-card">' +
-              '<div class="wallet-left">' +
-                '<div class="wallet-avatar" style="background:' + escapeHtml(w.color) + ';">' + escapeHtml(w.icon) + '</div>' +
-                '<div class="wallet-info">' +
-                  '<div class="wallet-name-row">' +
-                    '<span class="wallet-name">' + escapeHtml(w.name) + '</span>' +
-                    (isCash ? '<span class="wallet-badge">Mặc định</span>' : '') +
-                  '</div>' +
-                  '<div class="wallet-balance tabular">' + formatCurrency(w.balance) + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="btn-row" style="flex-shrink:0;">' +
-                '<button type="button" class="icon-btn" title="Sửa số dư / Tên ví" onclick="openWalletModal(\'' + w.id + '\')">✏️</button>' +
-                (!isCash ? '<button type="button" class="icon-btn del" title="Xóa ví" onclick="deleteWallet(\'' + w.id + '\')">🗑️</button>' : '') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        const visibleRecent = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 5);
-        const recentEl = document.getElementById('recent-tx-list');
-        if (visibleRecent.length === 0) {
-          recentEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào.<br>Bấm <strong>✍️ Ghi</strong>, <strong>📸 Chụp</strong> hoặc giữ <strong>🎙️ Giữ nói</strong> ở góc dưới bên phải!</div>';
-        } else {
-          recentEl.innerHTML = visibleRecent.map(function (t) { return buildTxRowHTML(t, false); }).join('');
-        }
-      }
-
-      function buildTxRowHTML(t, showControls) {
-        const w = getWalletById(t.walletId);
-        const catObj = CATEGORIES.find(function (c) { return c.name === t.category; }) || { icon: '📦' };
-        let titleText = t.note || t.category;
-        let sign = '-';
-        let amountClass = 'expense';
-
-        if (t.type === 'income') {
-          sign = '+';
-          amountClass = 'income';
-        } else if (t.type === 'transfer') {
-          const toW = getWalletById(t.toWalletId);
-          titleText = (t.note ? t.note + ' • ' : '') + (w ? w.name : '') + ' → ' + (toW ? toW.name : '');
-          sign = '⇄ ';
-          amountClass = 'transfer';
-        } else if (t.type === 'memory') {
-          sign = '✨ ';
-          amountClass = 'memory';
-        }
-
-        const mediaHtml = t.photo
-          ? '<img src="' + t.photo + '" class="tx-thumb" alt="Ảnh" onclick="openPhotoModal(\'' + t.id + '\')" />'
-          : '<div class="tx-icon">' + (t.type === 'transfer' ? '⇄' : (t.type === 'memory' ? '✨' : catObj.icon)) + '</div>';
-
-        const audioHtml = t.audio
-          ? '<audio src="' + t.audio + '" controls preload="none" class="audio-mini-player" style="height:28px; margin-top:5px;"></audio>'
-          : '';
-
-        const controlsHtml = showControls
-          ? (
-              '<button type="button" class="icon-btn ' + (t.hideFromStats ? 'hidden-active' : '') + '" title="' + (t.hideFromStats ? 'Hiện lại vào thống kê' : 'Ẩn khỏi thống kê') + '" onclick="toggleTxHidden(\'' + t.id + '\')">' + (t.hideFromStats ? '🙈' : '👁️') + '</button>' +
-              '<button type="button" class="icon-btn del" title="Xóa giao dịch" onclick="deleteTransaction(\'' + t.id + '\')">🗑️</button>'
-            )
-          : '';
-
-        const amountLabel = t.type === 'memory' && t.amount === 0 ? '✨ Kỷ niệm' : (sign + formatCurrency(t.amount));
-
-        return (
-          '<div class="tx-item' + (t.hideFromStats ? ' is-hidden-tx' : '') + '">' +
-            '<div class="tx-left" style="flex:1;">' +
-              mediaHtml +
-              '<div class="tx-info" style="flex:1;">' +
-                '<div class="tx-title">' + escapeHtml(titleText) + '</div>' +
-                '<div class="tx-sub">' +
-                  '<span class="tx-wallet-tag" style="background:' + escapeHtml(w ? w.color : '#0f766e') + ';">' + escapeHtml(w ? w.name : 'Ví') + '</span>' +
-                  '<span>' + formatDateVN(t.date) + ' ' + escapeHtml(t.time || '') + '</span>' +
-                  (t.audio ? '<span class="tx-hidden-badge" style="background:var(--teal-100); color:var(--teal-900);">🎙️ Có ghi âm</span>' : '') +
-                  (t.hideFromStats ? '<span class="tx-hidden-badge">Đã ẩn</span>' : '') +
-                '</div>' +
-                audioHtml +
-              '</div>' +
-            '</div>' +
-            '<div class="tx-right">' +
-              '<div class="tx-amount tabular ' + amountClass + '">' + amountLabel + '</div>' +
-              controlsHtml +
-            '</div>' +
-          '</div>'
-        );
-      }
-
-      // Category Pickers
-      function initCategoryPickers() {
-        const html = CATEGORIES.map(function (c) {
-          return (
-            '<button type="button" class="cat-btn" data-cat="' + escapeHtml(c.name) + '">' +
-              '<span style="font-size:18px;">' + c.icon + '</span>' +
-              '<span>' + escapeHtml(c.name) + '</span>' +
-            '</button>'
-          );
-        }).join('');
-
-        const mGrid = document.getElementById('mtx-cat-grid');
-        if (mGrid) {
-          mGrid.innerHTML = html;
-          mGrid.querySelectorAll('.cat-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              window.selectManualCategory(btn.getAttribute('data-cat'));
-            });
-          });
-        }
-
-        const cGrid = document.getElementById('ctx-cat-grid');
-        if (cGrid) {
-          cGrid.innerHTML = html;
-          cGrid.querySelectorAll('.cat-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              window.selectCameraCategory(btn.getAttribute('data-cat'));
-            });
-          });
-        }
-      }
-
-      // Wallet Modal & CRUD
+      // Wallet Modal
       function initWalletModalPickers() {
-        document.getElementById('wallet-presets').innerHTML = WALLET_PRESETS.map(function (p, idx) {
-          return '<button type="button" class="preset-chip" style="background:' + p.color + ';" onclick="applyWalletPreset(' + idx + ')">' + p.icon + ' ' + p.name + '</button>';
-        }).join('');
+        const presetWrap = document.getElementById('wallet-presets');
+        if (presetWrap) {
+          presetWrap.innerHTML = WALLET_PRESETS.map(function (p, i) {
+            return '<button type="button" class="preset-chip" style="background:' + p.color + ';" onclick="applyWalletPreset(' + i + ')">' + p.icon + ' ' + p.name + '</button>';
+          }).join('');
+        }
 
-        document.getElementById('wallet-icon-picker').innerHTML = WALLET_ICONS.map(function (ico) {
-          return '<button type="button" class="icon-opt" data-ico="' + ico + '" onclick="selectWalletIcon(\'' + ico + '\')">' + ico + '</button>';
-        }).join('');
+        const iconWrap = document.getElementById('wallet-icon-picker');
+        if (iconWrap) {
+          iconWrap.innerHTML = WALLET_ICONS.map(function (ic) {
+            return '<button type="button" class="icon-opt" data-ico="' + ic + '" onclick="selectWalletIcon(\'' + ic + '\')">' + ic + '</button>';
+          }).join('');
+        }
 
-        document.getElementById('wallet-color-picker').innerHTML = WALLET_COLORS.map(function (col) {
-          return '<button type="button" class="color-dot" data-col="' + col + '" style="background:' + col + ';" onclick="selectWalletColor(\'' + col + '\')"></button>';
-        }).join('');
+        const colorWrap = document.getElementById('wallet-color-picker');
+        if (colorWrap) {
+          colorWrap.innerHTML = WALLET_COLORS.map(function (col) {
+            return '<button type="button" class="color-dot" data-col="' + col + '" style="background:' + col + ';" onclick="selectWalletColor(\'' + col + '\')"></button>';
+          }).join('');
+        }
       }
 
       window.applyWalletPreset = function (idx) {
@@ -3263,10 +3510,10 @@
         window.selectWalletColor(p.color);
       };
 
-      window.selectWalletIcon = function (ico) {
-        document.getElementById('wallet-icon').value = ico;
+      window.selectWalletIcon = function (ic) {
+        document.getElementById('wallet-icon').value = ic;
         document.querySelectorAll('#wallet-icon-picker .icon-opt').forEach(function (el) {
-          el.classList.toggle('active', el.getAttribute('data-ico') === ico);
+          el.classList.toggle('active', el.getAttribute('data-ico') === ic);
         });
       };
 
@@ -3278,27 +3525,13 @@
       };
 
       window.openWalletModal = function (editId) {
-        const editInput = document.getElementById('wallet-edit-id');
-        const titleEl = document.getElementById('wallet-modal-title');
-        const nameInput = document.getElementById('wallet-name');
-        const balInput = document.getElementById('wallet-balance');
-
-        if (editId) {
-          const w = getWalletById(editId);
-          editInput.value = w.id;
-          titleEl.textContent = 'Chỉnh sửa ví & số dư gốc';
-          nameInput.value = w.name;
-          balInput.value = Math.round(w.balance).toLocaleString('vi-VN');
-          window.selectWalletIcon(w.icon);
-          window.selectWalletColor(w.color);
-        } else {
-          editInput.value = '';
-          titleEl.textContent = 'Thêm ví mới';
-          nameInput.value = '';
-          balInput.value = '';
-          window.selectWalletIcon('🏦');
-          window.selectWalletColor('#0f766e');
-        }
+        const w = editId ? getWalletById(editId) : null;
+        document.getElementById('wallet-modal-title').textContent = w ? '✏️ Sửa thông tin & số dư ví' : '+ Thêm ví mới';
+        document.getElementById('wallet-edit-id').value = w ? w.id : '';
+        document.getElementById('wallet-name').value = w ? w.name : '';
+        document.getElementById('wallet-balance').value = w ? Math.round(w.balance).toLocaleString('vi-VN') : '';
+        window.selectWalletIcon(w ? w.icon : '🏦');
+        window.selectWalletColor(w ? w.color : '#0f766e');
         document.getElementById('wallet-modal').classList.remove('hidden');
       };
 
@@ -3327,7 +3560,7 @@
             w.icon = icon;
             w.color = color;
           }
-          showToast('Đã cập nhật số dư & thông tin ví!');
+          showToast('Đã cập nhật ví ' + name + '!');
         } else {
           state.wallets.push({
             id: 'w_' + Date.now(),
@@ -3347,8 +3580,8 @@
 
       window.deleteWallet = function (id) {
         const w = getWalletById(id);
-        if (!w || w.id === 'w_cash' || w.isDefault) return;
-        openConfirmModal('Xóa ví "' + w.name + '"?', 'Ví này sẽ bị xóa khỏi danh sách. Giao dịch cũ vẫn được giữ lại.', function () {
+        if (!w || w.isDefault) return;
+        openConfirmModal('Xóa ví "' + w.name + '"?', 'Ví này sẽ bị xóa khỏi danh sách ví.', function () {
           state.wallets = state.wallets.filter(function (item) { return item.id !== id; });
           saveState();
           renderAll();
@@ -3359,17 +3592,18 @@
       // Transfer Modal
       window.openTransferModal = function () {
         if (state.wallets.length < 2) {
-          showToast('Hãy tạo thêm ít nhất 1 ví để chuyển tiền!', 'warn');
+          showToast('Bạn cần tạo thêm ít nhất 1 ví nữa để chuyển tiền!', 'warn');
+          window.openWalletModal();
           return;
         }
-        const opts = state.wallets.map(function (w) {
-          return '<option value="' + w.id + '">' + escapeHtml(w.icon + ' ' + w.name + ' (' + formatCurrency(w.balance) + ')') + '</option>';
-        }).join('');
-        document.getElementById('tr-from').innerHTML = opts;
-        document.getElementById('tr-to').innerHTML = opts;
-        document.getElementById('tr-to').selectedIndex = 1;
         document.getElementById('tr-amount').value = '';
         document.getElementById('tr-note').value = '';
+        populateWalletOptions('tr-from');
+        const fromId = document.getElementById('tr-from').value;
+        populateWalletOptions('tr-to', fromId);
+        document.getElementById('tr-from').onchange = function () {
+          populateWalletOptions('tr-to', this.value);
+        };
         document.getElementById('transfer-modal').classList.remove('hidden');
       };
 
@@ -3379,33 +3613,33 @@
 
       window.handleSaveTransfer = function (e) {
         e.preventDefault();
-        const amount = parseFormattedMoney(document.getElementById('tr-amount').value);
+        const amt = parseFormattedMoney(document.getElementById('tr-amount').value);
         const fromId = document.getElementById('tr-from').value;
         const toId = document.getElementById('tr-to').value;
         const note = document.getElementById('tr-note').value.trim();
 
-        if (amount <= 0) {
-          showToast('Nhập số tiền chuyển hợp lệ!', 'warn');
+        if (amt <= 0) {
+          showToast('Vui lòng nhập số tiền cần chuyển!', 'warn');
           return;
         }
-        if (fromId === toId) {
+        if (!fromId || !toId || fromId === toId) {
           showToast('Ví nguồn và ví đích phải khác nhau!', 'warn');
           return;
         }
 
         const fromW = getWalletById(fromId);
         const toW = getWalletById(toId);
-        fromW.balance -= amount;
-        toW.balance += amount;
+        if (fromW) fromW.balance -= amt;
+        if (toW) toW.balance += amt;
 
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
           type: 'transfer',
-          amount: amount,
+          amount: amt,
           walletId: fromId,
           toWalletId: toId,
           category: 'Chuyển ví',
-          note: note || 'Chuyển tiền nội bộ',
+          note: note || ('Chuyển từ ' + (fromW ? fromW.name : '') + ' sang ' + (toW ? toW.name : '')),
           date: getTodayISO(),
           time: getNowTimeStr(),
           photo: '',
@@ -3416,153 +3650,27 @@
         saveState();
         renderAll();
         window.closeTransferModal();
-        showToast('Đã chuyển ' + formatCurrency(amount) + '!');
+        showToast('Đã chuyển ' + formatCurrency(amt) + '!');
       };
 
       // =======================================================================
-      // 8. TAB 2: MONTHLY CALENDAR + LEDGER + VOICE DIARIES
+      // 8. LEDGER & MONTHLY CALENDAR TAB
       // =======================================================================
-      function buildDiaryCardHTML(d) {
-        const tagsHtml = (d.extractedItems || []).map(function (it) {
-          const isInc = it.type === 'income';
-          return '<span class="diary-ai-tag ' + (isInc ? 'inc' : 'exp') + '">' + (isInc ? '+' : '-') + formatCurrency(it.amount) + ' • ' + escapeHtml(it.note || it.category) + '</span>';
-        }).join('');
-
-        return (
-          '<div class="diary-card">' +
-            '<div class="diary-card-head">' +
-              '<span>' + escapeHtml(d.mood || '🎙️ Nhật ký') + ' • ' + formatDateVN(d.date) + ' ' + escapeHtml(d.time || '') + '</span>' +
-              '<button type="button" class="icon-btn del" style="width:28px; height:28px; font-size:12px;" title="Xóa nhật ký" onclick="deleteVoiceDiary(\'' + d.id + '\')">🗑️</button>' +
-            '</div>' +
-            '<div class="diary-card-text">' + escapeHtml(d.transcript || d.summary || '(Bản ghi âm không có văn bản)') + '</div>' +
-            (d.audio ? '<audio src="' + d.audio + '" controls preload="none" class="audio-mini-player"></audio>' : '') +
-            (tagsHtml ? '<div class="diary-ai-tags">' + tagsHtml + '</div>' : '') +
-          '</div>'
-        );
-      }
-
-      window.deleteVoiceDiary = function (diaryId) {
-        const idx = state.voiceDiaries.findIndex(function (d) { return d.id === diaryId; });
-        if (idx === -1) return;
-        openConfirmModal('Xóa nhật ký nói này?', 'Bản ghi âm và nội dung nhật ký này sẽ bị xóa.', function () {
-          state.voiceDiaries.splice(idx, 1);
-          saveState();
-          renderLedgerAndCalendar();
-          showToast('Đã xóa nhật ký nói!');
-        });
-      };
-
-      function renderLedgerAndCalendar() {
-        document.getElementById('cal-month-label').textContent = 'Tháng ' + (calMonth + 1) + ' / ' + calYear;
-        const monthPrefix = calYear + '-' + String(calMonth + 1).padStart(2, '0');
-
-        const dailyMap = {};
-        state.transactions.forEach(function (t) {
-          if (t.hideFromStats) return;
-          if ((t.date || '').startsWith(monthPrefix)) {
-            if (!dailyMap[t.date]) dailyMap[t.date] = { exp: 0, inc: 0 };
-            if (t.type === 'expense') dailyMap[t.date].exp += t.amount;
-            if (t.type === 'income') dailyMap[t.date].inc += t.amount;
-          }
-        });
-
-        const firstDay = new Date(calYear, calMonth, 1).getDay();
-        const startOffset = (firstDay === 0) ? 6 : (firstDay - 1);
-        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-        const todayStr = getTodayISO();
-
-        let cellsHtml = '';
-        for (let i = 0; i < startOffset; i++) {
-          cellsHtml += '<div class="cal-cell empty"></div>';
-        }
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = monthPrefix + '-' + String(d).padStart(2, '0');
-          const info = dailyMap[iso];
-          const isToday = iso === todayStr;
-          const isSel = iso === selectedCalDate;
-          cellsHtml += (
-            '<div class="cal-cell' + (isToday ? ' today' : '') + (isSel ? ' selected' : '') + '" onclick="selectCalDay(\'' + iso + '\')">' +
-              '<span class="cal-day-num">' + d + '</span>' +
-              (info && info.exp > 0 ? '<span class="cal-mini-exp">-' + formatShortK(info.exp) + '</span>' : '') +
-              (info && info.inc > 0 ? '<span class="cal-mini-inc">+' + formatShortK(info.inc) + '</span>' : '') +
-            '</div>'
-          );
-        }
-        document.getElementById('cal-grid').innerHTML = cellsHtml;
-
-        const clearBtn = document.getElementById('cal-clear-day-btn');
-        const statusEl = document.getElementById('cal-filter-status');
-        if (selectedCalDate) {
-          statusEl.textContent = 'Đang lọc ngày: ' + formatDateVN(selectedCalDate);
-          clearBtn.classList.remove('hidden');
-        } else {
-          statusEl.textContent = 'Đang xem cả tháng ' + (calMonth + 1) + '/' + calYear;
-          clearBtn.classList.add('hidden');
-        }
-
-        const hiddenCount = state.transactions.filter(function (t) { return t.hideFromStats; }).length;
-        document.getElementById('hidden-tx-count').textContent = hiddenCount;
-
-        const matchingDiaries = state.voiceDiaries.filter(function (d) {
-          if (selectedCalDate) return d.date === selectedCalDate;
-          return (d.date || '').startsWith(monthPrefix);
-        });
-        const diaryCountEl = document.getElementById('diary-tx-count');
-        if (diaryCountEl) diaryCountEl.textContent = matchingDiaries.length;
-
-        ['visible', 'diary', 'expense', 'income', 'hidden'].forEach(function (f) {
-          const pill = document.getElementById('fpill-' + f);
-          if (pill) pill.classList.toggle('active', ledgerFilter === f);
-        });
-
-        const diaryListEl = document.getElementById('ledger-diary-list');
-        if (diaryListEl) {
-          if ((ledgerFilter === 'diary' || selectedCalDate) && matchingDiaries.length > 0) {
-            diaryListEl.innerHTML = matchingDiaries.map(function (d) { return buildDiaryCardHTML(d); }).join('');
-          } else if (ledgerFilter === 'diary' && matchingDiaries.length === 0) {
-            diaryListEl.innerHTML = '<div class="empty-state">Chưa có nhật ký nói nào trong khoảng thời gian này.<br>Chạm hoặc nhấn giữ <strong>🎙️ Giữ nói</strong> ở góc phải dưới để ghi lại nhé!</div>';
-          } else {
-            diaryListEl.innerHTML = '';
-          }
-        }
-
-        const listEl = document.getElementById('ledger-tx-list');
-        if (ledgerFilter === 'diary') {
-          listEl.innerHTML = '';
-          return;
-        }
-
-        const filtered = state.transactions.filter(function (t) {
-          if (selectedCalDate) {
-            if (t.date !== selectedCalDate) return false;
-          } else {
-            if (!(t.date || '').startsWith(monthPrefix)) return false;
-          }
-
-          if (ledgerFilter === 'hidden') return Boolean(t.hideFromStats);
-          if (t.hideFromStats) return false;
-          if (ledgerFilter === 'expense') return t.type === 'expense';
-          if (ledgerFilter === 'income') return t.type === 'income';
-          return true;
-        });
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Không có giao dịch nào trong mục này.</div>';
-        } else {
-          listEl.innerHTML = filtered.map(function (t) { return buildTxRowHTML(t, true); }).join('');
-        }
-      }
-
       window.changeCalMonth = function (delta) {
         calMonth += delta;
-        if (calMonth < 0) { calMonth = 11; calYear--; }
-        if (calMonth > 11) { calMonth = 0; calYear++; }
+        if (calMonth < 0) {
+          calMonth = 11;
+          calYear -= 1;
+        } else if (calMonth > 11) {
+          calMonth = 0;
+          calYear += 1;
+        }
         selectedCalDate = '';
         renderLedgerAndCalendar();
       };
 
       window.selectCalDay = function (isoDate) {
-        selectedCalDate = (selectedCalDate === isoDate) ? '' : isoDate;
+        selectedCalDate = selectedCalDate === isoDate ? '' : isoDate;
         renderLedgerAndCalendar();
       };
 
@@ -3571,78 +3679,199 @@
         renderLedgerAndCalendar();
       };
 
-      window.setLedgerFilter = function (f) {
-        ledgerFilter = f;
+      window.setLedgerFilter = function (filter) {
+        ledgerFilter = filter;
+        ['visible', 'diary', 'expense', 'income', 'hidden'].forEach(function (f) {
+          const pill = document.getElementById('fpill-' + f);
+          if (pill) pill.classList.toggle('active', f === filter);
+        });
         renderLedgerAndCalendar();
       };
 
-      window.toggleTxHidden = function (txId) {
-        const t = state.transactions.find(function (item) { return item.id === txId; });
-        if (!t) return;
-        t.hideFromStats = !t.hideFromStats;
-        saveState();
-        renderAll();
-        showToast(t.hideFromStats ? 'Đã ẩn khỏi thống kê Thu/Chi' : 'Đã hiện lại vào thống kê!');
-      };
-
-      window.deleteTransaction = function (txId) {
-        const idx = state.transactions.findIndex(function (item) { return item.id === txId; });
-        if (idx === -1) return;
-        const t = state.transactions[idx];
-
-        openConfirmModal('Xóa giao dịch này?', 'Số dư ví liên quan sẽ được hoàn tác tự động.', function () {
-          const w = getWalletById(t.walletId);
-          if (w) {
-            if (t.type === 'expense') w.balance += t.amount;
-            else if (t.type === 'income') w.balance -= t.amount;
-            else if (t.type === 'transfer') {
-              w.balance += t.amount;
-              const toW = getWalletById(t.toWalletId);
-              if (toW) toW.balance -= t.amount;
-            }
-          }
-          state.transactions.splice(idx, 1);
+      window.deleteVoiceDiary = function (id) {
+        openConfirmModal('Xóa bản nhật ký này?', 'Bản ghi âm và nội dung nhật ký này sẽ bị xóa.', function () {
+          state.voiceDiaries = state.voiceDiaries.filter(function (d) { return d.id !== id; });
           saveState();
-          renderAll();
-          showToast('Đã xóa giao dịch và hoàn tác số dư!');
+          renderLedgerAndCalendar();
+          showToast('Đã xóa bản nhật ký');
         });
       };
 
+      function renderDiaryCardHTML(d) {
+        const tagsHtml = (d.extractedItems && d.extractedItems.length > 0)
+          ? '<div class="diary-ai-tags">' + d.extractedItems.map(function (it) {
+              const isInc = it.type === 'income';
+              return '<span class="diary-ai-tag ' + (isInc ? 'inc' : 'exp') + '">' +
+                (isInc ? '+' : '-') + formatCurrency(it.amount) + ' (' + escapeHtml(it.category) + ')' +
+              '</span>';
+            }).join('') + '</div>'
+          : '';
+
+        return (
+          '<div class="diary-card">' +
+            '<div class="diary-card-head">' +
+              '<span>' + escapeHtml(d.mood) + ' • ' + escapeHtml(formatDateVN(d.date) + ' ' + d.time) + '</span>' +
+              '<button type="button" class="btn-link" style="color:var(--rose-600); padding:0;" onclick="deleteVoiceDiary(\'' + d.id + '\')">Xóa</button>' +
+            '</div>' +
+            (d.transcript ? '<div class="diary-card-text">' + escapeHtml(d.transcript) + '</div>' : '') +
+            (d.summary ? '<div style="font-size:11.5px; color:var(--purple-700); margin-top:5px; font-weight:700;">✨ ' + escapeHtml(d.summary) + '</div>' : '') +
+            tagsHtml +
+            (d.audio ? '<audio class="audio-mini-player" controls src="' + d.audio + '"></audio>' : '') +
+          '</div>'
+        );
+      }
+
+      function renderLedgerAndCalendar() {
+        const monthPrefix = calYear + '-' + String(calMonth + 1).padStart(2, '0');
+        document.getElementById('cal-month-label').textContent = 'Tháng ' + (calMonth + 1) + ' / ' + calYear;
+
+        const dailyMap = {};
+        state.transactions.forEach(function (t) {
+          if (t.hideFromStats) return;
+          if ((t.date || '').slice(0, 7) !== monthPrefix) return;
+          if (!dailyMap[t.date]) dailyMap[t.date] = { inc: 0, exp: 0 };
+          if (t.type === 'income') dailyMap[t.date].inc += t.amount;
+          else if (t.type === 'expense') dailyMap[t.date].exp += t.amount;
+        });
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const leadingBlanks = (firstDay + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayISO = getTodayISO();
+
+        let cellsHtml = '';
+        for (let b = 0; b < leadingBlanks; b++) {
+          cellsHtml += '<div class="cal-cell empty"></div>';
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = monthPrefix + '-' + String(day).padStart(2, '0');
+          const stat = dailyMap[iso];
+          const cls = 'cal-cell' + (iso === todayISO ? ' today' : '') + (iso === selectedCalDate ? ' selected' : '');
+          cellsHtml += (
+            '<div class="' + cls + '" onclick="selectCalDay(\'' + iso + '\')">' +
+              '<span class="cal-day-num">' + day + '</span>' +
+              (stat && stat.inc > 0 ? '<span class="cal-mini-inc">+' + formatShortK(stat.inc) + '</span>' : '') +
+              (stat && stat.exp > 0 ? '<span class="cal-mini-exp">-' + formatShortK(stat.exp) + '</span>' : '') +
+            '</div>'
+          );
+        }
+        document.getElementById('cal-grid').innerHTML = cellsHtml;
+
+        const statusEl = document.getElementById('cal-filter-status');
+        const clearBtn = document.getElementById('cal-clear-day-btn');
+        if (selectedCalDate) {
+          statusEl.textContent = 'Đang lọc ngày ' + formatDateVN(selectedCalDate);
+          clearBtn.classList.remove('hidden');
+        } else {
+          statusEl.textContent = 'Đang xem cả tháng ' + (calMonth + 1) + '/' + calYear;
+          clearBtn.classList.add('hidden');
+        }
+
+        const monthDiaries = state.voiceDiaries.filter(function (d) {
+          if (selectedCalDate) return d.date === selectedCalDate;
+          return (d.date || '').slice(0, 7) === monthPrefix;
+        });
+        document.getElementById('diary-tx-count').textContent = String(monthDiaries.length);
+
+        const hiddenCount = state.transactions.filter(function (t) {
+          if (!t.hideFromStats) return false;
+          if (selectedCalDate) return t.date === selectedCalDate;
+          return (t.date || '').slice(0, 7) === monthPrefix;
+        }).length;
+        document.getElementById('hidden-tx-count').textContent = String(hiddenCount);
+
+        const diaryListEl = document.getElementById('ledger-diary-list');
+        const txListEl = document.getElementById('ledger-tx-list');
+
+        if (ledgerFilter === 'diary') {
+          diaryListEl.innerHTML = monthDiaries.length
+            ? monthDiaries.map(renderDiaryCardHTML).join('')
+            : '<div class="empty-state">Chưa có bản nhật ký nói nào trong thời gian này.</div>';
+          txListEl.innerHTML = '';
+          return;
+        }
+
+        diaryListEl.innerHTML = (selectedCalDate && monthDiaries.length > 0 && ledgerFilter === 'visible')
+          ? monthDiaries.map(renderDiaryCardHTML).join('')
+          : '';
+
+        const filteredTxs = state.transactions.filter(function (t) {
+          const dateMatch = selectedCalDate ? (t.date === selectedCalDate) : ((t.date || '').slice(0, 7) === monthPrefix);
+          if (!dateMatch) return false;
+          if (ledgerFilter === 'hidden') return Boolean(t.hideFromStats);
+          if (t.hideFromStats) return false;
+          if (ledgerFilter === 'expense') return t.type === 'expense';
+          if (ledgerFilter === 'income') return t.type === 'income';
+          return true;
+        });
+
+        txListEl.innerHTML = filteredTxs.length
+          ? filteredTxs.map(renderTransactionItemHTML).join('')
+          : '<div class="empty-state">Không có giao dịch nào phù hợp bộ lọc này.</div>';
+      }
+
       // =======================================================================
-      // 9A. MODAL 1A: MANUAL TRANSACTION ENTRY
+      // 9. MANUAL TRANSACTION MODAL & CAMERA LOCKET MODAL + AI RECEIPT SCAN
       // =======================================================================
-      function populateWalletOptions(selectId) {
-        const sel = document.getElementById(selectId);
-        if (!sel) return;
-        sel.innerHTML = state.wallets.map(function (w) {
-          return '<option value="' + w.id + '">' + escapeHtml(w.icon + ' ' + w.name + ' (' + formatCurrency(w.balance) + ')') + '</option>';
-        }).join('');
+      function initCategoryPickers() {
+        const mtxGrid = document.getElementById('mtx-cat-grid');
+        if (mtxGrid) {
+          mtxGrid.innerHTML = CATEGORIES.map(function (c) {
+            return '<button type="button" class="cat-btn" data-cat="' + c.name + '" onclick="selectManualCategory(\'' + c.name + '\')"><span>' + c.icon + '</span><span>' + c.name + '</span></button>';
+          }).join('');
+        }
+        const ctxGrid = document.getElementById('ctx-cat-grid');
+        if (ctxGrid) {
+          ctxGrid.innerHTML = CATEGORIES.map(function (c) {
+            return '<button type="button" class="cat-btn" data-cat="' + c.name + '" onclick="selectCameraCategory(\'' + c.name + '\')"><span>' + c.icon + '</span><span>' + c.name + '</span></button>';
+          }).join('');
+        }
       }
 
       window.selectManualCategory = function (catName) {
         document.getElementById('mtx-category').value = catName;
-        document.querySelectorAll('#mtx-cat-grid .cat-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-cat') === catName);
+        document.querySelectorAll('#mtx-cat-grid .cat-btn').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-cat') === catName);
         });
+      };
+
+      window.selectCameraCategory = function (catName) {
+        document.getElementById('ctx-category').value = catName;
+        document.querySelectorAll('#ctx-cat-grid .cat-btn').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-cat') === catName);
+        });
+      };
+
+      window.formatMoneyInput = function (inputEl) {
+        const digits = String(inputEl.value || '').replace(/\D/g, '');
+        inputEl.value = digits ? parseInt(digits, 10).toLocaleString('vi-VN') : '';
+      };
+
+      window.quickAddMoney = function (inputId, addAmt) {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        const cur = parseFormattedMoney(el.value);
+        el.value = (cur + addAmt).toLocaleString('vi-VN');
       };
 
       window.setManualTxType = function (type) {
         document.getElementById('mtx-type').value = type;
         document.getElementById('mtx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
         document.getElementById('mtx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
-        const subBtn = document.getElementById('mtx-submit-btn');
-        subBtn.className = 'btn btn-full ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
-        if (type === 'income') window.selectManualCategory('Lương/Thưởng');
-        else if (document.getElementById('mtx-category').value === 'Lương/Thưởng') window.selectManualCategory('Ăn uống');
+        const btn = document.getElementById('mtx-submit-btn');
+        btn.className = 'btn btn-full ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
+        if (type === 'income' && document.getElementById('mtx-category').value === 'Ăn uống') {
+          window.selectManualCategory('Lương/Thưởng');
+        }
       };
 
       window.openManualTxModal = function () {
-        populateWalletOptions('mtx-wallet');
         document.getElementById('mtx-amount').value = '';
         document.getElementById('mtx-note').value = '';
+        document.getElementById('mtx-hide-stats').checked = false;
         document.getElementById('mtx-date').value = selectedCalDate || getTodayISO();
         document.getElementById('mtx-time').value = getNowTimeStr();
-        document.getElementById('mtx-hide-stats').checked = false;
+        populateWalletOptions('mtx-wallet');
         window.setManualTxType('expense');
         window.selectManualCategory('Ăn uống');
         document.getElementById('manual-tx-modal').classList.remove('hidden');
@@ -3654,7 +3883,7 @@
 
       window.handleSaveManualTx = function (e) {
         e.preventDefault();
-        const type = document.getElementById('mtx-type').value;
+        const type = document.getElementById('mtx-type').value || 'expense';
         const amount = parseFormattedMoney(document.getElementById('mtx-amount').value);
         const walletId = document.getElementById('mtx-wallet').value;
         const category = document.getElementById('mtx-category').value || 'Khác';
@@ -3670,8 +3899,8 @@
 
         const w = getWalletById(walletId);
         if (w) {
-          if (type === 'expense') w.balance -= amount;
-          else w.balance += amount;
+          if (type === 'income') w.balance += amount;
+          else w.balance -= amount;
         }
 
         state.transactions.unshift({
@@ -3681,7 +3910,7 @@
           walletId: walletId,
           toWalletId: '',
           category: category,
-          note: note,
+          note: note || category,
           date: date,
           time: time,
           photo: '',
@@ -3692,77 +3921,54 @@
         saveState();
         renderAll();
         window.closeManualTxModal();
-        showToast('Đã lưu giao dịch ' + formatCurrency(amount) + '!');
+        showToast('Đã lưu ' + (type === 'income' ? 'khoản thu +' : 'khoản chi -') + formatCurrency(amount));
       };
 
-      // =======================================================================
-      // 9B. MODAL 1B: LOCKET LARGE VIEWFINDER, 0.6x/1x/2x ZOOM & GALLERY PICKER
-      // =======================================================================
+      // Camera / Locket Modal
       let locketStream = null;
+      let locketZoom = 1;
       let capturedPhotoDataUrl = '';
-      let currentZoomLevel = 1;
-      let cachedVideoDevices = [];
 
       function stopLocketCamera() {
         if (locketStream) {
-          locketStream.getTracks().forEach(function (tr) { tr.stop(); });
+          try {
+            locketStream.getTracks().forEach(function (track) { track.stop(); });
+          } catch (e) {}
           locketStream = null;
         }
         const vid = document.getElementById('locket-video');
         if (vid) vid.srcObject = null;
       }
 
-      async function detectCameraDevices() {
-        try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
-          const devs = await navigator.mediaDevices.enumerateDevices();
-          cachedVideoDevices = devs.filter(function (d) { return d.kind === 'videoinput'; });
-          return cachedVideoDevices;
-        } catch (e) {
-          return [];
-        }
-      }
-
-      async function startLocketCamera(preferredDeviceId) {
-        capturedPhotoDataUrl = '';
+      async function startLocketCamera() {
+        stopLocketCamera();
         const vid = document.getElementById('locket-video');
         const prev = document.getElementById('locket-preview');
         const ph = document.getElementById('locket-placeholder');
         const zoomBar = document.getElementById('locket-zoom-bar');
-        const liveBtns = document.getElementById('locket-live-btns');
-        const capBtns = document.getElementById('locket-captured-btns');
 
         prev.classList.add('hidden');
-        capBtns.classList.add('hidden');
-        liveBtns.classList.remove('hidden');
+        document.getElementById('locket-live-btns').classList.remove('hidden');
+        document.getElementById('locket-captured-btns').classList.add('hidden');
 
-        stopLocketCamera();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          vid.classList.add('hidden');
+          zoomBar.classList.add('hidden');
+          ph.classList.remove('hidden');
+          return;
+        }
 
         try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            throw new Error('Camera API unavailable');
-          }
-          const videoConstraints = preferredDeviceId
-            ? { deviceId: { exact: preferredDeviceId }, width: { ideal: 1920 }, height: { ideal: 1920 } }
-            : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1920 } };
-
           locketStream = await navigator.mediaDevices.getUserMedia({
-            video: videoConstraints,
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1080 } },
             audio: false
           });
-
-          const track = locketStream.getVideoTracks()[0];
-          if (track && track.applyConstraints) {
-            try {
-              await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-            } catch (e) {}
-          }
-
           vid.srcObject = locketStream;
+          await vid.play();
           vid.classList.remove('hidden');
-          ph.classList.add('hidden');
           zoomBar.classList.remove('hidden');
-          detectCameraDevices();
+          ph.classList.add('hidden');
+          window.setLocketZoom(1);
         } catch (err) {
           vid.classList.add('hidden');
           zoomBar.classList.add('hidden');
@@ -3770,76 +3976,39 @@
         }
       }
 
-      window.refocusLocketCamera = async function () {
+      window.setLocketZoom = function (z) {
+        locketZoom = z;
+        const vid = document.getElementById('locket-video');
+        if (vid) {
+          vid.style.transform = z > 1 ? ('scale(' + z + ')') : 'scale(1)';
+        }
+        [0.6, 1, 2].forEach(function (val) {
+          const btn = document.getElementById('zoom-btn-' + val);
+          if (btn) btn.classList.toggle('active', val === z);
+        });
+      };
+
+      window.refocusLocketCamera = function () {
         if (!locketStream) return;
-        const track = locketStream.getVideoTracks()[0];
-        if (!track || !track.applyConstraints) return;
         try {
-          await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-          showToast('Đã lấy nét lại!');
+          const track = locketStream.getVideoTracks()[0];
+          if (track && track.applyConstraints) {
+            track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () {});
+          }
         } catch (e) {}
       };
 
-      window.setLocketZoom = async function (level) {
-        currentZoomLevel = level;
-        [0.6, 1, 2].forEach(function (z) {
-          const btn = document.getElementById('zoom-btn-' + z);
-          if (btn) btn.classList.toggle('active', z === level);
-        });
-
-        const vid = document.getElementById('locket-video');
-        if (!locketStream) return;
-
-        if (level === 0.6) {
-          const devs = cachedVideoDevices.length ? cachedVideoDevices : await detectCameraDevices();
-          const wideCam = devs.find(function (d) {
-            const lbl = (d.label || '').toLowerCase();
-            return lbl.includes('wide') || lbl.includes('ultra') || lbl.includes('0.5') || lbl.includes('0.6') || lbl.includes('camera2 2');
-          });
-          if (wideCam) {
-            vid.style.transform = 'scale(1)';
-            await startLocketCamera(wideCam.deviceId);
-            return;
-          }
-        } else if (level === 1 && cachedVideoDevices.length > 1) {
-          const mainCam = cachedVideoDevices.find(function (d) {
-            const lbl = (d.label || '').toLowerCase();
-            return lbl.includes('back') && !lbl.includes('wide') && !lbl.includes('ultra') && !lbl.includes('macro');
-          });
-          if (mainCam) {
-            vid.style.transform = 'scale(1)';
-            await startLocketCamera(mainCam.deviceId);
-            return;
-          }
-        }
-
-        const track = locketStream.getVideoTracks()[0];
-        let appliedHardwareZoom = false;
-        if (track && track.getCapabilities && track.applyConstraints) {
-          try {
-            const caps = track.getCapabilities();
-            if (caps && caps.zoom) {
-              const targetZoom = Math.min(caps.zoom.max, Math.max(caps.zoom.min, level));
-              await track.applyConstraints({ advanced: [{ zoom: targetZoom }] });
-              vid.style.transform = 'scale(1)';
-              appliedHardwareZoom = true;
-            }
-          } catch (e) {}
-        }
-
-        if (!appliedHardwareZoom) {
-          const cssScale = level === 2 ? 1.85 : 1;
-          vid.style.transform = 'scale(' + cssScale + ')';
-        }
-      };
-
-      function showCapturedLocketPreview(dataUrl) {
+      function showCapturedPhotoUI(dataUrl) {
         capturedPhotoDataUrl = dataUrl;
         stopLocketCamera();
-        document.getElementById('locket-video').classList.add('hidden');
-        document.getElementById('locket-zoom-bar').classList.add('hidden');
-        document.getElementById('locket-placeholder').classList.add('hidden');
+        const vid = document.getElementById('locket-video');
         const prev = document.getElementById('locket-preview');
+        const ph = document.getElementById('locket-placeholder');
+        const zoomBar = document.getElementById('locket-zoom-bar');
+
+        vid.classList.add('hidden');
+        zoomBar.classList.add('hidden');
+        ph.classList.add('hidden');
         prev.src = dataUrl;
         prev.classList.remove('hidden');
 
@@ -3849,37 +4018,30 @@
 
       window.snapLocketPhoto = function () {
         const vid = document.getElementById('locket-video');
-        if (!locketStream || vid.classList.contains('hidden') || !vid.videoWidth) {
+        if (!vid || vid.classList.contains('hidden') || !vid.videoWidth) {
           document.getElementById('native-photo-input').click();
           return;
         }
+        const size = 720;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
         const vw = vid.videoWidth;
         const vh = vid.videoHeight;
-        let side = Math.min(vw, vh);
-        if (currentZoomLevel === 2 && vid.style.transform.includes('scale(1.85)')) {
-          side = Math.round(side / 1.85);
-        }
-        const sx = Math.round((vw - side) / 2);
-        const sy = Math.round((vh - side) / 2);
-        const targetSize = Math.min(1080, side);
+        const baseSide = Math.min(vw, vh);
+        const cropSide = locketZoom > 1 ? (baseSide / locketZoom) : baseSide;
+        const sx = (vw - cropSide) / 2;
+        const sy = (vh - cropSide) / 2;
 
-        const canvas = document.createElement('canvas');
-        canvas.width = targetSize;
-        canvas.height = targetSize;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(vid, sx, sy, side, side, 0, 0, targetSize, targetSize);
-
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
-        showCapturedLocketPreview(dataUrl);
+        ctx.drawImage(vid, sx, sy, cropSide, cropSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        showCapturedPhotoUI(dataUrl);
       };
 
       window.retakeLocketPhoto = function () {
-        currentZoomLevel = 1;
-        [0.6, 1, 2].forEach(function (z) {
-          const btn = document.getElementById('zoom-btn-' + z);
-          if (btn) btn.classList.toggle('active', z === 1);
-        });
-        document.getElementById('locket-video').style.transform = 'scale(1)';
+        capturedPhotoDataUrl = '';
         startLocketCamera();
       };
 
@@ -3890,18 +4052,23 @@
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
-            const maxDim = 1080;
+            const maxDim = 820;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
+              if (w > h) {
+                h = Math.round(h * maxDim / w);
+                w = maxDim;
+              } else {
+                w = Math.round(w * maxDim / h);
+                h = maxDim;
+              }
             }
             const canvas = document.createElement('canvas');
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            showCapturedLocketPreview(canvas.toDataURL('image/jpeg', 0.85));
+            showCapturedPhotoUI(canvas.toDataURL('image/jpeg', 0.78));
           };
           img.src = ev.target.result;
         };
@@ -3909,13 +4076,50 @@
         e.target.value = '';
       };
 
+      window.setCameraTxType = function (type) {
+        document.getElementById('ctx-type').value = type;
+        document.getElementById('ctx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
+        document.getElementById('ctx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
+        const btn = document.getElementById('ctx-submit-btn');
+        btn.className = 'btn ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
+      };
+
+      window.openCameraTxModal = function () {
+        stopActiveVoiceCapture(true);
+        capturedPhotoDataUrl = '';
+        camRecordedAudioDataUrl = '';
+        document.getElementById('ctx-amount').value = '';
+        document.getElementById('ctx-note').value = '';
+        document.getElementById('ctx-hide-stats').checked = false;
+        document.getElementById('ctx-date').value = selectedCalDate || getTodayISO();
+        document.getElementById('ctx-time').value = getNowTimeStr();
+        document.getElementById('cam-voice-status').textContent = 'Giữ nút mic góc phải dưới để kể nhanh';
+        const camAud = document.getElementById('cam-audio-preview');
+        camAud.src = '';
+        camAud.classList.add('hidden');
+
+        populateWalletOptions('ctx-wallet');
+        window.setCameraTxType('expense');
+        window.selectCameraCategory('Ăn uống');
+        updateAiStatusBanners();
+
+        document.getElementById('camera-tx-modal').classList.remove('hidden');
+        startLocketCamera();
+      };
+
+      window.closeCameraTxModal = function () {
+        stopLocketCamera();
+        stopActiveVoiceCapture(true);
+        document.getElementById('camera-tx-modal').classList.add('hidden');
+      };
+
       window.scanReceiptWithAI = async function () {
         if (!capturedPhotoDataUrl) {
-          showToast('Hãy chụp hoặc chọn ảnh trước!', 'warn');
+          showToast('Hãy chụp hoặc chọn ảnh hóa đơn trước!', 'warn');
           return;
         }
         if (!state.geminiApiKey) {
-          showToast('Chưa có mã Gemini API Key! Bạn có thể nhập tiền tay hoặc gắn mã ở tab Tiện ích.', 'warn');
+          window.openAiGuideModal('camera');
           return;
         }
 
@@ -3926,7 +4130,9 @@
         try {
           const base64Data = capturedPhotoDataUrl.split(',')[1];
           const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiApiKey);
-          const prompt = 'Đọc hóa đơn này và trả về DUY NHẤT JSON thuần (không markdown): {"amount": số_tiền_VND_nguyên, "note": "tên quán hoặc món ngắn gọn", "category": "một trong: Ăn uống, Cà phê, Đi lại, Mua sắm, Hóa đơn, Giải trí, Lương/Thưởng, Khác"}';
+          const prompt =
+            'Đọc hóa đơn hoặc ảnh thanh toán này và trả về DUY NHẤT JSON thuần (không markdown): ' +
+            '{"type": "expense hoặc income", "amount": số_tiền_tổng_cộng_VND_nguyên, "category": "một trong: Ăn uống, Cà phê, Đi lại, Mua sắm, Hóa đơn, Giải trí, Lương/Thưởng, Khác", "note": "tên quán hoặc nội dung ngắn gọn"}';
 
           const resp = await fetch(url, {
             method: 'POST',
@@ -3941,109 +4147,67 @@
             })
           });
 
-          if (!resp.ok) throw new Error('API Error ' + resp.status);
+          if (!resp.ok) throw new Error('API Error');
           const data = await resp.json();
-          const rawText = data.candidates[0].content.parts[0].text || '';
-          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-          if (!jsonMatch) throw new Error('Invalid JSON');
-          const parsed = JSON.parse(jsonMatch[0]);
+          const raw = data.candidates[0].content.parts[0].text || '';
+          const match = raw.match(/\{[\s\S]*\}/);
+          if (!match) throw new Error('Parse Error');
+          const parsed = JSON.parse(match[0]);
 
-          if (parsed.amount && Number(parsed.amount) > 0) {
+          if (parsed.type === 'income' || parsed.type === 'expense') {
+            window.setCameraTxType(parsed.type);
+          }
+          if (Number(parsed.amount) > 0) {
             document.getElementById('ctx-amount').value = Math.round(Number(parsed.amount)).toLocaleString('vi-VN');
+          }
+          if (parsed.category) {
+            window.selectCameraCategory(parsed.category);
           }
           if (parsed.note) {
             document.getElementById('ctx-note').value = String(parsed.note);
           }
-          if (parsed.category) {
-            window.selectCameraCategory(String(parsed.category));
-          }
-          showToast('AI đã điền xong thông tin hóa đơn!');
+          showToast('✨ AI đã đọc xong hóa đơn!');
         } catch (err) {
-          showToast('Không đọc được tự động, bạn nhập số tiền giúp mình nhé!', 'error');
+          showToast('AI không đọc được ảnh này hoặc sai API Key!', 'error');
         } finally {
           btn.disabled = false;
           btn.textContent = '✨ AI đọc';
         }
       };
 
-      window.selectCameraCategory = function (catName) {
-        document.getElementById('ctx-category').value = catName;
-        document.querySelectorAll('#ctx-cat-grid .cat-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-cat') === catName);
-        });
-      };
-
-      window.setCameraTxType = function (type) {
-        document.getElementById('ctx-type').value = type;
-        document.getElementById('ctx-type-expense').className = 'seg-btn' + (type === 'expense' ? ' active-expense' : '');
-        document.getElementById('ctx-type-income').className = 'seg-btn' + (type === 'income' ? ' active-income' : '');
-        const subBtn = document.getElementById('ctx-submit-btn');
-        subBtn.className = 'btn ' + (type === 'expense' ? 'btn-danger' : 'btn-primary');
-      };
-
-      window.openCameraTxModal = function () {
-        populateWalletOptions('ctx-wallet');
-        document.getElementById('ctx-amount').value = '';
-        document.getElementById('ctx-note').value = '';
-        document.getElementById('ctx-date').value = selectedCalDate || getTodayISO();
-        document.getElementById('ctx-time').value = getNowTimeStr();
-        document.getElementById('ctx-hide-stats').checked = false;
-        window.setCameraTxType('expense');
-        window.selectCameraCategory('Ăn uống');
-        resetCamVoiceState();
-
-        currentZoomLevel = 1;
-        [0.6, 1, 2].forEach(function (z) {
-          const btn = document.getElementById('zoom-btn-' + z);
-          if (btn) btn.classList.toggle('active', z === 1);
-        });
-        document.getElementById('locket-video').style.transform = 'scale(1)';
-
-        document.getElementById('camera-tx-modal').classList.remove('hidden');
-        startLocketCamera();
-      };
-
-      window.closeCameraTxModal = function () {
-        stopLocketCamera();
-        stopActiveVoiceCapture();
-        document.getElementById('camera-tx-modal').classList.add('hidden');
-      };
-
       window.handleSaveCameraTx = function (e) {
         e.preventDefault();
-        const type = document.getElementById('ctx-type').value;
+        const type = document.getElementById('ctx-type').value || 'expense';
         const amount = parseFormattedMoney(document.getElementById('ctx-amount').value);
         const walletId = document.getElementById('ctx-wallet').value;
-        const category = document.getElementById('ctx-category').value || 'Ăn uống';
+        const category = document.getElementById('ctx-category').value || 'Khác';
+        const note = document.getElementById('ctx-note').value.trim();
         const date = document.getElementById('ctx-date').value || getTodayISO();
         const time = document.getElementById('ctx-time').value || getNowTimeStr();
-        const note = document.getElementById('ctx-note').value.trim();
         const hideFromStats = document.getElementById('ctx-hide-stats').checked;
 
-        if (amount <= 0 && !capturedPhotoDataUrl && !camRecordedAudioDataUrl && !note) {
-          showToast('Hãy nhập số tiền hoặc chụp ảnh / nói ghi chú!', 'warn');
+        if (amount <= 0 && !capturedPhotoDataUrl && !camRecordedAudioDataUrl) {
+          showToast('Hãy chụp ảnh, ghi âm hoặc nhập số tiền trước khi lưu!', 'warn');
           return;
         }
 
         const isMemoryOnly = amount <= 0;
-        const finalType = isMemoryOnly ? 'memory' : type;
-
         if (!isMemoryOnly) {
           const w = getWalletById(walletId);
           if (w) {
-            if (type === 'expense') w.balance -= amount;
-            else w.balance += amount;
+            if (type === 'income') w.balance += amount;
+            else w.balance -= amount;
           }
         }
 
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
-          type: finalType,
+          type: isMemoryOnly ? 'memory' : type,
           amount: amount,
           walletId: walletId,
           toWalletId: '',
-          category: isMemoryOnly ? 'Kỷ niệm' : category,
-          note: note || (isMemoryOnly ? 'Khoảnh khắc kỷ niệm' : ''),
+          category: category,
+          note: note || (isMemoryOnly ? '📸 Ảnh & Ghi âm kỷ niệm' : category),
           date: date,
           time: time,
           photo: capturedPhotoDataUrl || '',
@@ -4054,307 +4218,496 @@
         saveState();
         renderAll();
         window.closeCameraTxModal();
-        showToast(isMemoryOnly ? '✨ Đã lưu ảnh & giọng nói kỷ niệm!' : ('Đã lưu giao dịch ' + formatCurrency(amount) + '!'));
+        showToast(isMemoryOnly ? '✨ Đã lưu ảnh & ghi âm kỷ niệm!' : ('Đã lưu ảnh & giao dịch ' + formatCurrency(amount)));
       };
 
-      // Photo Fullscreen Viewer + Audio Playback + Save Photo To Device
+      // Fullscreen Photo + Audio Viewer Modal
+      let currentViewingPhotoUrl = '';
       window.openPhotoModal = function (txId) {
-        const t = state.transactions.find(function (item) { return item.id === txId; });
-        if (!t || !t.photo) return;
-        currentModalPhotoSrc = t.photo;
-        currentModalPhotoName = 'NoMoney_' + (t.date || getTodayISO()) + '_' + txId.slice(-4) + '.jpg';
-        document.getElementById('photo-modal-img').src = t.photo;
-        const amtText = (t.type === 'memory' && t.amount === 0) ? '✨ Kỷ niệm' : formatCurrency(t.amount);
-        document.getElementById('photo-modal-caption').textContent = (t.note || t.category) + ' • ' + amtText + ' (' + formatDateVN(t.date) + ')';
+        const tx = state.transactions.find(function (t) { return t.id === txId; });
+        if (!tx || !tx.photo) return;
+        currentViewingPhotoUrl = tx.photo;
+        document.getElementById('photo-modal-img').src = tx.photo;
+        const amtLabel = tx.amount > 0
+          ? ((tx.type === 'income' ? '+' : '-') + formatCurrency(tx.amount))
+          : '✨ Kỷ niệm';
+        document.getElementById('photo-modal-caption').textContent =
+          (tx.note || tx.category) + ' • ' + amtLabel + ' (' + formatDateVN(tx.date) + ')';
 
         const audioWrap = document.getElementById('photo-modal-audio-wrap');
-        if (t.audio) {
-          audioWrap.innerHTML = '<audio src="' + t.audio + '" controls class="audio-mini-player"></audio>';
+        if (tx.audio) {
+          audioWrap.innerHTML = '<audio class="audio-mini-player" controls src="' + tx.audio + '"></audio>';
           audioWrap.classList.remove('hidden');
         } else {
           audioWrap.innerHTML = '';
           audioWrap.classList.add('hidden');
         }
-
         document.getElementById('photo-modal').classList.remove('hidden');
       };
 
-      window.saveCurrentModalPhoto = function () {
-        if (!currentModalPhotoSrc) return;
-        try {
-          const a = document.createElement('a');
-          a.href = currentModalPhotoSrc;
-          a.download = currentModalPhotoName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast('Đã lưu ảnh về thiết bị!');
-        } catch (err) {
-          showToast('Không thể lưu ảnh tự động, hãy chạm giữ vào ảnh để lưu!', 'warn');
-        }
-      };
-
       window.closePhotoModal = function () {
+        const audioWrap = document.getElementById('photo-modal-audio-wrap');
+        if (audioWrap) audioWrap.innerHTML = '';
         document.getElementById('photo-modal').classList.add('hidden');
       };
 
-      // =======================================================================
-      // 10. VOICE RECORDING + AI SMART VIETNAMESE FINANCIAL PARSER
-      // =======================================================================
-      let activeMediaRecorder = null;
-      let activeAudioChunks = [];
-      let activeMicStream = null;
-      let activeSpeechRec = null;
-      let activeVoiceMode = '';
-      let voiceBaseText = '';
+      window.saveCurrentModalPhoto = function () {
+        if (!currentViewingPhotoUrl) return;
+        const a = document.createElement('a');
+        a.href = currentViewingPhotoUrl;
+        a.download = 'NoMoney_Photo_' + Date.now() + '.jpg';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Đang tải ảnh về máy...');
+      };
 
+      // =======================================================================
+      // 10. VOICE CAPTURE ENGINE (CHIME + POP-UP HUD + SOUND BARS + SPEECH + AUDIO)
+      // =======================================================================
+      let activeVoiceMode = null;
+      let activeRecognition = null;
+      let activeMediaRecorder = null;
+      let activeAudioStream = null;
+      let activeAudioChunks = [];
+      let hudAudioCtx = null;
+      let hudAnimFrame = null;
       let camRecordedAudioDataUrl = '';
       let diaryRecordedAudioDataUrl = '';
       let currentDiaryExtractedItems = [];
       let currentDiarySummary = '';
+      let dockHoldStartMs = 0;
 
-      function resetCamVoiceState() {
-        camRecordedAudioDataUrl = '';
-        const aud = document.getElementById('cam-audio-preview');
-        if (aud) { aud.src = ''; aud.classList.add('hidden'); }
-        const st = document.getElementById('cam-voice-status');
-        if (st) st.textContent = 'Giữ nút mic góc phải dưới để kể nhanh';
-        const hBtn = document.getElementById('cam-hold-mic-btn');
-        if (hBtn) hBtn.classList.remove('recording');
-        const tBtn = document.getElementById('cam-toggle-mic-btn');
-        if (tBtn) tBtn.innerHTML = '<span>⏺️</span>';
+      function playVoiceChime(isStart) {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(isStart ? 35 : [25, 35, 25]);
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const now = ctx.currentTime;
+          if (isStart) {
+            // Tiếng "tưng" trong trẻo báo bắt đầu ghi âm
+            osc.frequency.setValueAtTime(587.33, now);       // D5
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.09); // A5
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else {
+            // Tiếng hạ nhẹ báo kết thúc ghi âm
+            osc.frequency.setValueAtTime(784, now);
+            osc.frequency.exponentialRampToValueAtTime(523.25, now + 0.11);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          }
+          setTimeout(function () { ctx.close().catch(function () {}); }, 400);
+        } catch (e) {}
       }
 
-      window.clearDiaryRecording = function () {
-        stopActiveVoiceCapture();
-        diaryRecordedAudioDataUrl = '';
-        const aud = document.getElementById('vd-audio-preview');
-        if (aud) { aud.src = ''; aud.classList.add('hidden'); }
-        const st = document.getElementById('vd-voice-status');
-        if (st) st.textContent = 'Đã xóa bản ghi âm. Bạn có thể nói hoặc gõ lại!';
-      };
+      function startHudWaveAnimation(stream) {
+        stopHudWaveAnimation();
+        const bars = Array.from(document.querySelectorAll('#hud-wave-box .hud-bar'));
+        if (!bars.length) return;
 
-      function stopActiveVoiceCapture() {
-        const finishedMode = activeVoiceMode;
-        activeVoiceMode = '';
-
-        if (activeSpeechRec) {
-          try { activeSpeechRec.stop(); } catch (e) {}
-          activeSpeechRec = null;
-        }
-        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
-          try { activeMediaRecorder.stop(); } catch (e) {}
-        }
-        if (activeMicStream) {
-          activeMicStream.getTracks().forEach(function (tr) { tr.stop(); });
-          activeMicStream = null;
+        let analyser = null;
+        let dataArr = null;
+        try {
+          if (stream) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              hudAudioCtx = new AudioCtx();
+              const src = hudAudioCtx.createMediaStreamSource(stream);
+              analyser = hudAudioCtx.createAnalyser();
+              analyser.fftSize = 32;
+              src.connect(analyser);
+              dataArr = new Uint8Array(analyser.frequencyBinCount);
+            }
+          }
+        } catch (e) {
+          analyser = null;
         }
 
-        const camHold = document.getElementById('cam-hold-mic-btn');
-        if (camHold) camHold.classList.remove('recording');
-        const camFree = document.getElementById('cam-toggle-mic-btn');
-        if (camFree) camFree.innerHTML = '<span>⏺️</span>';
+        let phase = 0;
+        function tick() {
+          phase += 0.22;
+          if (analyser && dataArr) {
+            analyser.getByteFrequencyData(dataArr);
+            for (let i = 0; i < bars.length; i++) {
+              const rawVal = dataArr[i + 1] || 0;
+              const norm = Math.max(0.15, rawVal / 255);
+              const h = Math.round(7 + norm * 24);
+              bars[i].style.height = h + 'px';
+            }
+          } else {
+            for (let i = 0; i < bars.length; i++) {
+              const wave = Math.abs(Math.sin(phase + i * 0.65));
+              bars[i].style.height = Math.round(8 + wave * 18) + 'px';
+            }
+          }
+          hudAnimFrame = requestAnimationFrame(tick);
+        }
+        tick();
+      }
 
-        const vdHold = document.getElementById('vd-hold-mic-btn');
-        if (vdHold) vdHold.classList.remove('recording');
-        const vdFree = document.getElementById('vd-toggle-mic-btn');
-        if (vdFree) vdFree.innerHTML = '<span>⏺️</span>';
+      function stopHudWaveAnimation() {
+        if (hudAnimFrame) {
+          cancelAnimationFrame(hudAnimFrame);
+          hudAnimFrame = null;
+        }
+        if (hudAudioCtx) {
+          hudAudioCtx.close().catch(function () {});
+          hudAudioCtx = null;
+        }
+        document.querySelectorAll('#hud-wave-box .hud-bar').forEach(function (b) {
+          b.style.height = '8px';
+        });
+      }
+
+      function showVoiceHud(modeLabel, hintLabel, liveText) {
+        const hud = document.getElementById('voice-live-hud');
+        if (!hud) return;
+        document.getElementById('hud-mode-label').textContent = modeLabel || 'ĐANG NGHE & GHI ÂM...';
+        document.getElementById('hud-hint-label').textContent = hintLabel || 'Thả tay để xong';
+        document.getElementById('hud-live-text').textContent = liveText || 'Hãy nói tự nhiên, mình đang nghe đây...';
+        hud.classList.remove('hidden');
+      }
+
+      function updateVoiceHudText(txt) {
+        const el = document.getElementById('hud-live-text');
+        if (el && txt) el.textContent = txt;
+      }
+
+      function hideVoiceHud() {
+        stopHudWaveAnimation();
+        const hud = document.getElementById('voice-live-hud');
+        if (hud) hud.classList.add('hidden');
+      }
+
+      async function beginVoiceCapture(mode, targetInputId, statusElId, audioPreviewId, hudModeLabel, hudHintLabel) {
+        stopActiveVoiceCapture(true);
+        activeVoiceMode = mode;
+
+        const targetEl = document.getElementById(targetInputId);
+        const basePrefix = targetEl && targetEl.value.trim() ? (targetEl.value.trim() + ' ') : '';
+        let finalSessionText = '';
+
+        playVoiceChime(true);
+        showVoiceHud(hudModeLabel, hudHintLabel, basePrefix || 'Hãy nói tự nhiên, mình đang nghe đây...');
+        if (statusElId) {
+          const stEl = document.getElementById(statusElId);
+          if (stEl) stEl.textContent = '🔴 Đang ghi âm & nghe giọng nói...';
+        }
+
+        // 1. Start SpeechRecognition (Vietnamese live speech-to-text)
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'vi-VN';
+            rec.continuous = true;
+            rec.interimResults = true;
+
+            rec.onresult = function (event) {
+              let interim = '';
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                const piece = event.results[i][0].transcript;
+                if (event.results[i].isFinal) {
+                  finalSessionText += piece + ' ';
+                } else {
+                  interim += piece;
+                }
+              }
+              const combined = (basePrefix + finalSessionText + interim).trim();
+              if (targetEl) targetEl.value = combined;
+              updateVoiceHudText(combined || 'Đang nghe giọng nói...');
+            };
+
+            rec.onerror = function (ev) {
+              if (ev.error === 'not-allowed') {
+                showToast('Hãy cấp quyền Micro cho ứng dụng để chuyển giọng nói thành chữ!', 'warn');
+              }
+            };
+
+            rec.onend = function () {
+              // Tự nối lại nếu người dùng vẫn đang giữ nút nói
+              if (activeVoiceMode === mode && activeRecognition === rec) {
+                try { rec.start(); } catch (e) {}
+              }
+            };
+
+            activeRecognition = rec;
+            rec.start();
+          } catch (e) {}
+        } else {
+          updateVoiceHudText('Đang ghi âm giọng nói (trình duyệt này chỉ lưu file âm thanh)...');
+        }
+
+        // 2. Start MediaRecorder + Audio Waveform Meter
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (activeVoiceMode !== mode) {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              return;
+            }
+            activeAudioStream = stream;
+            startHudWaveAnimation(stream);
+
+            if (window.MediaRecorder) {
+              activeAudioChunks = [];
+              const mr = new MediaRecorder(stream);
+              activeMediaRecorder = mr;
+              mr.ondataavailable = function (ev) {
+                if (ev.data && ev.data.size > 0) activeAudioChunks.push(ev.data);
+              };
+              mr.onstop = function () {
+                const chunks = activeAudioChunks.slice();
+                activeAudioChunks = [];
+                if (!chunks.length) return;
+                const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                  const dataUrl = reader.result;
+                  if (mode === 'cam-hold' || mode === 'cam-free') {
+                    camRecordedAudioDataUrl = dataUrl;
+                  } else {
+                    diaryRecordedAudioDataUrl = dataUrl;
+                  }
+                  if (audioPreviewId) {
+                    const audEl = document.getElementById(audioPreviewId);
+                    if (audEl) {
+                      audEl.src = dataUrl;
+                      audEl.classList.remove('hidden');
+                    }
+                  }
+                };
+                reader.readAsDataURL(blob);
+              };
+              mr.start();
+            }
+          } else {
+            startHudWaveAnimation(null);
+          }
+        } catch (err) {
+          startHudWaveAnimation(null);
+        }
+      }
+
+      function stopActiveVoiceCapture(silentDiscard) {
+        const prevMode = activeVoiceMode;
+        activeVoiceMode = null;
+
+        if (!silentDiscard && prevMode) {
+          playVoiceChime(false);
+        }
+        hideVoiceHud();
+
+        if (activeRecognition) {
+          const rec = activeRecognition;
+          activeRecognition = null;
+          try { rec.stop(); } catch (e) {}
+        }
+
+        if (activeMediaRecorder) {
+          const mr = activeMediaRecorder;
+          activeMediaRecorder = null;
+          if (silentDiscard) activeAudioChunks = [];
+          try {
+            if (mr.state !== 'inactive') mr.stop();
+          } catch (e) {}
+        }
+
+        if (activeAudioStream) {
+          try {
+            activeAudioStream.getTracks().forEach(function (t) { t.stop(); });
+          } catch (e) {}
+          activeAudioStream = null;
+        }
 
         const dockOrb = document.getElementById('dock-hold-mic-orb');
         if (dockOrb) dockOrb.classList.remove('recording');
-
-        if (finishedMode.startsWith('cam')) {
-          const noteVal = document.getElementById('ctx-note').value.trim();
-          if (noteVal) window.analyzeCameraVoiceWithAI();
-        } else if (finishedMode.startsWith('diary')) {
-          const textVal = document.getElementById('vd-transcript').value.trim();
-          if (textVal) window.runDiaryAIAnalysis();
-        }
+        const camHoldBtn = document.getElementById('cam-hold-mic-btn');
+        if (camHoldBtn) camHoldBtn.classList.remove('recording');
+        const camToggleBtn = document.getElementById('cam-toggle-mic-btn');
+        if (camToggleBtn) camToggleBtn.innerHTML = '<span>⏺️</span>';
+        const vdHoldBtn = document.getElementById('vd-hold-mic-btn');
+        if (vdHoldBtn) vdHoldBtn.classList.remove('recording');
+        const vdToggleBtn = document.getElementById('vd-toggle-mic-btn');
+        if (vdToggleBtn) vdToggleBtn.innerHTML = '<span>⏺️</span>';
       }
 
-      // Direct Right-Thumb Press & Hold from Bottom Dock
-      let dockHoldTimer = null;
-      let dockHoldTriggered = false;
-
+      // Dock Bottom-Right Thumb Hold-to-Speak
       window.startDockHoldVoice = function (e) {
-        if (e) e.preventDefault();
-        dockHoldTriggered = false;
-        clearTimeout(dockHoldTimer);
+        if (e) {
+          e.preventDefault();
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        dockHoldStartMs = Date.now();
+        const buf = document.getElementById('dock-live-transcript-buffer');
+        if (buf) buf.value = '';
+        const orb = document.getElementById('dock-hold-mic-orb');
+        if (orb) orb.classList.add('recording');
 
-        dockHoldTimer = setTimeout(function () {
-          dockHoldTriggered = true;
-          const orb = document.getElementById('dock-hold-mic-orb');
-          if (orb) orb.classList.add('recording');
-          const banner = document.getElementById('quick-hold-voice-banner');
-          if (banner) banner.classList.remove('hidden');
-          const buf = document.getElementById('dock-live-transcript-buffer');
-          if (buf) buf.value = '';
-          const stText = document.getElementById('dock-hold-status-text');
-          if (stText) stText.textContent = 'Hãy nói tự nhiên (VD: "Hôm nay thưởng 500k, ăn cơm 35k")...';
-
-          beginVoiceCapture('dock-hold', 'dock-live-transcript-buffer', 'dock-hold-status-text', 'vd-audio-preview');
-
-          if (activeSpeechRec) {
-            const origOnResult = activeSpeechRec.onresult;
-            activeSpeechRec.onresult = function (ev) {
-              if (origOnResult) origOnResult(ev);
-              const liveTxt = (buf && buf.value || '').trim();
-              if (stText && liveTxt) stText.textContent = '“' + liveTxt + '”';
-            };
-          }
-        }, 220);
+        beginVoiceCapture(
+          'dock-hold',
+          'dock-live-transcript-buffer',
+          null,
+          null,
+          'ĐANG NGHE NHẬT KÝ & THU CHI...',
+          'Thả ngón tay ra để phân tích'
+        );
       };
 
       window.endDockHoldVoice = function (e) {
+        if (activeVoiceMode !== 'dock-hold') return;
         if (e) e.preventDefault();
-        clearTimeout(dockHoldTimer);
 
-        if (!dockHoldTriggered) {
+        const heldDuration = Date.now() - dockHoldStartMs;
+        const capturedText = (document.getElementById('dock-live-transcript-buffer').value || '').trim();
+
+        // Nếu chạm lướt rất nhanh (< 380ms) và chưa nói gì -> mở thẳng bảng Nhật ký nói
+        if (heldDuration < 380 && !capturedText) {
+          stopActiveVoiceCapture(true);
           window.openVoiceDiaryModal(false);
           return;
         }
 
-        dockHoldTriggered = false;
-        const banner = document.getElementById('quick-hold-voice-banner');
-        if (banner) banner.classList.add('hidden');
-
-        const buf = document.getElementById('dock-live-transcript-buffer');
-        const capturedText = (buf && buf.value || '').trim();
-
-        stopActiveVoiceCapture();
+        stopActiveVoiceCapture(false);
+        document.getElementById('vd-transcript').value = capturedText;
+        document.getElementById('vd-voice-status').textContent = '✓ Đã thu xong! Đang tách Thu/Chi...';
         window.openVoiceDiaryModal(true);
 
-        if (capturedText) {
-          document.getElementById('vd-transcript').value = capturedText;
-          document.getElementById('vd-voice-status').textContent = '✓ Đã ghi xong từ nút giữ! Đang chạy AI phân tích...';
-          window.runDiaryAIAnalysis();
-        } else {
-          document.getElementById('vd-voice-status').textContent = '✓ Đã lưu bản ghi âm! Bạn có thể gõ hoặc nói thêm.';
-        }
+        setTimeout(function () {
+          if (diaryRecordedAudioDataUrl) {
+            const aud = document.getElementById('vd-audio-preview');
+            aud.src = diaryRecordedAudioDataUrl;
+            aud.classList.remove('hidden');
+          }
+          if (capturedText) {
+            window.runDiaryAIAnalysis(false);
+          }
+        }, 180);
       };
 
-      async function beginVoiceCapture(mode, targetInputId, statusElId, audioElId) {
-        stopActiveVoiceCapture();
-        activeVoiceMode = mode;
-
-        const targetEl = document.getElementById(targetInputId);
-        const statusEl = document.getElementById(statusElId);
-        voiceBaseText = targetEl ? targetEl.value.trim() : '';
-
-        if (statusEl) statusEl.textContent = '🔴 Đang nghe & ghi âm...';
-
-        // 1. Live Speech-to-Text (Vietnamese)
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
-          try {
-            activeSpeechRec = new SpeechRec();
-            activeSpeechRec.lang = 'vi-VN';
-            activeSpeechRec.continuous = true;
-            activeSpeechRec.interimResults = true;
-
-            activeSpeechRec.onresult = function (event) {
-              let sessionTranscript = '';
-              for (let i = 0; i < event.results.length; i++) {
-                sessionTranscript += event.results[i][0].transcript;
-              }
-              const cleanSession = sessionTranscript.trim();
-              if (targetEl && cleanSession) {
-                targetEl.value = voiceBaseText ? (voiceBaseText + ' ' + cleanSession) : cleanSession;
-              }
-            };
-
-            activeSpeechRec.onerror = function () {};
-            activeSpeechRec.start();
-          } catch (e) {}
-        }
-
-        // 2. Audio Recording to attach & playback later
-        try {
-          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
-            activeMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            activeAudioChunks = [];
-            activeMediaRecorder = new MediaRecorder(activeMicStream);
-
-            activeMediaRecorder.ondataavailable = function (ev) {
-              if (ev.data && ev.data.size > 0) activeAudioChunks.push(ev.data);
-            };
-
-            activeMediaRecorder.onstop = function () {
-              if (!activeAudioChunks.length) return;
-              const blob = new Blob(activeAudioChunks, { type: activeMediaRecorder.mimeType || 'audio/webm' });
-              const reader = new FileReader();
-              reader.onloadend = function () {
-                const dataUrl = reader.result;
-                if (mode.startsWith('cam')) {
-                  camRecordedAudioDataUrl = dataUrl;
-                } else {
-                  diaryRecordedAudioDataUrl = dataUrl;
-                }
-                const audEl = document.getElementById(audioElId);
-                if (audEl) {
-                  audEl.src = dataUrl;
-                  audEl.classList.remove('hidden');
-                }
-              };
-              reader.readAsDataURL(blob);
-            };
-
-            activeMediaRecorder.start();
-          }
-        } catch (err) {
-          if (!SpeechRec && statusEl) {
-            statusEl.textContent = '⚠️ Máy chưa cấp quyền micro, bạn hãy gõ tay nhé!';
-          }
-        }
-      }
-
-      // Camera Modal Voice Triggers
+      // Camera Modal Hold-to-Speak & Hands-Free
       window.startCamHoldVoice = function (e) {
-        if (e) e.preventDefault();
-        document.getElementById('cam-hold-mic-btn').classList.add('recording');
-        beginVoiceCapture('cam-hold', 'ctx-note', 'cam-voice-status', 'cam-audio-preview');
+        if (e) {
+          e.preventDefault();
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        const btn = document.getElementById('cam-hold-mic-btn');
+        if (btn) btn.classList.add('recording');
+        beginVoiceCapture(
+          'cam-hold',
+          'ctx-note',
+          'cam-voice-status',
+          'cam-audio-preview',
+          'ĐANG GHI ÂM KỶ NIỆM & HÓA ĐƠN...',
+          'Thả ngón tay ra để hoàn tất'
+        );
       };
 
       window.stopCamHoldVoice = function (e) {
+        if (activeVoiceMode !== 'cam-hold') return;
         if (e) e.preventDefault();
-        if (activeVoiceMode === 'cam-hold') {
-          document.getElementById('cam-voice-status').textContent = '✓ Đã lưu giọng nói & chữ!';
-          stopActiveVoiceCapture();
+        stopActiveVoiceCapture(false);
+        document.getElementById('cam-voice-status').textContent = '✓ Đã lưu ghi âm & chuyển thành chữ!';
+        if (document.getElementById('ctx-note').value.trim()) {
+          window.analyzeCameraVoiceWithAI(false);
         }
       };
 
       window.toggleCamHandsFreeVoice = function () {
         if (activeVoiceMode === 'cam-free') {
-          document.getElementById('cam-voice-status').textContent = '✓ Đã dừng ghi & đang phân tích...';
-          stopActiveVoiceCapture();
+          stopActiveVoiceCapture(false);
+          document.getElementById('cam-voice-status').textContent = '✓ Đã lưu ghi âm & chuyển thành chữ!';
+          if (document.getElementById('ctx-note').value.trim()) {
+            window.analyzeCameraVoiceWithAI(false);
+          }
         } else {
           document.getElementById('cam-toggle-mic-btn').innerHTML = '<span style="color:var(--rose-600);">⏹️</span>';
-          beginVoiceCapture('cam-free', 'ctx-note', 'cam-voice-status', 'cam-audio-preview');
+          beginVoiceCapture(
+            'cam-free',
+            'ctx-note',
+            'cam-voice-status',
+            'cam-audio-preview',
+            'ĐANG GHI ÂM RẢNH TAY...',
+            'Bấm ⏹️ để dừng ghi'
+          );
         }
       };
 
-      // Diary Modal Voice Triggers
+      // Voice Diary Modal Hold-to-Speak & Clear
       window.startDiaryHoldVoice = function (e) {
-        if (e) e.preventDefault();
-        document.getElementById('vd-hold-mic-btn').classList.add('recording');
-        beginVoiceCapture('diary-hold', 'vd-transcript', 'vd-voice-status', 'vd-audio-preview');
+        if (e) {
+          e.preventDefault();
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        const btn = document.getElementById('vd-hold-mic-btn');
+        if (btn) btn.classList.add('recording');
+        beginVoiceCapture(
+          'diary-hold',
+          'vd-transcript',
+          'vd-voice-status',
+          'vd-audio-preview',
+          'ĐANG NGHE NHẬT KÝ NÓI...',
+          'Thả ngón tay ra để tự tách Thu/Chi'
+        );
       };
 
       window.stopDiaryHoldVoice = function (e) {
+        if (activeVoiceMode !== 'diary-hold') return;
         if (e) e.preventDefault();
-        if (activeVoiceMode === 'diary-hold') {
-          document.getElementById('vd-voice-status').textContent = '✓ Đã ghi xong! Đang phân tích Thu/Chi...';
-          stopActiveVoiceCapture();
+        stopActiveVoiceCapture(false);
+        document.getElementById('vd-voice-status').textContent = '✓ Đã dừng ghi! Đang tách Thu/Chi...';
+        if (document.getElementById('vd-transcript').value.trim()) {
+          window.runDiaryAIAnalysis(false);
         }
+      };
+
+      window.clearDiaryRecording = function () {
+        stopActiveVoiceCapture(true);
+        diaryRecordedAudioDataUrl = '';
+        document.getElementById('vd-transcript').value = '';
+        document.getElementById('vd-voice-status').textContent = 'Giữ nút mic góc phải bên dưới để nói trực tiếp';
+        const aud = document.getElementById('vd-audio-preview');
+        aud.src = '';
+        aud.classList.add('hidden');
+        document.getElementById('vd-ai-results-box').classList.add('hidden');
+        currentDiaryExtractedItems = [];
+        currentDiarySummary = '';
       };
 
       window.toggleDiaryHandsFreeVoice = function () {
         if (activeVoiceMode === 'diary-free') {
-          document.getElementById('vd-voice-status').textContent = '✓ Đã dừng ghi! Đang phân tích Thu/Chi...';
-          stopActiveVoiceCapture();
+          document.getElementById('vd-voice-status').textContent = '✓ Đã dừng ghi! Đang tách Thu/Chi...';
+          stopActiveVoiceCapture(false);
+          if (document.getElementById('vd-transcript').value.trim()) {
+            window.runDiaryAIAnalysis(false);
+          }
         } else {
           document.getElementById('vd-toggle-mic-btn').innerHTML = '<span style="color:var(--rose-600);">⏹️</span>';
-          beginVoiceCapture('diary-free', 'vd-transcript', 'vd-voice-status', 'vd-audio-preview');
+          beginVoiceCapture(
+            'diary-free',
+            'vd-transcript',
+            'vd-voice-status',
+            'vd-audio-preview',
+            'ĐANG GHI NHẬT KÝ RẢNH TAY...',
+            'Bấm ⏹️ để dừng ghi'
+          );
         }
       };
 
@@ -4444,16 +4797,17 @@
 
         return {
           summary: items.length > 0
-            ? ('Tự động tách được ' + items.length + ' khoản từ lời nói.')
+            ? ('Chế độ cơ bản: tách được ' + items.length + ' khoản theo từ khóa (gắn Gemini API Key để AI hiểu ngữ cảnh mượt hơn).')
             : 'Chưa thấy khoản tiền cụ thể nào — lưu dưới dạng nhật ký tâm sự.',
           items: items,
-          engine: 'Bộ lọc Offline'
+          engine: 'Chế độ cơ bản (Chưa gắn AI)',
+          usedRealAi: false
         };
       }
 
       async function analyzeFinancialTextSmart(text) {
         const cleanText = String(text || '').trim();
-        if (!cleanText) return { summary: '', items: [], engine: 'Offline' };
+        if (!cleanText) return { summary: '', items: [], engine: 'Chế độ cơ bản', usedRealAi: false };
 
         if (state.geminiApiKey && navigator.onLine) {
           try {
@@ -4494,20 +4848,29 @@
                 return {
                   summary: String(parsed.summary || ''),
                   items: items,
-                  engine: 'Gemini AI'
+                  engine: '✨ Gemini AI Pro',
+                  usedRealAi: true
                 };
               }
+            } else {
+              showToast('Mã Gemini API Key không hợp lệ hoặc hết lượt, tạm dùng chế độ cơ bản!', 'warn');
             }
-          } catch (e) {}
+          } catch (e) {
+            showToast('Lỗi kết nối Gemini AI, tạm dùng chế độ cơ bản!', 'warn');
+          }
         }
 
         return parseVietnameseFinancialLocal(cleanText);
       }
 
-      window.analyzeCameraVoiceWithAI = async function () {
+      window.analyzeCameraVoiceWithAI = async function (explicitClick) {
         const noteText = document.getElementById('ctx-note').value.trim();
         if (!noteText) {
           showToast('Hãy nói hoặc nhập nội dung vào ô ghi chú trước!', 'warn');
+          return;
+        }
+        if (explicitClick && !state.geminiApiKey) {
+          window.openAiGuideModal('camera-voice');
           return;
         }
         const btn = document.getElementById('cam-ai-parse-btn');
@@ -4526,12 +4889,94 @@
         }
 
         btn.disabled = false;
-        btn.textContent = '✨ AI tách tiền';
+        btn.textContent = state.geminiApiKey ? '✨ AI tách tiền' : '⚙️ Tách tiền cơ bản';
       };
 
       // =======================================================================
-      // 11. MODAL 9: VOICE DIARY & AI MULTI-TRANSACTION EXTRACTION
+      // 11. MODAL 9 & 10: VOICE DIARY, AI STATUS BANNERS & AI UNLOCK GUIDE
       // =======================================================================
+      let aiGuideContext = 'diary';
+
+      function updateAiStatusBanners() {
+        const hasKey = Boolean(state.geminiApiKey);
+
+        const camBanner = document.getElementById('cam-ai-status-banner');
+        if (camBanner) {
+          camBanner.className = 'ai-status-banner ' + (hasKey ? 'unlocked' : 'locked');
+          camBanner.innerHTML = hasKey
+            ? '<span>✨ Gemini AI Pro đã mở khóa (Đọc hóa đơn & hiểu giọng nói)</span><span>Đổi mã</span>'
+            : '<span>🔒 AI đọc hóa đơn & giọng nói đang khóa</span><span style="text-decoration:underline;">Mở khóa →</span>';
+        }
+        const camParseBtn = document.getElementById('cam-ai-parse-btn');
+        if (camParseBtn) {
+          camParseBtn.textContent = hasKey ? '✨ AI tách tiền' : '⚙️ Tách tiền cơ bản';
+        }
+
+        const vdBanner = document.getElementById('vd-ai-status-banner');
+        if (vdBanner) {
+          vdBanner.className = 'ai-status-banner ' + (hasKey ? 'unlocked' : 'locked');
+          vdBanner.innerHTML = hasKey
+            ? '<span>✨ Gemini AI Pro đã mở khóa (Hiểu ngữ cảnh tự nhiên)</span><span>Đổi mã</span>'
+            : '<span>🔒 AI thông minh đang khóa (Chỉ tách từ khóa cơ bản)</span><span style="text-decoration:underline;">Mở khóa AI →</span>';
+        }
+        const vdAnalyzeBtn = document.getElementById('vd-ai-analyze-btn');
+        if (vdAnalyzeBtn) {
+          vdAnalyzeBtn.textContent = hasKey ? '✨ AI phân tích' : '⚙️ Phân tích cơ bản';
+        }
+      }
+
+      window.openAiGuideModal = function (context) {
+        aiGuideContext = context || 'diary';
+        const reasonEl = document.getElementById('ai-guide-reason');
+        const fallbackBtn = document.getElementById('ai-guide-fallback-btn');
+
+        if (aiGuideContext === 'camera') {
+          reasonEl.textContent = '⚠️ Tính năng "AI đọc hóa đơn tự động" cần Gemini API Key miễn phí để nhận diện chữ trên ảnh.';
+          fallbackBtn.classList.add('hidden');
+        } else {
+          reasonEl.textContent = '⚠️ Tính năng "AI hiểu giọng nói thông minh" hiện đang bị khóa. Muốn AI nghe hiểu câu nói dài mượt mà, bạn cần gắn Gemini API Key miễn phí bên dưới.';
+          fallbackBtn.classList.remove('hidden');
+        }
+
+        document.getElementById('guide-gemini-key-input').value = state.geminiApiKey || '';
+        document.getElementById('ai-guide-modal').classList.remove('hidden');
+      };
+
+      window.closeAiGuideModal = function () {
+        document.getElementById('ai-guide-modal').classList.add('hidden');
+      };
+
+      window.saveGeminiKeyFromGuide = function () {
+        const key = (document.getElementById('guide-gemini-key-input').value || '').trim();
+        if (!key) {
+          showToast('Vui lòng dán mã Gemini API Key (AIzaSy...) vào ô!', 'warn');
+          return;
+        }
+        state.geminiApiKey = key;
+        saveState();
+        updateAiStatusBanners();
+        renderSettings();
+        window.closeAiGuideModal();
+        showToast('🎉 Đã mở khóa Gemini AI Pro thành công!');
+
+        if (aiGuideContext === 'camera') {
+          window.scanReceiptWithAI();
+        } else if (aiGuideContext === 'camera-voice') {
+          window.analyzeCameraVoiceWithAI(false);
+        } else if (aiGuideContext === 'diary') {
+          window.runDiaryAIAnalysis(false);
+        }
+      };
+
+      window.runOfflineFallbackFromGuide = function () {
+        window.closeAiGuideModal();
+        if (aiGuideContext === 'camera-voice') {
+          window.analyzeCameraVoiceWithAI(false);
+        } else if (aiGuideContext === 'diary') {
+          window.runDiaryAIAnalysis(false);
+        }
+      };
+
       window.selectDiaryMood = function (moodStr) {
         document.getElementById('vd-mood').value = moodStr;
         document.querySelectorAll('#vd-mood-pills .mood-pill').forEach(function (el) {
@@ -4541,7 +4986,7 @@
 
       window.openVoiceDiaryModal = function (preserveCapturedVoice) {
         if (!preserveCapturedVoice) {
-          stopActiveVoiceCapture();
+          stopActiveVoiceCapture(true);
           diaryRecordedAudioDataUrl = '';
           document.getElementById('vd-transcript').value = '';
           document.getElementById('vd-voice-status').textContent = 'Giữ nút mic góc phải bên dưới để nói trực tiếp';
@@ -4559,12 +5004,13 @@
         document.getElementById('vd-ai-results-box').classList.add('hidden');
         window.selectDiaryMood('😄 Vui vẻ');
         populateWalletOptions('vd-target-wallet');
+        updateAiStatusBanners();
 
         document.getElementById('voice-diary-modal').classList.remove('hidden');
       };
 
       window.closeVoiceDiaryModal = function () {
-        stopActiveVoiceCapture();
+        stopActiveVoiceCapture(true);
         document.getElementById('voice-diary-modal').classList.add('hidden');
       };
 
@@ -4574,10 +5020,15 @@
         }
       };
 
-      window.runDiaryAIAnalysis = async function () {
+      window.runDiaryAIAnalysis = async function (explicitClick) {
         const text = document.getElementById('vd-transcript').value.trim();
         if (!text) {
           showToast('Hãy nói hoặc gõ nội dung nhật ký trước!', 'warn');
+          return;
+        }
+
+        if (explicitClick && !state.geminiApiKey) {
+          window.openAiGuideModal('diary');
           return;
         }
 
@@ -4590,7 +5041,10 @@
         currentDiarySummary = res.summary || '';
 
         const box = document.getElementById('vd-ai-results-box');
-        document.getElementById('vd-ai-engine-tag').textContent = res.engine;
+        const tagEl = document.getElementById('vd-ai-engine-tag');
+        tagEl.textContent = res.engine;
+        tagEl.style.background = res.usedRealAi ? '#ede9fe' : '#fef3c7';
+        tagEl.style.color = res.usedRealAi ? '#5b21b6' : '#92400e';
         document.getElementById('vd-ai-summary-text').textContent = currentDiarySummary;
 
         const listEl = document.getElementById('vd-ai-items-list');
@@ -4618,7 +5072,7 @@
 
         box.classList.remove('hidden');
         btn.disabled = false;
-        btn.textContent = '✨ AI phân tích';
+        btn.textContent = state.geminiApiKey ? '✨ AI phân tích' : '⚙️ Phân tích cơ bản';
       };
 
       window.saveVoiceDiaryEntry = function () {
@@ -4767,7 +5221,9 @@
         });
 
         if (syncToCashWallet) {
-          const cashW = state.wallets.find(function (w) { return w.id === 'w_cash' || w.isDefault; }) || state.wallets[0];
+          const cashW = state.wallets.find(function (w) {
+            return w.isDefault || w.id === 'w_cash' || w.name.trim().toLowerCase() === 'tiền mặt';
+          }) || state.wallets[0];
           if (cashW) {
             cashW.balance = totalMoney;
           }
@@ -4878,8 +5334,9 @@
       window.saveGeminiKey = function () {
         state.geminiApiKey = document.getElementById('gemini-key-input').value.trim();
         saveState();
+        updateAiStatusBanners();
         renderSettings();
-        showToast(state.geminiApiKey ? 'Đã lưu Gemini API Key!' : 'Đã xóa API Key');
+        showToast(state.geminiApiKey ? '🎉 Đã lưu Gemini API Key & mở khóa AI!' : 'Đã xóa API Key');
       };
 
       function getCleanBackupPayload() {
@@ -5135,6 +5592,7 @@
         renderLedgerAndCalendar();
         renderCountHistory();
         renderSettings();
+        updateAiStatusBanners();
       }
 
       purgeStaleBrowserCaches();
