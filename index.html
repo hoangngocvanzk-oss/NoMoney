@@ -140,8 +140,7 @@
       min-height: 100vh;
       min-height: 100lvh;
       overflow-x: clip;
-      /* Giảm khoảng trống đáy vì đã đưa 2 nút Ghi & Chụp xuống thanh điều hướng dưới */
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -366,16 +365,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
     }
 
     .section-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--slate-900);
       letter-spacing: -0.2px;
+      white-space: nowrap;
     }
 
     .btn {
@@ -445,8 +445,10 @@
       box-shadow: none;
       color: var(--teal-800);
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 12px;
       padding: 4px 0;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
@@ -735,57 +737,82 @@
     }
 
     /* =====================================================================
-       5. TRANSACTIONS, CALENDAR & LOCKET PHOTO THUMBNAILS
+       5. DANH SÁCH GIAO DỊCH, NHÓM THEO NGÀY & LỊCH SỔ THU CHI
        ===================================================================== */
     .tx-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+    }
+
+    .recent-day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      background: rgba(248, 250, 252, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .recent-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+
+    .recent-day-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .recent-day-group.collapsed .recent-day-items {
+      display: none;
     }
 
     .tx-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 16px;
-      background: var(--glass-sub-surface);
-      border: 1px solid var(--glass-border-subtle);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease;
-    }
-
-    .tx-item:active {
-      transform: scale(0.985);
-      background: rgba(255, 255, 255, 0.85);
     }
 
     .tx-item.is-hidden-tx {
-      opacity: 0.74;
-      border-style: dashed;
+      opacity: 0.65;
+      background: rgba(241, 245, 249, 0.78);
     }
 
     .tx-left {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
 
     .tx-cat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(240, 253, 250, 0.9);
+      border: 1px solid rgba(204, 251, 241, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       flex-shrink: 0;
     }
 
@@ -795,42 +822,58 @@
     }
 
     .tx-note {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--slate-900);
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 4px;
+      gap: 5px;
+      margin-top: 2px;
       font-size: 11px;
-      color: var(--slate-600);
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-wallet-pill {
-      padding: 1px 8px;
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(15, 118, 110, 0.88);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 10.5px;
+      background: rgba(204, 251, 241, 0.75);
+      color: var(--teal-900);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tx-locket-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 5px;
+      border: 1.5px solid #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      display: block;
     }
 
     .tx-right {
-      text-align: right;
-      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 5px;
+      gap: 3px;
+      flex-shrink: 0;
     }
 
     .tx-amount {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -838,18 +881,7 @@
     .tx-amount.income { color: var(--emerald-600); }
     .tx-amount.expense { color: var(--rose-600); }
     .tx-amount.transfer { color: var(--blue-600); }
-    .tx-amount.memory { color: var(--purple-600); }
-
-    .tx-locket-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      margin-top: 7px;
-      display: block;
-    }
+    .tx-amount.memory { color: var(--purple-600); font-size: 11.5px; }
 
     .tx-mini-tools {
       display: flex;
@@ -858,48 +890,24 @@
     }
 
     .tx-mini-btn {
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 8px;
-      padding: 2px 6px;
-      font-size: 11px;
+      background: transparent;
+      border: none;
+      padding: 1px 4px;
+      font-size: 12px;
       cursor: pointer;
+      opacity: 0.72;
     }
 
-    /* Nhóm giao dịch gần đây gộp theo ngày & nút thu gọn */
-    .recent-day-group {
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      padding: 8px;
+    .empty-state {
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 12.5px;
+      color: var(--slate-500);
     }
 
-    .recent-day-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--teal-900);
-      cursor: pointer;
-    }
-
-    .recent-day-group.collapsed .recent-day-header {
-      padding-bottom: 2px;
-    }
-
-    .recent-day-items {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .recent-day-group.collapsed .recent-day-items {
-      display: none;
-    }
-
+    /* =====================================================================
+       6. LỊCH THÁNG, BỘ LỌC SỔ & BẢNG ĐẾM TIỀN MẶT
+       ===================================================================== */
     .cal-header {
       display: flex;
       align-items: center;
@@ -910,7 +918,7 @@
 
     .cal-grid-weekdays, .cal-grid-days {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -923,17 +931,16 @@
     }
 
     .cal-cell {
-      min-height: 46px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      background: rgba(255, 255, 255, 0.62);
+      min-height: 44px;
+      border-radius: 10px;
       padding: 3px 2px;
-      text-align: center;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      overflow: hidden;
+      cursor: pointer;
     }
 
     .cal-cell.empty {
@@ -943,15 +950,18 @@
     }
 
     .cal-cell.today {
-      border-color: var(--teal-600);
-      background: rgba(240, 253, 250, 0.9);
+      border-color: var(--teal-500);
+      background: rgba(240, 253, 250, 0.95);
     }
 
     .cal-cell.selected {
-      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
-      border-color: rgba(255, 255, 255, 0.65);
+      background: var(--teal-700);
       color: var(--white);
-      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+      border-color: var(--teal-800);
+    }
+
+    .cal-cell.selected .cal-day-dots div {
+      color: #ccfbf1 !important;
     }
 
     .cal-day-num {
@@ -961,19 +971,19 @@
 
     .cal-day-dots {
       font-size: 8.5px;
+      font-weight: 800;
       line-height: 1.15;
-      font-weight: 700;
-      white-space: nowrap;
+      text-align: center;
+      max-width: 100%;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .filter-pills {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
       scrollbar-width: none;
     }
 
@@ -982,10 +992,10 @@
     }
 
     .filter-pill {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--slate-700);
       font-size: 11.5px;
       font-weight: 800;
@@ -994,42 +1004,31 @@
     }
 
     .filter-pill.active {
-      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: var(--teal-700);
       color: var(--white);
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+      border-color: var(--teal-700);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 20px 12px;
-      color: var(--slate-600);
-      font-size: 13px;
-    }
-
-    /* =====================================================================
-       6. BẢNG ĐẾM TIỀN MẶT (DENOMINATION COUNTER)
-       ===================================================================== */
     .denom-table-head {
       display: grid;
-      grid-template-columns: 92px 1fr 94px;
+      grid-template-columns: 88px 1fr 92px;
       align-items: center;
       gap: 6px;
       padding: 0 4px 8px;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.55);
       font-size: 11px;
       font-weight: 800;
       color: var(--slate-500);
-      text-transform: uppercase;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+      margin-bottom: 6px;
     }
 
     .denom-row {
       display: grid;
-      grid-template-columns: 92px 1fr 94px;
+      grid-template-columns: 88px 1fr 92px;
       align-items: center;
       gap: 6px;
-      padding: 7px 2px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+      padding: 6px 2px;
+      border-bottom: 1px dashed rgba(203, 213, 225, 0.5);
     }
 
     .denom-row:last-child {
@@ -1037,13 +1036,13 @@
     }
 
     .denom-badge {
+      padding: 5px 6px;
+      border-radius: 9px;
       color: var(--white);
       font-size: 11.5px;
       font-weight: 900;
       text-align: center;
-      padding: 6px 4px;
-      border-radius: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
     }
 
     .stepper-wrap {
@@ -1062,111 +1061,278 @@
       font-size: 16px;
       font-weight: 900;
       color: var(--slate-800);
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
     .step-input {
-      width: 48px;
+      width: 44px;
       height: 30px;
       border-radius: 9px;
       border: 1px solid rgba(203, 213, 225, 0.85);
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--white);
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--slate-900);
-      outline: none;
+      padding: 0 2px;
     }
 
     .denom-sub {
       text-align: right;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--slate-800);
       white-space: nowrap;
     }
 
     /* =====================================================================
-       7. iOS GLASS BOTTOM TAB BAR (TÍCH HỢP SẴN NÚT GHI & CHỤP Ở THANH DƯỚI)
+       7. iOS GLASS BOTTOM TAB BAR & NÚT TRÒN (+) TRUNG TÂM BUNG GHI / CHỤP
        ===================================================================== */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: calc(10px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
-      z-index: 45;
+      z-index: 48;
       padding: 0 10px;
       pointer-events: none;
     }
 
-    .bottom-nav-inner {
+    .bottom-nav-wrap {
+      position: relative;
       max-width: 500px;
       margin: 0 auto;
+      pointer-events: none;
+    }
+
+    /* Thanh điều hướng 5 vị trí thẳng hàng: Ví & Tổng | Sổ & Lịch | (+) | Đếm tiền | Tiện ích */
+    .bottom-nav-inner {
       height: 60px;
-      padding: 4px;
+      padding: 5px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(22px) saturate(190%);
       -webkit-backdrop-filter: blur(22px) saturate(190%);
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
       box-shadow: var(--glass-shadow-float);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 54px minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
       gap: 2px;
       pointer-events: auto;
     }
 
+    /* Nút tròn dấu (+) nằm gọn ở chính giữa thanh dưới, ngang hàng với các tab */
+    .nav-center-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .nav-plus-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, #14b8a6 0%, #0f766e 100%);
+      color: var(--white);
+      box-shadow:
+        0 6px 16px rgba(15, 118, 110, 0.34),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-plus-btn:active {
+      transform: scale(0.91);
+    }
+
+    .nav-plus-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-plus-btn.open {
+      background: linear-gradient(145deg, #334155 0%, #0f172a 100%);
+      box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-plus-btn.open svg {
+      transform: rotate(45deg);
+    }
+
+    /* Lớp nền mờ nhẹ khi mở menu Ghi / Chụp */
+    .quick-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .quick-menu-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Cụm 2 nút nghệ thuật Ghi & Chụp bung lên từ nút (+) */
+    .quick-pop-menu {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%) translateY(14px) scale(0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 49;
+      transition:
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .quick-pop-menu.open {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .quick-pop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 18px 0 12px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow:
+        0 12px 28px rgba(15, 23, 42, 0.18),
+        0 3px 8px rgba(15, 23, 42, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      transition: transform 0.12s ease;
+    }
+
+    .quick-pop-btn:active {
+      transform: scale(0.93);
+    }
+
+    .quick-pop-btn.manual {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--teal-900);
+    }
+
+    .quick-pop-btn.camera {
+      background: linear-gradient(145deg, #14b8a6 0%, #0f766e 100%);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .quick-pop-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .quick-pop-btn.manual .quick-pop-icon {
+      background: rgba(204, 251, 241, 0.85);
+    }
+
+    .quick-pop-btn.camera .quick-pop-icon {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
     .nav-btn {
+      height: 48px;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 999px;
       padding: 0 2px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
       color: var(--slate-600);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
+      letter-spacing: -0.2px;
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.14s ease;
     }
 
     .nav-btn .nav-icon {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1;
     }
 
     .nav-btn.active {
       color: var(--teal-900);
-      background: rgba(255, 255, 255, 0.96);
-      border-color: rgba(255, 255, 255, 1);
+      background: rgba(255, 255, 255, 0.98);
+      border-color: rgba(204, 251, 241, 0.9);
       box-shadow: 0 3px 10px rgba(15, 118, 110, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
-    /* Hai nút Ghi & Chụp nằm gọn dưới thanh điều hướng để không vướng tay khi vuốt */
-    .nav-btn.quick-manual {
-      color: var(--teal-900);
-      background: rgba(240, 253, 250, 0.92);
-      border-color: rgba(153, 246, 228, 0.9);
-    }
-
-    .nav-btn.quick-camera {
-      color: var(--white);
-      background: linear-gradient(135deg, #115e59 0%, #0d9488 100%);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
-    }
-
-    .nav-btn.quick-manual:active,
-    .nav-btn.quick-camera:active {
-      transform: scale(0.93);
+    /* Tối ưu riêng cho màn hình điện thoại nhỏ (<= 390px) để chữ không bị xuống dòng */
+    @media (max-width: 390px) {
+      .main-container {
+        padding: 10px 10px 0;
+      }
+      .card {
+        padding: 12px;
+      }
+      .hero-balance {
+        font-size: 27px;
+      }
+      .hero-stat-val {
+        font-size: 14.5px;
+      }
+      .section-title {
+        font-size: 13.5px;
+      }
+      .tx-note {
+        font-size: 12.5px;
+      }
+      .tx-amount {
+        font-size: 12.5px;
+      }
+      .nav-btn {
+        font-size: 9.5px;
+      }
     }
 
     /* =====================================================================
@@ -1506,7 +1672,7 @@
        ===================================================================== */
     .toast-banner {
       position: fixed;
-      bottom: calc(80px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(12px);
       z-index: 95;
@@ -1680,14 +1846,14 @@
 
         <div id="wallet-list" class="wallet-list"></div>
 
-        <!-- Góp ý giao diện: Giao dịch gần đây có nút Thu gọn và gộp theo ngày -->
+        <!-- Giao dịch gần đây: nút thu gọn chỉ dùng dấu mũi tên & gộp theo ngày -->
         <div class="card">
           <div class="section-header">
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px; min-width:0;">
               <h2 class="section-title">Giao dịch gần đây</h2>
-              <button type="button" id="btn-toggle-recent" class="btn btn-sm btn-soft" style="padding:3px 8px; font-size:11px;" onclick="toggleRecentTxCollapse()">🔽 Thu gọn</button>
+              <button type="button" id="btn-toggle-recent" class="btn btn-sm btn-soft" style="padding:3px 8px; font-size:11px; min-width:28px;" title="Thu gọn / Mở rộng" onclick="toggleRecentTxCollapse()">🔽</button>
             </div>
-            <button type="button" class="btn-link" onclick="switchTab('ledger')">Xem lịch &amp; sổ →</button>
+            <button type="button" class="btn-link" onclick="switchTab('ledger')">Xem sổ →</button>
           </div>
           <div id="recent-tx-list" class="tx-list"></div>
         </div>
@@ -1873,33 +2039,52 @@
       </section>
     </main>
 
-    <!-- Lỗi 3: Đưa 2 nút Ghi & Chụp xuống tích hợp vào thanh điều hướng bên dưới để không vướng khi vuốt 1 tay -->
+    <!-- Lớp nền mờ nhẹ khi mở menu (+) -->
+    <div id="quick-menu-backdrop" class="quick-menu-backdrop" onclick="closeQuickActionMenu()"></div>
+
+    <!-- Thanh điều hướng dưới cùng: Ví & Tổng | Sổ & Lịch | (+) | Đếm tiền | Tiện ích -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
-      <div class="bottom-nav-inner">
-        <button type="button" id="nav-overview" class="nav-btn active" onclick="switchTab('overview')">
-          <span class="nav-icon">👛</span>
-          <span>Ví &amp; Tổng</span>
-        </button>
-        <button type="button" id="nav-ledger" class="nav-btn" onclick="switchTab('ledger')">
-          <span class="nav-icon">📅</span>
-          <span>Sổ &amp; Lịch</span>
-        </button>
-        <button type="button" id="nav-counter" class="nav-btn" onclick="switchTab('counter')">
-          <span class="nav-icon">🧮</span>
-          <span>Đếm tiền</span>
-        </button>
-        <button type="button" id="nav-tools" class="nav-btn" onclick="switchTab('tools')">
-          <span class="nav-icon">⚙️</span>
-          <span>Tiện ích</span>
-        </button>
-        <button type="button" class="nav-btn quick-manual" onclick="openManualTxModal()">
-          <span class="nav-icon">✍️</span>
-          <span>Ghi</span>
-        </button>
-        <button type="button" class="nav-btn quick-camera" onclick="openCameraModal()">
-          <span class="nav-icon">📸</span>
-          <span>Chụp</span>
-        </button>
+      <div class="bottom-nav-wrap">
+        <!-- Menu bung ra khi chạm nút (+) ở giữa -->
+        <div id="quick-pop-menu" class="quick-pop-menu" role="menu" aria-label="Chọn thao tác">
+          <button type="button" class="quick-pop-btn manual" onclick="closeQuickActionMenu(); openManualTxModal();">
+            <span class="quick-pop-icon">✍️</span>
+            <span>Ghi</span>
+          </button>
+          <button type="button" class="quick-pop-btn camera" onclick="closeQuickActionMenu(); openCameraModal();">
+            <span class="quick-pop-icon">📸</span>
+            <span>Chụp</span>
+          </button>
+        </div>
+
+        <div class="bottom-nav-inner">
+          <button type="button" id="nav-overview" class="nav-btn active" onclick="switchTab('overview')">
+            <span class="nav-icon">👛</span>
+            <span>Ví &amp; Tổng</span>
+          </button>
+          <button type="button" id="nav-ledger" class="nav-btn" onclick="switchTab('ledger')">
+            <span class="nav-icon">📅</span>
+            <span>Sổ &amp; Lịch</span>
+          </button>
+
+          <div class="nav-center-slot">
+            <button type="button" id="nav-center-plus-btn" class="nav-plus-btn" aria-label="Thêm giao dịch hoặc chụp ảnh" aria-expanded="false" onclick="toggleQuickActionMenu()">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" id="nav-counter" class="nav-btn" onclick="switchTab('counter')">
+            <span class="nav-icon">🧮</span>
+            <span>Đếm tiền</span>
+          </button>
+          <button type="button" id="nav-tools" class="nav-btn" onclick="switchTab('tools')">
+            <span class="nav-icon">⚙️</span>
+            <span>Tiện ích</span>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -2148,8 +2333,8 @@
           <div id="w-diff-preview-main" style="font-weight:900;"></div>
           <div id="w-diff-preview-sub" style="font-size:11.5px; opacity:0.88; margin-top:2px;"></div>
           <label style="display:flex; align-items:center; gap:7px; font-size:12px; margin-top:7px; cursor:pointer;">
-            <input type="checkbox" id="w-include-stats-check" checked />
-            <span>Ghi nhận khoản chênh lệch này vào Thu/Chi hôm nay</span>
+            <input type="checkbox" id="w-include-stats-check" />
+            <span>Tính khoản chênh lệch này vào Thu/Chi tháng</span>
           </label>
         </div>
 
@@ -3184,6 +3369,7 @@
       };
 
       window.switchTab = function (tabName, fromPopState) {
+        closeQuickActionMenu();
         const prevTab = currentTab;
         currentTab = tabName;
         document.querySelectorAll('.tab-panel').forEach(function (panel) {
@@ -3204,7 +3390,38 @@
         }
       };
 
+      window.toggleQuickActionMenu = function () {
+        const menu = document.getElementById('quick-pop-menu');
+        const btn = document.getElementById('nav-center-plus-btn');
+        const backdrop = document.getElementById('quick-menu-backdrop');
+        if (!menu || !btn) return;
+        const willOpen = !menu.classList.contains('open');
+        menu.classList.toggle('open', willOpen);
+        btn.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (backdrop) backdrop.classList.toggle('open', willOpen);
+      };
+
+      window.closeQuickActionMenu = function () {
+        const menu = document.getElementById('quick-pop-menu');
+        const btn = document.getElementById('nav-center-plus-btn');
+        const backdrop = document.getElementById('quick-menu-backdrop');
+        if (menu) menu.classList.remove('open');
+        if (btn) {
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+        if (backdrop) backdrop.classList.remove('open');
+      };
+
       window.addEventListener('popstate', function () {
+        const quickMenu = document.getElementById('quick-pop-menu');
+        if (quickMenu && quickMenu.classList.contains('open')) {
+          closeQuickActionMenu();
+          historyGuardArmed = false;
+          ensureBackGestureGuard();
+          return;
+        }
         const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
         if (openModals.length > 0) {
           const topModal = openModals[openModals.length - 1];
@@ -3248,7 +3465,12 @@
           badgeEl.textContent = tier.badge;
         }
         const subEl = document.getElementById('header-sub-quote');
-        if (subEl) subEl.textContent = quote;
+        if (subEl) {
+          const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+          const now = new Date();
+          const dayName = weekdays[now.getDay()];
+          subEl.textContent = dayName + ', ' + formatDateVN(getTodayISO()) + ' · ' + state.wallets.length + ' ví đang quản lý';
+        }
         const heroMoodEl = document.getElementById('hero-mood-text');
         if (heroMoodEl) heroMoodEl.textContent = quote;
       }
@@ -3289,6 +3511,24 @@
         return state.hideBalances ? '•••••• đ' : formattedStr;
       }
 
+      function formatCompactTxNote(tx) {
+        const raw = String(tx.note || tx.category || '');
+        // Rút gọn các ghi chú cập nhật số dư / khớp ví dài dòng để không xuống nhiều dòng trên điện thoại nhỏ
+        const mWallet = raw.match(/^(?:Thêm trong ngày|Giảm trong ngày|Sửa ví)\s*\(([^:]+):\s*([\d.]+)\s*đ\s*→\s*([\d.]+)\s*đ\)$/i);
+        if (mWallet) {
+          const oldNum = Number(mWallet[2].replace(/\./g, '')) || 0;
+          const newNum = Number(mWallet[3].replace(/\./g, '')) || 0;
+          return 'Sửa ví ' + mWallet[1].trim() + ' (' + formatShortK(oldNum) + '→' + formatShortK(newNum) + ')';
+        }
+        const mSync = raw.match(/^(?:Khớp kiểm kê tiền mặt|Khớp ví)\s*\(([\d.]+)\s*đ\s*→\s*([\d.]+)\s*đ\)$/i);
+        if (mSync) {
+          const oldNum = Number(mSync[1].replace(/\./g, '')) || 0;
+          const newNum = Number(mSync[2].replace(/\./g, '')) || 0;
+          return 'Khớp ví (' + formatShortK(oldNum) + '→' + formatShortK(newNum) + ')';
+        }
+        return raw;
+      }
+
       function renderTxItemHTML(tx) {
         const w = getWalletById(tx.walletId);
         const toW = tx.toWalletId ? getWalletById(tx.toWalletId) : null;
@@ -3310,16 +3550,17 @@
           ? '<img class="tx-locket-thumb" src="' + escapeHtml(tx.photo) + '" alt="Ảnh Locket" loading="lazy" />'
           : '';
 
+        const displayNote = formatCompactTxNote(tx);
+
         return '<div class="tx-item' + (tx.hideFromStats ? ' is-hidden-tx' : '') + '" onclick="openEditTxModal(\'' + escapeHtml(tx.id) + '\')">' +
           '<div class="tx-left">' +
             '<div class="tx-cat-icon">' + icon + '</div>' +
             '<div class="tx-body">' +
-              '<div class="tx-note">' + escapeHtml(tx.note || tx.category) + '</div>' +
+              '<div class="tx-note">' + escapeHtml(displayNote) + '</div>' +
               '<div class="tx-meta">' +
                 '<span class="tx-wallet-pill">' + escapeHtml(walletLabel) + '</span>' +
-                '<span>' + escapeHtml(tx.category) + '</span>' +
-                '<span>· ' + escapeHtml(formatDateVN(tx.date) + ' ' + (tx.time || '')) + '</span>' +
-                (tx.hideFromStats ? '<span>· 👁️ Đã ẩn</span>' : '') +
+                '<span>' + escapeHtml(tx.time || '') + '</span>' +
+                (tx.hideFromStats ? '<span>· 👁️ Ẩn</span>' : '') +
               '</div>' +
               photoHtml +
             '</div>' +
@@ -3354,8 +3595,9 @@
       function getFriendlyDayLabel(isoDate) {
         const today = getTodayISO();
         const yest = getYesterdayISO();
-        if (isoDate === today) return 'Hôm nay (' + formatDateVN(isoDate) + ')';
-        if (isoDate === yest) return 'Hôm qua (' + formatDateVN(isoDate) + ')';
+        const shortDM = formatDateVN(isoDate).slice(0, 5);
+        if (isoDate === today) return 'Hôm nay · ' + shortDM;
+        if (isoDate === yest) return 'Hôm qua · ' + shortDM;
         return formatDateVN(isoDate);
       }
 
@@ -3396,9 +3638,9 @@
             const delta = getWalletTodayDelta(w.id);
             let deltaBadgeHtml = '';
             if (delta > 0) {
-              deltaBadgeHtml = '<div class="wallet-today-badge up">📈 Hôm nay thêm: ' + maskIfHidden('+' + formatCurrency(delta)) + '</div>';
+              deltaBadgeHtml = '<div class="wallet-today-badge up">📈 +' + maskIfHidden(formatCurrency(delta)) + '</div>';
             } else if (delta < 0) {
-              deltaBadgeHtml = '<div class="wallet-today-badge down">📉 Hôm nay giảm: ' + maskIfHidden('-' + formatCurrency(Math.abs(delta))) + '</div>';
+              deltaBadgeHtml = '<div class="wallet-today-badge down">📉 -' + maskIfHidden(formatCurrency(Math.abs(delta))) + '</div>';
             }
             const delBtnHtml = w.isDefault
               ? ''
@@ -3427,7 +3669,7 @@
         const recentListEl = document.getElementById('recent-tx-list');
         const toggleRecentBtn = document.getElementById('btn-toggle-recent');
         if (toggleRecentBtn) {
-          toggleRecentBtn.textContent = recentTxCollapsed ? '▶️ Mở rộng' : '🔽 Thu gọn';
+          toggleRecentBtn.textContent = recentTxCollapsed ? '▶️' : '🔽';
         }
         if (recentListEl) {
           const recentTxs = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 12);
@@ -3723,7 +3965,7 @@
             amount: Math.abs(diff),
             walletId: defWallet.id,
             category: 'Đếm tiền mặt',
-            note: 'Khớp kiểm kê tiền mặt (' + formatCurrency(oldBal) + ' → ' + formatCurrency(targetAmount) + ')',
+            note: 'Khớp ví (' + formatShortK(oldBal) + '→' + formatShortK(targetAmount) + ')',
             date: getTodayISO(),
             time: getNowTimeStr(),
             hideFromStats: !includeStats
@@ -4007,6 +4249,10 @@
           if (tx.type === 'income') w.balance -= tx.amount;
           else if (tx.type === 'expense') w.balance += tx.amount;
         }
+        if (tx.category === 'Cập nhật số dư ví' && normalizeDateISO(tx.date) === getTodayISO()) {
+          const signedDelta = tx.type === 'income' ? -tx.amount : tx.amount;
+          recordWalletDailyDelta(tx.walletId, signedDelta);
+        }
         recordAuditLog('delete', 'XÓA GIAO DỊCH', tx.note + ' (' + formatCurrency(tx.amount) + ')', [], snapBefore);
         state.transactions.splice(idx, 1);
         saveState();
@@ -4068,7 +4314,7 @@
         document.getElementById('w-icon-select').value = w ? w.icon : '🏦';
         document.getElementById('w-balance-input').value = w ? w.balance : '';
         const incCheck = document.getElementById('w-include-stats-check');
-        if (incCheck) incCheck.checked = true;
+        if (incCheck) incCheck.checked = false;
         updateWalletDiffPreview();
         openModal('modal-wallet');
       };
@@ -4102,7 +4348,7 @@
                 amount: Math.abs(diff),
                 walletId: w.id,
                 category: 'Cập nhật số dư ví',
-                note: (diff > 0 ? 'Thêm trong ngày (' : 'Giảm trong ngày (') + name + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(balance) + ')',
+                note: 'Sửa ví ' + name + ' (' + formatShortK(oldBal) + '→' + formatShortK(balance) + ')',
                 date: getTodayISO(),
                 time: getNowTimeStr(),
                 hideFromStats: !includeStats
