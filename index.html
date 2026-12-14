@@ -58,20 +58,20 @@
       --purple-600: #7c3aed;
       --purple-50: #f5f3ff;
 
-      /* Liquid Glass Design Tokens (iOS 26 Style) */
-      --glass-surface: rgba(255, 255, 255, 0.68);
-      --glass-surface-strong: rgba(255, 255, 255, 0.84);
-      --glass-sub-surface: rgba(255, 255, 255, 0.52);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-border-subtle: rgba(255, 255, 255, 0.55);
-      --glass-blur: blur(22px) saturate(185%);
+      /* Liquid Glass Design Tokens (Tối ưu GPU Android/iOS) */
+      --glass-surface: rgba(255, 255, 255, 0.78);
+      --glass-surface-strong: rgba(255, 255, 255, 0.88);
+      --glass-sub-surface: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-border-subtle: rgba(255, 255, 255, 0.65);
+      --glass-blur: blur(18px) saturate(175%);
       --glass-shadow:
-        0 10px 30px rgba(15, 23, 42, 0.06),
+        0 8px 24px rgba(15, 23, 42, 0.05),
         0 2px 6px rgba(15, 23, 42, 0.03),
         inset 0 1px 1px rgba(255, 255, 255, 0.92);
       --glass-shadow-float:
-        0 16px 40px rgba(15, 23, 42, 0.16),
-        0 4px 12px rgba(15, 23, 42, 0.08),
+        0 14px 34px rgba(15, 23, 42, 0.14),
+        0 4px 10px rgba(15, 23, 42, 0.07),
         inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
 
       --radius-2xl: 26px;
@@ -110,13 +110,14 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.24) 0%, transparent 46%),
-        radial-gradient(circle at 75% 62%, rgba(167, 243, 208, 0.30) 0%, transparent 48%),
-        radial-gradient(circle at 18% 82%, rgba(196, 181, 253, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.26) 0%, transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 75% 62%, rgba(167, 243, 208, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(196, 181, 253, 0.20) 0%, transparent 46%),
         linear-gradient(180deg, #edf6f7 0%, #e4eef2 50%, #ebf2f6 100%);
     }
 
+    /* Khóa bôi đen/copy trên toàn bộ icon, nút bấm & nhãn tĩnh để chuẩn Native App */
     #nomoney-app {
       position: relative;
       z-index: 1;
@@ -126,6 +127,24 @@
       min-height: 100dvh;
       overflow-x: clip;
       padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px));
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Chỉ cho phép chọn & sao chép chữ/số dữ liệu người dùng nhập, số tiền, mã máy */
+    input, textarea, select,
+    .selectable-text,
+    .tx-note,
+    .wallet-name,
+    .wallet-bal,
+    .hero-balance,
+    .hero-stat-val,
+    .owner-name,
+    .owner-motto {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
     }
 
     #viewport-fixed-probe {
@@ -152,11 +171,11 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(15, 118, 110, 0.78);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      background: rgba(15, 118, 110, 0.84);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
       color: var(--white);
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 11px;
     }
@@ -258,7 +277,7 @@
       font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease;
     }
 
     .header-undo-btn:active {
@@ -279,7 +298,7 @@
       font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease;
     }
 
     .header-redo-btn:active {
@@ -311,18 +330,16 @@
 
     .tab-panel.active {
       display: block;
-      animation: glassFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: glassFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes glassFadeIn {
-      from { opacity: 0.65; transform: translateY(6px); }
+      from { opacity: 0.72; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border-radius: var(--radius-xl);
       padding: 15px;
       margin-bottom: 12px;
@@ -357,7 +374,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+      transition: transform 0.1s ease;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
@@ -390,13 +407,13 @@
     }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.82);
       color: var(--slate-800);
-      border-color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.92);
     }
 
     .btn-danger-soft {
-      background: rgba(255, 241, 242, 0.85);
+      background: rgba(255, 241, 242, 0.9);
       color: var(--rose-600);
       border-color: rgba(255, 228, 230, 0.95);
     }
@@ -427,8 +444,6 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border-radius: var(--radius-xl);
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -447,7 +462,7 @@
       width: 38px;
       height: 38px;
       border-radius: 13px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(204, 251, 241, 0.72));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(204, 251, 241, 0.78));
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 3px 10px rgba(15, 118, 110, 0.12);
       display: flex;
@@ -477,20 +492,17 @@
     .hero-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(17, 94, 89, 0.92) 0%, rgba(13, 148, 136, 0.88) 55%, rgba(20, 184, 166, 0.92) 100%);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      background: linear-gradient(135deg, rgba(17, 94, 89, 0.95) 0%, rgba(13, 148, 136, 0.92) 55%, rgba(20, 184, 166, 0.95) 100%);
       color: var(--white);
       border-radius: var(--radius-2xl);
       padding: 18px 16px 16px;
       margin-bottom: 14px;
       border: 1px solid rgba(255, 255, 255, 0.42);
       box-shadow:
-        0 14px 32px rgba(15, 118, 110, 0.26),
+        0 14px 32px rgba(15, 118, 110, 0.24),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
     }
 
-    /* Ánh sáng phản chiếu kiểu thủy tinh lỏng trên thẻ Hero */
     .hero-card::before {
       content: "";
       position: absolute;
@@ -498,7 +510,7 @@
       left: -20%;
       width: 140%;
       height: 85%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
       pointer-events: none;
     }
 
@@ -516,8 +528,6 @@
 
     .hero-eye-btn {
       background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: var(--white);
       border-radius: 999px;
@@ -543,8 +553,6 @@
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 999px;
       padding: 5px 12px;
@@ -565,15 +573,13 @@
 
     .hero-stat-box {
       background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.30);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       border-radius: 16px;
       padding: 10px 12px;
       cursor: pointer;
       min-width: 0;
-      transition: transform 0.14s ease, background 0.15s ease;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
 
     .hero-stat-box:active {
@@ -609,8 +615,6 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 11px 13px;
@@ -628,7 +632,7 @@
       width: 42px;
       height: 42px;
       border-radius: 14px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(240, 253, 250, 0.72));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 250, 0.78));
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
       display: flex;
@@ -656,9 +660,30 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(204, 251, 241, 0.8);
+      background: rgba(204, 251, 241, 0.85);
       color: var(--teal-800);
       border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .wallet-today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .wallet-today-badge.up {
+      background: rgba(209, 250, 229, 0.9);
+      color: #065f46;
+    }
+
+    .wallet-today-badge.down {
+      background: rgba(255, 228, 230, 0.9);
+      color: #9f1239;
     }
 
     .wallet-bal {
@@ -679,8 +704,8 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.82);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       display: inline-flex;
       align-items: center;
@@ -690,7 +715,7 @@
     }
 
     .icon-action-btn.del {
-      background: rgba(255, 241, 242, 0.85);
+      background: rgba(255, 241, 242, 0.88);
       border-color: rgba(255, 228, 230, 0.95);
     }
 
@@ -714,16 +739,16 @@
       border: 1px solid var(--glass-border-subtle);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.75);
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
 
     .tx-item:active {
       transform: scale(0.985);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .tx-item.is-hidden-tx {
-      opacity: 0.72;
+      opacity: 0.74;
       border-style: dashed;
     }
 
@@ -739,7 +764,7 @@
       width: 38px;
       height: 38px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       display: flex;
@@ -800,7 +825,6 @@
     .tx-amount.transfer { color: var(--blue-600); }
     .tx-amount.memory { color: var(--purple-600); }
 
-    /* Locket-style rounded square thumbnail in ledger */
     .tx-locket-thumb {
       width: 68px;
       height: 68px;
@@ -820,7 +844,7 @@
 
     .tx-mini-btn {
       border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 8px;
       padding: 2px 6px;
       font-size: 11px;
@@ -852,8 +876,8 @@
     .cal-cell {
       min-height: 46px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.62);
       padding: 3px 2px;
       text-align: center;
       cursor: pointer;
@@ -871,7 +895,7 @@
 
     .cal-cell.today {
       border-color: var(--teal-600);
-      background: rgba(240, 253, 250, 0.85);
+      background: rgba(240, 253, 250, 0.9);
     }
 
     .cal-cell.selected {
@@ -906,8 +930,8 @@
     .filter-pill {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--slate-700);
       font-size: 12px;
       font-weight: 800;
@@ -984,7 +1008,7 @@
       height: 32px;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--slate-900);
       font-size: 16px;
       font-weight: 900;
@@ -1006,7 +1030,7 @@
       font-size: 13.5px;
       font-weight: 800;
       color: var(--slate-900);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       padding: 0 2px;
     }
 
@@ -1058,7 +1082,7 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.1s ease;
     }
 
     .thumb-pill-btn:active {
@@ -1066,9 +1090,9 @@
     }
 
     .thumb-pill-btn.manual {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
       color: var(--teal-900);
       box-shadow: var(--glass-shadow-float);
@@ -1076,8 +1100,8 @@
 
     .thumb-pill-btn.camera {
       background: linear-gradient(135deg, rgba(17, 94, 89, 0.94) 0%, rgba(13, 148, 136, 0.92) 100%);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       color: var(--white);
       box-shadow: 0 10px 26px rgba(15, 118, 110, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.5);
@@ -1099,10 +1123,10 @@
       height: 60px;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.74);
-      backdrop-filter: blur(26px) saturate(200%);
-      -webkit-backdrop-filter: blur(26px) saturate(200%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       box-shadow: var(--glass-shadow-float);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1123,7 +1147,7 @@
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
     }
 
     .nav-btn .nav-icon {
@@ -1133,7 +1157,7 @@
 
     .nav-btn.active {
       color: var(--teal-900);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-color: rgba(255, 255, 255, 1);
       box-shadow: 0 3px 10px rgba(15, 118, 110, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
@@ -1145,9 +1169,9 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.44);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(2, 6, 23, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1163,18 +1187,18 @@
       max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
       border-radius: 28px;
       padding: 16px;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.25), inset 0 1px 1px rgba(255, 255, 255, 1);
-      animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sheetSlideUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes sheetSlideUp {
-      from { transform: translateY(24px); opacity: 0.65; }
+      from { transform: translateY(18px); opacity: 0.72; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -1225,18 +1249,19 @@
       width: 100%;
       min-width: 0;
       height: 42px;
-      border: 1.5px solid rgba(203, 213, 225, 0.78);
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
       border-radius: 13px;
       padding: 9px 11px;
       font-size: 14px;
       color: var(--slate-900);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.94);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .form-textarea {
       height: auto;
+      line-height: 1.45;
     }
 
     .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -1377,10 +1402,10 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(14px) saturate(160%);
       -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       color: var(--white);
       font-size: 11.5px;
       font-weight: 800;
@@ -1388,10 +1413,9 @@
     }
 
     .locket-glass-chip.ai {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(79, 70, 229, 0.85));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.88), rgba(79, 70, 229, 0.88));
     }
 
-    /* Viên thuốc nhập lời nhắn Locket nằm ngay đáy khung ảnh vuông */
     .locket-caption-overlay {
       position: absolute;
       left: 12px;
@@ -1421,7 +1445,6 @@
       font-weight: 600;
     }
 
-    /* Thanh nút chụp Locket: Thư viện - Nút Chụp Vòng Tròn - Đổi Cam */
     .locket-controls-row {
       width: 100%;
       max-width: 280px;
@@ -1436,7 +1459,7 @@
       height: 44px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
       display: inline-flex;
       align-items: center;
@@ -1457,7 +1480,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.1s ease;
     }
 
     .locket-shutter-ring:active {
@@ -1471,59 +1494,70 @@
       background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
     }
 
-    /* SINGLE NON-STACKING TOAST WITH INLINE UNDO & REDO */
+    /* =====================================================================
+       10. TOAST LIQUID GLASS Ở PHÍA DƯỚI & XUYÊN THẤU CẢM ỨNG (KHÔNG CHE NÚT)
+       ===================================================================== */
     .toast-banner {
       position: fixed;
-      top: calc(12px + env(safe-area-inset-top, 0px));
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 90;
-      width: calc(100% - 24px);
-      max-width: 460px;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(20px) saturate(185%);
-      -webkit-backdrop-filter: blur(20px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      transform: translateX(-50%) translateY(14px);
+      z-index: 95;
+      width: auto;
+      min-width: 220px;
+      max-width: calc(100% - 28px);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(22px) saturate(195%);
+      -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       color: var(--white);
-      padding: 10px 14px;
-      border-radius: 18px;
-      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 800;
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none !important;
+      transition: opacity 0.18s ease, transform 0.18s ease, bottom 0.18s ease;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    .toast-banner.has-dock {
+      bottom: calc(134px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
     }
 
     .toast-banner.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
+      pointer-events: none !important;
     }
 
     #toast-msg-text {
       flex: 1;
       min-width: 0;
-      text-align: left;
-      line-height: 1.35;
+      text-align: center;
+      line-height: 1.3;
       word-break: break-word;
+      pointer-events: none;
     }
 
     .toast-undo-btn {
-      border: 1px solid rgba(254, 243, 199, 0.9);
-      background: #fef3c7;
+      pointer-events: auto;
+      border: 1px solid rgba(254, 243, 199, 0.92);
+      background: rgba(254, 243, 199, 0.92);
       color: #92400e;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 900;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
+      text-shadow: none;
     }
 
     .toast-undo-btn:active {
@@ -1531,16 +1565,18 @@
     }
 
     .toast-redo-btn {
+      pointer-events: auto;
       border: 1px solid rgba(186, 230, 253, 0.95);
-      background: #e0f2fe;
+      background: rgba(224, 242, 254, 0.92);
       color: #075985;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 900;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
+      text-shadow: none;
     }
 
     .toast-redo-btn:active {
@@ -1580,7 +1616,7 @@
           <div class="brand-group">
             <span class="brand-icon" aria-hidden="true">👛</span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.7</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.8</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Chạm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
@@ -1647,24 +1683,24 @@
             <button type="button" class="btn-link" onclick="switchTab('ledger')">Xem lịch &amp; sổ →</button>
           </div>
           <div id="recent-tx-list" class="tx-list"></div>
-      </div>
+        </div>
 
-      <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.85); border-color:rgba(153, 246, 228, 0.92);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-          <div style="min-width:0; flex:1;">
-            <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc chuyển từ máy khác sang?</div>
-            <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi yêu cầu kèm mã máy cũ để Admin chuyển ví sang, hoặc bấm <b>Nhận dữ liệu</b> sau khi Admin duyệt.</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận dữ liệu</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
+        <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.85); border-color:rgba(153, 246, 228, 0.92);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc chuyển từ máy khác sang?</div>
+              <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi yêu cầu kèm mã máy cũ để Admin chuyển ví sang, hoặc bấm <b>Nhận dữ liệu</b> sau khi Admin duyệt.</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận dữ liệu</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =================================================================
-         TAB 2: SỔ & LỊCH
+      <!-- =================================================================
+           TAB 2: SỔ & LỊCH
            ================================================================= -->
       <section id="tab-ledger" class="tab-panel">
         <div class="card">
@@ -1701,7 +1737,7 @@
             <button type="button" id="fpill-hidden" class="filter-pill" onclick="setLedgerFilter('hidden')">👁️ Đã ẩn</button>
           </div>
           <div class="form-group" style="margin-bottom:10px;">
-            <input type="text" id="ledger-search-input" class="form-input" placeholder="🔍 Tìm ghi chú, danh mục, số tiền..." oninput="renderLedger()" />
+            <input type="text" id="ledger-search-input" class="form-input" autocomplete="off" placeholder="🔍 Tìm ghi chú, danh mục, số tiền..." oninput="renderLedger()" />
           </div>
           <div id="ledger-tx-list" class="tx-list"></div>
         </div>
@@ -1729,7 +1765,7 @@
 
           <div id="counter-compare-box" style="background:rgba(4,47,46,0.34); border:1px solid rgba(255,255,255,0.26); border-radius:14px; padding:9px 11px; margin-bottom:10px; font-size:12px; line-height:1.5;">
             <div id="counter-wallet-diff-line">Ví mặc định hiện tại: <b>0 đ</b></div>
-            <div id="counter-yesterday-diff-line" style="color:#a7f3d0; font-weight:700; margin-top:2px;">So với hôm qua: <b>0 đ</b></div>
+            <div id="counter-yesterday-diff-line" style="color:#a7f3d0; font-weight:800; margin-top:3px;">📊 So với hôm qua: <b>0 đ</b></div>
           </div>
 
           <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:#ecfdf5; margin-bottom:10px; cursor:pointer;">
@@ -1763,7 +1799,7 @@
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
             <div>
-              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.7 Safe-Sync</span></div>
+              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.8 Safe-Sync</span></div>
               <div style="font-size:11.5px; color:var(--slate-600);">Xóa cache trình duyệt &amp; tải bản mới (giữ nguyên dữ liệu)</div>
             </div>
             <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -1791,33 +1827,25 @@
           </div>
 
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
-              <div>
-                <div style="font-size:13px; font-weight:800;">📜 Lịch sử thao tác &amp; Đối chiếu</div>
-                <div style="font-size:11.5px; color:var(--slate-600);">Xem chi tiết Trước → Sau mọi lần thêm, sửa, xóa</div>
+            <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                <div style="font-size:13px; font-weight:800;">🛡️ Mã máy &amp; Đồng bộ từ Admin</div>
+                <span id="user-device-id-badge" class="selectable-text" onclick="copyDeviceUidToClipboard()" title="Chạm để sao chép mã máy" style="cursor:pointer; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100);">ID: ...</span>
               </div>
-              <button type="button" class="btn btn-sm btn-soft" style="flex-shrink:0;" onclick="openAuditModal()">Mở sổ</button>
+              <div id="cloud-sync-status-text" style="font-size:11.5px; color:var(--slate-600); margin-bottom:8px;">
+                Dữ liệu được sao lưu tự động. Nếu lỡ xóa app hoặc đổi máy, gửi yêu cầu kèm mã máy để Admin hỗ trợ đồng bộ lại.
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã máy</button>
+                <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận đồng bộ</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu Admin đồng bộ</button>
+              </div>
+              <div id="shadow-vault-box" style="margin-top:9px; padding:9px 10px; border-radius:12px; background:rgba(240, 253, 250, 0.85); border:1px solid rgba(153, 246, 228, 0.9); font-size:11.5px; color:var(--slate-700);">
+                🛡️ Két sắt chống mất dữ liệu cục bộ đang bật.
+              </div>
             </div>
 
             <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
-              <div style="font-size:13px; font-weight:800;">🛡️ Mã máy &amp; Đồng bộ từ Admin</div>
-              <span id="user-device-id-badge" onclick="copyDeviceUidToClipboard()" title="Chạm để sao chép mã máy" style="cursor:pointer; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100);">ID: ...</span>
-            </div>
-            <div id="cloud-sync-status-text" style="font-size:11.5px; color:var(--slate-600); margin-bottom:8px;">
-              Dữ liệu được sao lưu tự động. Nếu lỡ xóa app hoặc đổi máy, gửi yêu cầu kèm mã máy để Admin hỗ trợ đồng bộ lại.
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã máy</button>
-              <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận đồng bộ</button>
-              <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu Admin đồng bộ</button>
-            </div>
-            <div id="shadow-vault-box" style="margin-top:9px; padding:9px 10px; border-radius:12px; background:rgba(240, 253, 250, 0.85); border:1px solid rgba(153, 246, 228, 0.9); font-size:11.5px; color:var(--slate-700);">
-              🛡️ Két sắt chống mất dữ liệu cục bộ đang bật.
-            </div>
-          </div>
-
-          <div style="padding-bottom:10px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
               <div style="font-size:13px; font-weight:800; margin-bottom:6px;">💾 Sao lưu &amp; Khôi phục bằng tệp</div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJSON()">⬇️ Xuất tệp (.json)</button>
@@ -1870,10 +1898,10 @@
       </div>
     </nav>
 
-    <!-- SINGLE TOAST BANNER -->
-    <div id="toast-banner" class="toast-banner">
+    <!-- SINGLE LIQUID GLASS TOAST BANNER (BOTTOM, NON-BLOCKING) -->
+    <div id="toast-banner" class="toast-banner has-dock">
       <span id="toast-msg-text"></span>
-      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0; pointer-events:none;">
         <button type="button" id="toast-undo-btn" class="toast-undo-btn" style="display:none;" onclick="undoLastAction()">↩️ Hoàn tác</button>
         <button type="button" id="toast-redo-btn" class="toast-redo-btn" style="display:none;" onclick="redoLastAction()">↪️ Tiếp</button>
       </div>
@@ -1909,7 +1937,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Ghi chú</label>
-          <input type="text" id="m-tx-note" class="form-input" placeholder="Ăn trưa, đổ xăng, lương..." />
+          <input type="text" id="m-tx-note" class="form-input" autocomplete="off" placeholder="Ăn trưa, đổ xăng, lương..." />
         </div>
         <div class="form-row-2">
           <div class="form-group">
@@ -1947,7 +1975,6 @@
             <div class="locket-top-pills">
               <button type="button" id="locket-ai-btn" class="locket-glass-chip ai" style="display:none;" onclick="runAiReadReceipt()">✨ AI đọc hóa đơn</button>
               <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
-                <button type="button" id="locket-save-photo-btn" class="locket-glass-chip" style="display:none;" onclick="saveCurrentLocketPhoto()">⬇️ Lưu ảnh</button>
                 <button type="button" id="locket-retake-btn" class="locket-glass-chip" style="display:none;" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
               </div>
             </div>
@@ -1967,17 +1994,22 @@
 
             <!-- Locket Floating Caption Pill overlaid on bottom of photo -->
             <div class="locket-caption-overlay">
-              <input type="text" id="c-tx-note" class="locket-caption-input" placeholder="Thêm lời nhắn / tên hóa đơn..." />
+              <input type="text" id="c-tx-note" class="locket-caption-input" autocomplete="off" placeholder="Thêm lời nhắn / tên hóa đơn..." />
             </div>
           </div>
 
-          <!-- Locket Shutter Row -->
+          <!-- Locket Shutter Row + Nút Lưu ảnh nổi bật khi có ảnh -->
           <div class="locket-controls-row">
             <button type="button" class="locket-side-btn" title="Chọn từ thư viện" onclick="document.getElementById('cam-gallery-input').click()">🖼️</button>
             <button type="button" class="locket-shutter-ring" title="Chụp ảnh Locket" onclick="handleLocketShutter()">
               <div class="locket-shutter-core"></div>
             </button>
             <button type="button" class="locket-side-btn" title="Đổi camera trước/sau" onclick="flipLocketCamera()">🔄</button>
+          </div>
+
+          <div id="locket-photo-action-bar" style="display:none; width:100%; max-width:310px; margin-top:10px; gap:8px; justify-content:center;">
+            <button type="button" id="locket-save-photo-btn" class="btn btn-sm btn-soft" style="flex:1; border-color:var(--teal-500); color:var(--teal-900);" onclick="saveCurrentLocketPhoto()">⬇️ Lưu ảnh về máy</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
           </div>
 
           <input type="file" id="cam-capture-input" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(event)" />
@@ -2025,7 +2057,7 @@
         <div id="edit-tx-photo-wrap" style="display:none; text-align:center; margin-bottom:12px;">
           <img id="edit-tx-photo-img" src="" alt="Ảnh giao dịch" style="width:100%; max-width:260px; aspect-ratio:1/1; object-fit:cover; border-radius:26px; border:2px solid #fff; box-shadow:0 8px 24px rgba(15,23,42,0.16);" />
           <div style="margin-top:8px;">
-            <button type="button" class="btn btn-sm btn-soft" onclick="downloadEditingTxPhoto()">⬇️ Lưu ảnh về máy</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="downloadEditingTxPhoto()">⬇️ Lưu ảnh về máy</button>
           </div>
         </div>
         <div class="form-row-2">
@@ -2102,9 +2134,20 @@
           </div>
           <div class="form-group">
             <label class="form-label">Số dư hiện tại (VNĐ)</label>
-            <input type="number" id="w-balance-input" class="form-input" inputmode="numeric" placeholder="0" />
+            <input type="number" id="w-balance-input" class="form-input" inputmode="numeric" placeholder="0" oninput="updateWalletDiffPreview()" />
           </div>
         </div>
+
+        <!-- Khung hiển thị trực tiếp chênh lệch thêm/bớt hôm nay khi sửa số dư ví -->
+        <div id="w-diff-preview-box" style="display:none; padding:10px 12px; border-radius:14px; margin-bottom:10px; font-size:12.5px; line-height:1.45;">
+          <div id="w-diff-preview-main" style="font-weight:900;"></div>
+          <div id="w-diff-preview-sub" style="font-size:11.5px; opacity:0.88; margin-top:2px;"></div>
+          <label style="display:flex; align-items:center; gap:7px; font-size:12px; margin-top:7px; cursor:pointer;">
+            <input type="checkbox" id="w-include-stats-check" checked />
+            <span>Ghi nhận khoản chênh lệch này vào Thu/Chi hôm nay</span>
+          </label>
+        </div>
+
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-wallet')">Hủy</button>
           <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveWalletModal()">💾 Lưu ví</button>
@@ -2205,7 +2248,7 @@
       </div>
     </div>
 
-    <!-- 8. FEEDBACK MODAL -->
+    <!-- 8. FEEDBACK MODAL (TỐI ƯU BỘ GÕ TIẾNG VIỆT IME) -->
     <div id="modal-feedback" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-feedback')">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -2221,7 +2264,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Nội dung chi tiết gửi Admin</label>
-          <textarea id="fb-content-input" class="form-textarea" rows="3" placeholder="Mô tả lỗi hoặc tính năng bạn muốn đề xuất cho Admin..."></textarea>
+          <textarea id="fb-content-input" class="form-textarea" rows="4" lang="vi" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="false" placeholder="Mô tả lỗi hoặc tính năng bạn muốn đề xuất cho Admin..."></textarea>
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-feedback')">Đóng</button>
@@ -2257,7 +2300,7 @@
         <div style="padding:10px 12px; border-radius:14px; background:var(--teal-50); border:1px solid var(--teal-100); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <div>
             <div style="font-size:11px; font-weight:800; color:var(--teal-800); text-transform:uppercase;">Mã máy nhận dữ liệu</div>
-            <div id="req-sync-uid-display" style="font-size:16px; font-weight:900; color:var(--slate-900); letter-spacing:0.5px;">NM-XXXXXX</div>
+            <div id="req-sync-uid-display" class="selectable-text" style="font-size:16px; font-weight:900; color:var(--slate-900); letter-spacing:0.5px;">NM-XXXXXX</div>
           </div>
           <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã</button>
         </div>
@@ -2270,7 +2313,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Lời nhắn gửi Admin</label>
-          <textarea id="req-sync-note-input" class="form-textarea" rows="2" placeholder="Ví dụ: Chuyển dữ liệu từ bản APK sang Chrome giúp em..."></textarea>
+          <textarea id="req-sync-note-input" class="form-textarea" rows="2" lang="vi" autocomplete="off" spellcheck="false" placeholder="Ví dụ: Chuyển dữ liệu từ bản APK sang Chrome giúp em..."></textarea>
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-request-sync')">Đóng</button>
@@ -2304,7 +2347,7 @@
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v4.7';
+      const APP_VERSION = 'v4.8';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -2513,6 +2556,8 @@
           auditLogs: Array.isArray(raw.auditLogs) ? raw.auditLogs : [],
           cashCountHistory: Array.isArray(raw.cashCountHistory) ? raw.cashCountHistory : [],
           dailyClosingBalances: (raw.dailyClosingBalances && typeof raw.dailyClosingBalances === 'object') ? raw.dailyClosingBalances : {},
+          dailyOpeningBalances: (raw.dailyOpeningBalances && typeof raw.dailyOpeningBalances === 'object') ? raw.dailyOpeningBalances : {},
+          walletDailyDeltas: (raw.walletDailyDeltas && typeof raw.walletDailyDeltas === 'object') ? raw.walletDailyDeltas : {},
           hideBalances: Boolean(raw.hideBalances),
           geminiApiKey: String(raw.geminiApiKey || ''),
           lastCloudSyncAt: String(raw.lastCloudSyncAt || ''),
@@ -2580,6 +2625,8 @@
           auditLogs: [],
           cashCountHistory: [],
           dailyClosingBalances: {},
+          dailyOpeningBalances: {},
+          walletDailyDeltas: {},
           hideBalances: false,
           geminiApiKey: '',
           lastCloudSyncAt: '',
@@ -2593,7 +2640,6 @@
           if (rawStr) primaryParsed = parseRawStateObject(JSON.parse(rawStr), defaultState);
         } catch (e) {}
 
-        // Tự động cứu dữ liệu từ Két sắt dự phòng nếu bản chính bị trống/lỗi sau khi update
         if (!hasMeaningfulData(primaryParsed)) {
           const shadowKeys = [SHADOW_VAULT_KEY, SHADOW_VAULT_PREV_KEY];
           for (let i = 0; i < shadowKeys.length; i++) {
@@ -2685,7 +2731,7 @@
                   if (restored) {
                     state = restored;
                     saveState(true);
-                    renderAll();
+                    renderAll(true);
                     showToast('🛡️ Đã tự động khôi phục dữ liệu từ Két sắt dự phòng!');
                   }
                 }
@@ -2697,8 +2743,8 @@
 
       let state = loadState();
       let currentTab = 'overview';
+      let dirtyTabs = { overview: true, ledger: true, counter: true, tools: true };
       let currentQuoteIdx = 0;
-      let overviewStatMonthPrefix = getTodayISO().slice(0, 7);
       let calYear = new Date().getFullYear();
       let calMonth = new Date().getMonth();
       let selectedCalDate = '';
@@ -2712,6 +2758,17 @@
       let undoStack = [];
       let redoStack = [];
       let autoCloudSyncTimer = null;
+
+      // Ghi nhận mốc số dư đầu ngày hôm nay ngay lúc khởi động (nếu chưa có)
+      (function ensureTodayOpeningSnapshot() {
+        const today = getTodayISO();
+        if (!state.dailyOpeningBalances || typeof state.dailyOpeningBalances !== 'object') {
+          state.dailyOpeningBalances = {};
+        }
+        if (typeof state.dailyOpeningBalances[today] !== 'number') {
+          state.dailyOpeningBalances[today] = getTotalAssets();
+        }
+      })();
 
       try {
         const savedUndo = sessionStorage.getItem(UNDO_SESSION_KEY);
@@ -2734,7 +2791,8 @@
             if (!includePhotos) copy.photo = '';
             return copy;
           }),
-          activeCounts: Object.assign({}, activeCounts)
+          activeCounts: Object.assign({}, activeCounts),
+          walletDailyDeltas: JSON.parse(JSON.stringify(state.walletDailyDeltas || {}))
         };
       }
 
@@ -2751,7 +2809,8 @@
                 c.photo = '';
                 return c;
               }),
-              activeCounts: item.activeCounts
+              activeCounts: item.activeCounts,
+              walletDailyDeltas: item.walletDailyDeltas || {}
             };
           });
         };
@@ -2803,7 +2862,8 @@
           at: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr(),
           wallets: data.wallets,
           transactions: data.transactions,
-          activeCounts: data.activeCounts
+          activeCounts: data.activeCounts,
+          walletDailyDeltas: data.walletDailyDeltas
         };
         undoStack.push(snap);
         if (undoStack.length > 25) undoStack.shift();
@@ -2827,7 +2887,8 @@
           at: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr(),
           wallets: currentData.wallets,
           transactions: currentData.transactions,
-          activeCounts: currentData.activeCounts
+          activeCounts: currentData.activeCounts,
+          walletDailyDeltas: currentData.walletDailyDeltas
         });
         if (redoStack.length > 25) redoStack.shift();
         saveHistoryStacksToSession();
@@ -2835,10 +2896,11 @@
         state.wallets = JSON.parse(JSON.stringify(snap.wallets));
         state.transactions = JSON.parse(JSON.stringify(snap.transactions));
         activeCounts = Object.assign({}, snap.activeCounts || {});
+        if (snap.walletDailyDeltas) state.walletDailyDeltas = JSON.parse(JSON.stringify(snap.walletDailyDeltas));
 
         recordAuditLog('undo', 'HOÀN TÁC THAO TÁC', 'Đã quay lại trước bước: ' + snap.label, []);
         saveState();
-        renderAll();
+        renderAll(true);
         updateUndoButtonsUI();
         showToast('↩️ Đã hoàn tác: ' + snap.label, { allowRedo: true });
       };
@@ -2857,7 +2919,8 @@
           at: formatDateVN(getTodayISO()) + ' ' + getNowTimeStr(),
           wallets: currentData.wallets,
           transactions: currentData.transactions,
-          activeCounts: currentData.activeCounts
+          activeCounts: currentData.activeCounts,
+          walletDailyDeltas: currentData.walletDailyDeltas
         });
         if (undoStack.length > 25) undoStack.shift();
         saveHistoryStacksToSession();
@@ -2865,10 +2928,11 @@
         state.wallets = JSON.parse(JSON.stringify(snap.wallets));
         state.transactions = JSON.parse(JSON.stringify(snap.transactions));
         activeCounts = Object.assign({}, snap.activeCounts || {});
+        if (snap.walletDailyDeltas) state.walletDailyDeltas = JSON.parse(JSON.stringify(snap.walletDailyDeltas));
 
         recordAuditLog('redo', 'LÀM LẠI THAO TÁC', 'Đã tiến tới lại bước: ' + snap.label, []);
         saveState();
-        renderAll();
+        renderAll(true);
         updateUndoButtonsUI();
         showToast('↪️ Đã làm lại: ' + snap.label, { allowUndo: true });
       };
@@ -2897,23 +2961,29 @@
 
         recordAuditLog('undo', 'KHÔI PHỤC TỪ SỔ ĐỐI CHIẾU', 'Quay lại trước: ' + log.title + ' (' + log.at + ')', []);
         saveState();
-        renderAll();
+        renderAll(true);
         updateUndoButtonsUI();
         closeModal('modal-audit');
         showToast('↩️ Đã khôi phục về trước bước: ' + log.title, { allowRedo: true });
       };
 
+      let persistTimer = null;
       function saveState(skipAutoCloud) {
         if (!state.dailyClosingBalances || typeof state.dailyClosingBalances !== 'object') {
           state.dailyClosingBalances = {};
         }
         state.dailyClosingBalances[getTodayISO()] = getTotalAssets();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          showToast('Bộ nhớ đầy! Hãy xóa bớt ảnh cũ hoặc xuất file sao lưu.');
-        }
-        writeShadowVault(state);
+
+        clearTimeout(persistTimer);
+        persistTimer = setTimeout(function () {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            showToast('Bộ nhớ đầy! Hãy xóa bớt ảnh cũ hoặc xuất file sao lưu.');
+          }
+          writeShadowVault(state);
+        }, 0);
+
         if (!skipAutoCloud && hasMeaningfulData(state)) {
           scheduleAutoCloudBackup();
         }
@@ -2939,7 +3009,9 @@
         if (pastDates.length > 0) {
           return Number(map[pastDates[pastDates.length - 1]]) || 0;
         }
-        // Ước tính từ số dư hiện tại trừ đi biến động thu/chi hôm nay
+        if (state.dailyOpeningBalances && typeof state.dailyOpeningBalances[todayISO] === 'number') {
+          return Number(state.dailyOpeningBalances[todayISO]) || 0;
+        }
         let todayNet = 0;
         (state.transactions || []).forEach(function (t) {
           if (normalizeDateISO(t.date) === todayISO) {
@@ -2948,6 +3020,25 @@
           }
         });
         return getTotalAssets() - todayNet;
+      }
+
+      function recordWalletDailyDelta(walletId, deltaAmount) {
+        if (!deltaAmount) return;
+        const todayISO = getTodayISO();
+        if (!state.walletDailyDeltas || typeof state.walletDailyDeltas !== 'object') {
+          state.walletDailyDeltas = {};
+        }
+        if (!state.walletDailyDeltas[todayISO]) {
+          state.walletDailyDeltas[todayISO] = {};
+        }
+        const prev = Number(state.walletDailyDeltas[todayISO][walletId]) || 0;
+        state.walletDailyDeltas[todayISO][walletId] = prev + Number(deltaAmount);
+      }
+
+      function getWalletTodayDelta(walletId) {
+        const todayISO = getTodayISO();
+        const map = state.walletDailyDeltas && state.walletDailyDeltas[todayISO];
+        return map ? (Number(map[walletId]) || 0) : 0;
       }
 
       function getWalletById(id) {
@@ -2997,11 +3088,14 @@
         if (undoBtn) undoBtn.style.display = (allowUndo && undoStack.length > 0) ? 'inline-block' : 'none';
         if (redoBtn) redoBtn.style.display = (allowRedo && redoStack.length > 0) ? 'inline-block' : 'none';
 
+        const hasDock = (currentTab === 'overview' || currentTab === 'ledger');
+        banner.classList.toggle('has-dock', hasDock);
         banner.classList.add('show');
+
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           banner.classList.remove('show');
-        }, (allowUndo || allowRedo) ? 4500 : 2800);
+        }, (allowUndo || allowRedo) ? 3800 : 2400);
       }
 
       function openModal(id) {
@@ -3083,21 +3177,34 @@
         if (dockWrap) {
           dockWrap.style.display = (tabName === 'overview' || tabName === 'ledger') ? 'block' : 'none';
         }
+        const toastBanner = document.getElementById('toast-banner');
+        if (toastBanner) {
+          toastBanner.classList.toggle('has-dock', tabName === 'overview' || tabName === 'ledger');
+        }
         if (!fromPopState && prevTab !== tabName) {
           ensureBackGestureGuard();
           if (tabName !== 'overview') {
             pushAppHistoryState({ nomoneyType: 'tab', tab: tabName });
           }
         }
+        renderActiveTabIfDirty(tabName);
+      };
+
+      function renderActiveTabIfDirty(tabName) {
+        if (!dirtyTabs[tabName]) return;
+        dirtyTabs[tabName] = false;
         if (tabName === 'overview') renderOverview();
         else if (tabName === 'ledger') renderLedger();
         else if (tabName === 'counter') renderCashCounter();
-      };
+        else if (tabName === 'tools') {
+          updateCloudSyncStatusUI();
+          updateAiStatusUI();
+        }
+      }
 
       window.addEventListener('popstate', function () {
         historyGuardArmed = false;
 
-        // 1. Nếu đang mở bất kỳ hộp thoại nào (trừ hộp thoại xác nhận thoát), đóng hộp thoại trước
         const openModals = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop.open'));
         const nonExitModals = openModals.filter(function (m) { return m.id !== 'modal-exit-app'; });
         if (nonExitModals.length > 0) {
@@ -3109,14 +3216,12 @@
           return;
         }
 
-        // 2. Nếu đang ở tab khác (Sổ & Lịch, Đếm tiền, Tiện ích), quay về trang chủ Ví & Tổng trước
         if (currentTab !== 'overview') {
           switchTab('overview', true);
           ensureBackGestureGuard();
           return;
         }
 
-        // 3. Nếu đã ở trang chủ Ví & Tổng, hiện thông báo hỏi xác nhận thoát ứng dụng
         const exitModal = document.getElementById('modal-exit-app');
         if (exitModal && !exitModal.classList.contains('open')) {
           exitModal.classList.add('open');
@@ -3124,8 +3229,6 @@
         }
       });
 
-      document.addEventListener('touchstart', ensureBackGestureGuard, { passive: true });
-      document.addEventListener('click', ensureBackGestureGuard, { passive: true });
       ensureBackGestureGuard();
 
       window.forceReloadLatestVersion = async function () {
@@ -3157,6 +3260,7 @@
       window.toggleBalancePrivacy = function () {
         state.hideBalances = !state.hideBalances;
         saveState(true);
+        dirtyTabs.ledger = true;
         renderOverview();
       };
 
@@ -3166,6 +3270,7 @@
         calMonth = now.getMonth();
         selectedCalDate = '';
         ledgerFilter = typeFilter || 'visible';
+        dirtyTabs.ledger = true;
         switchTab('ledger');
       };
 
@@ -3176,6 +3281,7 @@
         if (tx.type === 'memory' || tx.photo) catIcon = '📸';
         else if (tx.type === 'transfer') catIcon = '⇄';
         else if (/kiểm kê|đếm tiền/i.test(tx.category || '')) catIcon = '🧮';
+        else if (/cập nhật số dư/i.test(tx.category || '')) catIcon = '📈';
         else if (tx.type === 'income') catIcon = '💰';
 
         let amountText = '';
@@ -3195,7 +3301,7 @@
           ? '<span style="padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:800;">👁️ Đã ẩn</span>'
           : '';
         const thumbHtml = tx.photo
-          ? '<img class="tx-locket-thumb" src="' + escapeHtml(tx.photo) + '" alt="Ảnh giao dịch" />'
+          ? '<img class="tx-locket-thumb" src="' + escapeHtml(tx.photo) + '" alt="Ảnh giao dịch" loading="lazy" />'
           : '';
 
         return '<div class="tx-item' + (tx.hideFromStats ? ' is-hidden-tx' : '') + '" onclick="openEditTxModal(\'' + escapeHtml(tx.id) + '\')">' +
@@ -3236,7 +3342,6 @@
           totalEl.textContent = state.hideBalances ? '•••••••• đ' : formatCurrency(total);
         }
 
-        // Cập nhật huy hiệu & câu nói hài hước theo mức số dư
         let tier = 'empty';
         let badgeText = 'VÍ RỖNG';
         if (total >= 10000000) { tier = 'rich'; badgeText = 'ĐẠI GIA'; }
@@ -3255,9 +3360,7 @@
         const heroMoodEl = document.getElementById('hero-mood-text');
         if (heroMoodEl) heroMoodEl.textContent = quote;
 
-        // Tính tổng Thu / Chi tháng hiện tại
         const curMonth = getTodayISO().slice(0, 7);
-        overviewStatMonthPrefix = curMonth;
         let monthIn = 0;
         let monthOut = 0;
         state.transactions.forEach(function (t) {
@@ -3272,12 +3375,18 @@
         if (inEl) inEl.textContent = state.hideBalances ? '+•••• đ' : ('+' + formatCurrency(monthIn));
         if (outEl) outEl.textContent = state.hideBalances ? '-•••• đ' : ('-' + formatCurrency(monthOut));
 
-        // Danh sách ví
         const wListEl = document.getElementById('wallet-list');
         if (wListEl) {
           wListEl.innerHTML = state.wallets.map(function (w) {
             const balText = state.hideBalances ? '•••••• đ' : formatCurrency(w.balance);
             const defaultTag = w.isDefault ? '<span class="wallet-default-tag">Mặc định</span>' : '';
+            const todayDelta = getWalletTodayDelta(w.id);
+            let todayBadgeHtml = '';
+            if (!state.hideBalances && todayDelta !== 0) {
+              const cls = todayDelta > 0 ? 'up' : 'down';
+              const prefix = todayDelta > 0 ? '📈 Hôm nay thêm: +' : '📉 Hôm nay giảm: -';
+              todayBadgeHtml = '<div><span class="wallet-today-badge ' + cls + '">' + prefix + formatCurrency(Math.abs(todayDelta)) + '</span></div>';
+            }
             const delBtn = w.isDefault
               ? ''
               : '<button type="button" class="icon-action-btn del" title="Xóa ví" onclick="deleteWallet(\'' + escapeHtml(w.id) + '\')">🗑️</button>';
@@ -3287,17 +3396,17 @@
                 '<div>' +
                   '<div class="wallet-name-row"><span class="wallet-name">' + escapeHtml(w.name) + '</span>' + defaultTag + '</div>' +
                   '<div class="wallet-bal tabular">' + balText + '</div>' +
+                  todayBadgeHtml +
                 '</div>' +
               '</div>' +
               '<div class="wallet-actions">' +
-                '<button type="button" class="icon-action-btn" title="Sửa ví" onclick="openWalletModal(\'' + escapeHtml(w.id) + '\')">✏️</button>' +
+                '<button type="button" class="icon-action-btn" title="Sửa số dư / ví" onclick="openWalletModal(\'' + escapeHtml(w.id) + '\')">✏️</button>' +
                 delBtn +
               '</div>' +
             '</div>';
           }).join('');
         }
 
-        // Giao dịch gần đây (chỉ hiển thị các giao dịch không bị ẩn)
         const recentEl = document.getElementById('recent-tx-list');
         if (recentEl) {
           const recent = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 6);
@@ -3342,10 +3451,9 @@
           sumEl.textContent = 'Thu: +' + formatCurrency(monthIn) + ' · Chi: -' + formatCurrency(monthOut);
         }
 
-        // Vẽ lưới lịch tháng (T2 -> CN)
         const gridEl = document.getElementById('cal-grid-days');
         if (gridEl) {
-          const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0 = CN
+          const firstDay = new Date(calYear, calMonth, 1).getDay();
           const offset = (firstDay === 0) ? 6 : (firstDay - 1);
           const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
           const todayIso = getTodayISO();
@@ -3373,7 +3481,6 @@
           gridEl.innerHTML = html;
         }
 
-        // Cập nhật trạng thái nút lọc
         ['visible', 'expense', 'income', 'memory', 'hidden'].forEach(function (f) {
           const pill = document.getElementById('fpill-' + f);
           if (pill) pill.classList.toggle('active', ledgerFilter === f);
@@ -3492,8 +3599,8 @@
                ' (' + (walletDiff > 0 ? '+' : '-') + formatCurrency(Math.abs(walletDiff)) + ')');
           const yDiff = Number(item.vsYesterdayDiff) || 0;
           const yText = yDiff > 0
-            ? ('📈 Hơn hôm qua: +' + formatCurrency(yDiff))
-            : (yDiff < 0 ? ('📉 Kém hôm qua: -' + formatCurrency(Math.abs(yDiff))) : '⚖️ Bằng hôm qua: 0 đ');
+            ? ('📈 Hôm nay hơn hôm qua: +' + formatCurrency(yDiff))
+            : (yDiff < 0 ? ('📉 Hôm nay kém hôm qua: -' + formatCurrency(Math.abs(yDiff))) : '⚖️ Bằng hôm qua: 0 đ');
           const yColor = yDiff > 0 ? 'var(--emerald-600)' : (yDiff < 0 ? 'var(--rose-600)' : 'var(--slate-600)');
 
           return '<div class="tx-item" style="cursor:default;">' +
@@ -3552,7 +3659,7 @@
         const currentWalletBal = cashWallet ? (Number(cashWallet.balance) || 0) : 0;
         const syncDiff = total - currentWalletBal;
         const yestAssets = getYesterdayClosingAssets();
-        const projectedTotalAssets = (getTotalAssets() - currentWalletBal) + total;
+        const projectedTotalAssets = total > 0 ? ((getTotalAssets() - currentWalletBal) + total) : getTotalAssets();
         const vsYesterday = projectedTotalAssets - yestAssets;
 
         const wDiffEl = document.getElementById('counter-wallet-diff-line');
@@ -3618,10 +3725,9 @@
         );
         recordAuditLog('counter', 'LƯU LỊCH SỬ ĐẾM TIỀN', formatCurrency(info.total) + ' (' + info.bills + ' tờ)', [], snapBefore);
 
-        // Tự động trả bàn đếm về 0 sau khi lưu
         activeCounts = {};
         saveState();
-        renderAll();
+        renderAll(true);
         showToast('💾 Đã lưu vào lịch sử đếm tiền & đặt máy đếm về 0!', true);
       };
 
@@ -3638,7 +3744,7 @@
             recordCashCountHistory('✅ Khớp số dư ví', total, info.bills, info.breakdown, cashWallet.name, cashWallet.balance, total, vsY);
             activeCounts = {};
             saveState();
-            renderAll();
+            renderAll(true);
           }
           showToast('Số dư ví đã khớp chính xác & đặt máy đếm về 0!');
           return;
@@ -3647,10 +3753,12 @@
         const snapBefore = pushUndoSnapshot('Khớp số dư ví ' + cashWallet.name);
         const oldBal = cashWallet.balance;
         cashWallet.balance = total;
+        recordWalletDailyDelta(cashWallet.id, diff);
+
         const vsYesterday = getTotalAssets() - yestAssets;
         const vsYText = vsYesterday > 0
-          ? ('Hơn hôm qua +' + formatCurrency(vsYesterday))
-          : (vsYesterday < 0 ? ('Kém hôm qua -' + formatCurrency(Math.abs(vsYesterday))) : 'Bằng hôm qua');
+          ? ('Hôm nay hơn hôm qua +' + formatCurrency(vsYesterday))
+          : (vsYesterday < 0 ? ('Hôm nay kém hôm qua -' + formatCurrency(Math.abs(vsYesterday))) : 'Bằng hôm qua');
 
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
@@ -3679,10 +3787,9 @@
           'Chênh lệch lần này: ' + (diff > 0 ? '+' : '-') + formatCurrency(Math.abs(diff)) + ' · ' + vsYText
         ], snapBefore);
 
-        // Tự động trả bàn đếm về 0 sau khi khớp ví
         activeCounts = {};
         saveState();
-        renderAll();
+        renderAll(true);
         showToast('✅ Đã khớp ví thành ' + formatCurrency(total) + ' (' + vsYText + ')!', true);
       }
 
@@ -3705,6 +3812,7 @@
           const oldBal = cashWallet.balance;
           const yestAssets = getYesterdayClosingAssets();
           cashWallet.balance += total;
+          recordWalletDailyDelta(cashWallet.id, total);
           const vsYesterday = getTotalAssets() - yestAssets;
 
           state.transactions.unshift({
@@ -3734,10 +3842,9 @@
             'Số dư ví: ' + formatCurrency(oldBal) + ' → ' + formatCurrency(cashWallet.balance)
           ], snapBefore);
 
-          // Tự động trả bàn đếm về 0 sau khi cộng vào ví
           activeCounts = {};
           saveState();
-          renderAll();
+          renderAll(true);
           showToast('📥 Đã cộng ' + formatCurrency(total) + ' vào ví & đặt máy đếm về 0!', true);
         } else {
           if (total === 0 && cashWallet.balance > 0) {
@@ -3754,7 +3861,7 @@
       };
 
       // =====================================================================
-      // 8. THÊM / SỬA / XÓA GIAO DỊCH & VÍ
+      // 8. THÊM / SỬA / XÓA GIAO DỊCH & VÍ (HIỂN THỊ TIỀN THÊM HÔM NAY KHI SỬA VÍ)
       // =====================================================================
       window.openManualTxModal = function () {
         setManualTxType('expense');
@@ -3811,7 +3918,7 @@
           'Ví ' + (w ? w.name : '') + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(w ? w.balance : 0)
         ], snapBefore);
         saveState();
-        renderAll();
+        renderAll(true);
         closeModal('modal-manual-tx');
         showToast('Đã lưu giao dịch!', true);
       };
@@ -3882,7 +3989,7 @@
         tx.hideFromStats = newHide;
 
         saveState();
-        renderAll();
+        renderAll(true);
         closeModal('modal-edit-tx');
         showToast('Đã cập nhật giao dịch!', true);
       };
@@ -3901,7 +4008,7 @@
         recordAuditLog('delete', 'XÓA GIAO DỊCH', tx.note + ' (' + formatCurrency(tx.amount) + ')', [], snapBefore);
         state.transactions.splice(idx, 1);
         saveState();
-        renderAll();
+        renderAll(true);
         closeModal('modal-edit-tx');
         showToast('Đã xóa giao dịch & hoàn tiền về ví!', true);
       };
@@ -3912,17 +4019,55 @@
         pushUndoSnapshot('Ẩn/Hiện giao dịch');
         tx.hideFromStats = !tx.hideFromStats;
         saveState();
-        renderAll();
+        renderAll(true);
         showToast(tx.hideFromStats ? 'Đã ẩn khỏi thống kê tháng.' : 'Đã hiện lại trên sổ chính.', true);
+      };
+
+      window.updateWalletDiffPreview = function () {
+        const id = document.getElementById('w-edit-id').value;
+        const box = document.getElementById('w-diff-preview-box');
+        const mainEl = document.getElementById('w-diff-preview-main');
+        const subEl = document.getElementById('w-diff-preview-sub');
+        if (!id || !box) {
+          if (box) box.style.display = 'none';
+          return;
+        }
+        const w = state.wallets.find(function (x) { return x.id === id; });
+        if (!w) {
+          box.style.display = 'none';
+          return;
+        }
+        const newBal = Number(document.getElementById('w-balance-input').value) || 0;
+        const diff = newBal - (Number(w.balance) || 0);
+        if (diff === 0) {
+          box.style.display = 'none';
+          return;
+        }
+        box.style.display = 'block';
+        if (diff > 0) {
+          box.style.background = 'rgba(209, 250, 229, 0.85)';
+          box.style.border = '1px solid rgba(16, 185, 129, 0.45)';
+          box.style.color = '#065f46';
+          mainEl.textContent = '📈 Hôm nay thêm được: +' + formatCurrency(diff);
+        } else {
+          box.style.background = 'rgba(255, 228, 230, 0.85)';
+          box.style.border = '1px solid rgba(244, 63, 94, 0.45)';
+          box.style.color = '#9f1239';
+          mainEl.textContent = '📉 Hôm nay giảm đi: -' + formatCurrency(Math.abs(diff));
+        }
+        subEl.textContent = 'Số dư ví: ' + formatCurrency(w.balance) + ' → ' + formatCurrency(newBal);
       };
 
       window.openWalletModal = function (walletId) {
         const w = walletId ? state.wallets.find(function (x) { return x.id === walletId; }) : null;
-        document.getElementById('wallet-modal-title').textContent = w ? '✏️ Chỉnh sửa ví' : '+ Thêm ví mới';
+        document.getElementById('wallet-modal-title').textContent = w ? '✏️ Chỉnh sửa số dư & ví' : '+ Thêm ví mới';
         document.getElementById('w-edit-id').value = w ? w.id : '';
         document.getElementById('w-name-input').value = w ? w.name : '';
         document.getElementById('w-icon-select').value = w ? w.icon : '🏦';
         document.getElementById('w-balance-input').value = w ? w.balance : '';
+        const incCheck = document.getElementById('w-include-stats-check');
+        if (incCheck) incCheck.checked = true;
+        updateWalletDiffPreview();
         openModal('modal-wallet');
       };
 
@@ -3932,17 +4077,39 @@
         if (!name) { showToast('Vui lòng nhập tên ví!'); return; }
         const icon = document.getElementById('w-icon-select').value;
         const balance = Number(document.getElementById('w-balance-input').value) || 0;
+        let toastText = 'Đã lưu thông tin ví!';
 
         if (id) {
           const w = state.wallets.find(function (x) { return x.id === id; });
           if (w) {
             const snapBefore = pushUndoSnapshot('Sửa ví ' + w.name);
-            const oldBal = w.balance;
+            const oldBal = Number(w.balance) || 0;
+            const diff = balance - oldBal;
             w.name = name;
             w.icon = icon;
             w.balance = balance;
-            if (oldBal !== balance) {
-              recordAuditLog('wallet', 'CẬP NHẬT SỐ DƯ VÍ', name + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(balance), [], snapBefore);
+
+            if (diff !== 0) {
+              recordWalletDailyDelta(w.id, diff);
+              const includeStats = Boolean(document.getElementById('w-include-stats-check') && document.getElementById('w-include-stats-check').checked);
+              const diffLabel = (diff > 0 ? '+' : '-') + formatCurrency(Math.abs(diff));
+
+              state.transactions.unshift({
+                id: 'tx_' + Date.now(),
+                type: diff > 0 ? 'income' : 'expense',
+                amount: Math.abs(diff),
+                walletId: w.id,
+                category: 'Cập nhật số dư ví',
+                note: (diff > 0 ? 'Thêm trong ngày (' : 'Giảm trong ngày (') + name + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(balance) + ')',
+                date: getTodayISO(),
+                time: getNowTimeStr(),
+                hideFromStats: !includeStats
+              });
+
+              recordAuditLog('wallet', 'CẬP NHẬT SỐ DƯ VÍ', name + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(balance) + ' (' + diffLabel + ')', [], snapBefore);
+              toastText = diff > 0
+                ? ('📈 ' + name + ': Hôm nay thêm được +' + formatCurrency(diff) + '!')
+                : ('📉 ' + name + ': Hôm nay giảm -' + formatCurrency(Math.abs(diff)) + '!');
             }
           }
         } else {
@@ -3957,9 +4124,9 @@
           recordAuditLog('wallet', 'THÊM VÍ MỚI', name + ' (' + formatCurrency(balance) + ')', [], snapBefore);
         }
         saveState();
-        renderAll();
+        renderAll(true);
         closeModal('modal-wallet');
-        showToast('Đã lưu thông tin ví!', true);
+        showToast(toastText, true);
       };
 
       window.deleteWallet = function (walletId) {
@@ -3970,7 +4137,7 @@
         state.wallets.splice(idx, 1);
         recordAuditLog('wallet', 'XÓA VÍ', removed.name + ' (' + formatCurrency(removed.balance) + ')', [], snapBefore);
         saveState();
-        renderAll();
+        renderAll(true);
         showToast('Đã xóa ví ' + removed.name, true);
       };
 
@@ -4014,7 +4181,7 @@
         });
         recordAuditLog('transfer', 'CHUYỂN VÍ', formatCurrency(amount) + ': ' + wFrom.name + ' → ' + wTo.name, [], snapBefore);
         saveState();
-        renderAll();
+        renderAll(true);
         closeModal('modal-transfer');
         showToast('Đã chuyển ' + formatCurrency(amount) + '!', true);
       };
@@ -4035,7 +4202,7 @@
       };
 
       // =====================================================================
-      // 9. LOCKET CAMERA VIEWFINDER & AI ĐỌC HÓA ĐƠN
+      // 9. LOCKET CAMERA VIEWFINDER, LƯU ẢNH VỀ MÁY & AI ĐỌC HÓA ĐƠN
       // =====================================================================
       function stopLocketStream() {
         if (locketStream) {
@@ -4087,8 +4254,8 @@
         const img = document.getElementById('cam-preview-img');
         const placeholder = document.getElementById('locket-placeholder');
         const aiBtn = document.getElementById('locket-ai-btn');
-        const savePhotoBtn = document.getElementById('locket-save-photo-btn');
         const retakeBtn = document.getElementById('locket-retake-btn');
+        const actionBar = document.getElementById('locket-photo-action-bar');
 
         if (img) {
           img.src = dataUrl;
@@ -4096,15 +4263,16 @@
         }
         if (placeholder) placeholder.style.display = 'none';
         if (aiBtn) aiBtn.style.display = 'inline-flex';
-        if (savePhotoBtn) savePhotoBtn.style.display = 'inline-flex';
         if (retakeBtn) retakeBtn.style.display = 'inline-flex';
+        if (actionBar) actionBar.style.display = 'flex';
       }
 
-      function downloadImageDataUrl(dataUrl, filename) {
+      async function downloadImageDataUrl(dataUrl, filename) {
         if (!dataUrl) {
           showToast('Chưa có ảnh để tải về!');
           return;
         }
+        const safeName = filename || ('NoMoney_Locket_' + getTodayISO() + '.jpg');
         try {
           const parts = dataUrl.split(',');
           const mimeMatch = parts[0].match(/:(.*?);/);
@@ -4116,23 +4284,44 @@
             ia[i] = byteString.charCodeAt(i);
           }
           const blob = new Blob([ab], { type: mime });
+          const ua = navigator.userAgent || '';
+          const isWebView = /wv\)/i.test(ua) || /Version\/[\d.]+.*Chrome/i.test(ua);
+
+          // Nếu chạy trong Android APK WebView, ưu tiên Web Share File để lưu vào Thư viện ảnh dễ dàng
+          if (isWebView && navigator.share && navigator.canShare) {
+            const fileObj = new File([blob], safeName, { type: mime });
+            if (navigator.canShare({ files: [fileObj] })) {
+              await navigator.share({
+                files: [fileObj],
+                title: 'Lưu ảnh Locket NoMoney'
+              });
+              showToast('⬇️ Đã mở bảng lưu/chia sẻ ảnh!');
+              return;
+            }
+          }
+
           const blobUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = blobUrl;
-          a.download = filename || ('NoMoney_Locket_' + getTodayISO() + '.jpg');
+          a.download = safeName;
+          a.rel = 'noopener';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2500);
           showToast('⬇️ Đã lưu ảnh về máy!');
         } catch (e) {
-          const fallbackA = document.createElement('a');
-          fallbackA.href = dataUrl;
-          fallbackA.download = filename || ('NoMoney_Locket_' + getTodayISO() + '.jpg');
-          document.body.appendChild(fallbackA);
-          fallbackA.click();
-          document.body.removeChild(fallbackA);
-          showToast('⬇️ Đã lưu ảnh về máy!');
+          try {
+            const fallbackA = document.createElement('a');
+            fallbackA.href = dataUrl;
+            fallbackA.download = safeName;
+            document.body.appendChild(fallbackA);
+            fallbackA.click();
+            document.body.removeChild(fallbackA);
+            showToast('⬇️ Đã lưu ảnh về máy!');
+          } catch (err) {
+            showToast('Không thể tải ảnh trực tiếp trên thiết bị này.');
+          }
         }
       }
 
@@ -4159,8 +4348,9 @@
         setCamTxType('expense');
         document.getElementById('cam-preview-img').style.display = 'none';
         document.getElementById('locket-ai-btn').style.display = 'none';
-        document.getElementById('locket-save-photo-btn').style.display = 'none';
         document.getElementById('locket-retake-btn').style.display = 'none';
+        const actionBar = document.getElementById('locket-photo-action-bar');
+        if (actionBar) actionBar.style.display = 'none';
         document.getElementById('locket-placeholder').style.display = 'block';
         document.getElementById('c-tx-amount').value = '';
         document.getElementById('c-tx-note').value = '';
@@ -4216,8 +4406,9 @@
         camPhotoDataUrl = '';
         document.getElementById('cam-preview-img').style.display = 'none';
         document.getElementById('locket-ai-btn').style.display = 'none';
-        document.getElementById('locket-save-photo-btn').style.display = 'none';
         document.getElementById('locket-retake-btn').style.display = 'none';
+        const actionBar = document.getElementById('locket-photo-action-bar');
+        if (actionBar) actionBar.style.display = 'none';
         document.getElementById('locket-placeholder').style.display = 'block';
         startLocketCamera();
       };
@@ -4289,7 +4480,7 @@
 
         recordAuditLog('add', 'LƯU LOCKET / HÓA ĐƠN', note + (amount > 0 && finalType !== 'memory' ? ' (' + formatCurrency(amount) + ')' : ''), [], snapBefore);
         saveState();
-        renderAll();
+        renderAll(true);
         closeLocketModal();
         showToast('💛 Đã lưu khoảnh khắc Locket!', true);
       };
@@ -4370,7 +4561,7 @@
       };
 
       // =====================================================================
-      // 10. ĐỒNG BỘ GOOGLE SHEET (TẤT CẢ CỘT), KÉT SẮT & KHÔI PHỤC
+      // 10. ĐỒNG BỘ GOOGLE SHEET, KÉT SẮT & KHÔI PHỤC
       // =====================================================================
       function buildCompactRestorePayload(maxTxCount) {
         const limit = maxTxCount || 160;
@@ -4402,7 +4593,6 @@
         const tabLabel = TAB_LABELS[currentTab] || 'Ví & Tổng';
         const deviceInfo = getDeviceSummary();
 
-        // Gửi đầy đủ các tên trường phổ biến để Apps Script điền đủ Cột B, C, D, E, F
         const bodyData = {
           owner: ownerWithId,
           userName: ownerWithId,
@@ -4448,7 +4638,7 @@
           if (sig && sig !== state.lastCloudSyncHash) {
             syncDataToGoogleSheet(false);
           }
-        }, 2800);
+        }, 3200);
       }
 
       window.syncDataToGoogleSheet = async function (isManual, useBeacon, customTag) {
@@ -4461,12 +4651,10 @@
         try {
           const nowStr = formatDateVN(getTodayISO()) + ' ' + getNowTimeStr();
           let restoreCode = buildCompactRestorePayload(160);
-          // Đảm bảo tổng độ dài ô Google Sheet luôn < 45.000 ký tự để không bao giờ bị cắt xén
           if (restoreCode.length > 42000) {
             restoreCode = buildCompactRestorePayload(60);
           }
 
-          // Chỉ gửi đúng chuỗi NOMONEY_RESTORE::{...} vào cột Nội dung chi tiết cho gọn, không lặp thông tin cột bên cạnh
           const reportTag = customTag
             ? customTag
             : (isManual ? ('☁️ Sao lưu thủ công (' + APP_VERSION + ')') : ('🔄 Auto-Backup (' + APP_VERSION + ')'));
@@ -4595,7 +4783,7 @@
               if (cmdId) state.appliedRemoteCmdIds.push(cmdId);
               recordAuditLog('restore', 'KHÔI PHỤC TỪ ADMIN', 'Nhận dữ liệu từ xa (' + formatCurrency(getTotalAssets()) + ')', [], snapBefore);
               saveState(true);
-              renderAll();
+              renderAll(true);
               showToast('🔄 Đã khôi phục dữ liệu từ Admin!', true);
               setTimeout(function () {
                 syncDataToGoogleSheet(false, false, '✅ Đã nhận khôi phục (' + APP_VERSION + ')');
@@ -4645,7 +4833,7 @@
             state = restored;
             recordAuditLog('restore', 'NHẬP TỆP SAO LƯU JSON', 'Khôi phục từ tệp ' + file.name, [], snapBefore);
             saveState();
-            renderAll();
+            renderAll(true);
             showToast('✅ Đã nhập dữ liệu từ tệp thành công!', true);
           } catch (err) {
             showToast('Lỗi đọc tệp sao lưu JSON!');
@@ -4657,40 +4845,35 @@
 
       window.openAuditModal = function () {
         const listEl = document.getElementById('audit-log-list');
-        if (!listEl) return;
-        if (!state.auditLogs || state.auditLogs.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Chưa có lịch sử thao tác nào được ghi lại.</div>';
-        } else {
-          listEl.innerHTML = state.auditLogs.map(function (log) {
-            const detailsHtml = (log.details || []).map(function (d) {
-              return '<div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">• ' + escapeHtml(d) + '</div>';
-            }).join('');
-            const restoreBtn = log.snapshotBefore
-              ? '<button type="button" class="btn btn-sm btn-soft" style="margin-top:6px;" onclick="restoreFromAuditLog(\'' + log.id + '\')">↩️ Khôi phục về trước bước này</button>'
-              : '';
-            return '<div style="padding:10px; border-radius:14px; background:rgba(255,255,255,0.75); border:1px solid rgba(203,213,225,0.7);">' +
-              '<div style="display:flex; justify-content:space-between; gap:6px; font-size:11px; color:var(--slate-500);">' +
-                '<span style="font-weight:800; color:var(--teal-800);">' + escapeHtml(log.title) + '</span>' +
-                '<span>' + escapeHtml(log.at) + '</span>' +
-              '</div>' +
-              '<div style="font-size:13px; font-weight:800; color:var(--slate-900); margin-top:3px;">' + escapeHtml(log.summary) + '</div>' +
-              detailsHtml +
-              restoreBtn +
-            '</div>';
-          }).join('');
+        if (listEl) {
+          listEl.innerHTML = state.auditLogs.length
+            ? state.auditLogs.map(function (log) {
+                const detailHtml = (log.details || []).map(function (d) {
+                  return '<div style="font-size:11.5px;color:var(--slate-600);">• ' + escapeHtml(d) + '</div>';
+                }).join('');
+                const restoreBtnHtml = log.snapshotBefore
+                  ? '<button type="button" class="btn btn-sm btn-soft" style="margin-top:6px;padding:4px 9px;font-size:11px;color:#92400e;background:rgba(254,243,199,0.85);" onclick="restoreFromAuditLog(\'' + escapeHtml(log.id) + '\')">↩️ Khôi phục về trước bước này</button>'
+                  : '';
+                return '<div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.9);">' +
+                  '<div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--slate-500);">' +
+                    '<strong style="color:var(--teal-800);">' + escapeHtml(log.title) + '</strong>' +
+                    '<span>' + escapeHtml(log.at) + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:13px;font-weight:800;margin-top:2px;">' + escapeHtml(log.summary) + '</div>' +
+                  detailHtml +
+                  restoreBtnHtml +
+                '</div>';
+              }).join('')
+            : '<div class="empty-state">Chưa có lịch sử đối chiếu nào.</div>';
         }
         openModal('modal-audit');
       };
 
       window.exportAuditTxt = function () {
-        if (!state.auditLogs || state.auditLogs.length === 0) {
-          showToast('Chưa có dữ liệu đối chiếu để xuất.');
-          return;
-        }
         const lines = state.auditLogs.map(function (l) {
-          return '[' + l.at + '] ' + l.title + ' - ' + l.summary + (l.details && l.details.length ? (' | ' + l.details.join('; ')) : '');
-        }).join('\n');
-        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+          return '[' + l.at + '] ' + l.title + ': ' + l.summary + (l.details.length ? (' | ' + l.details.join('; ')) : '');
+        });
+        const blob = new Blob([lines.join('\n') || 'Chưa có dữ liệu đối chiếu'], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -4703,14 +4886,10 @@
       };
 
       window.sendAuditToSheet = async function () {
-        if (!state.auditLogs || state.auditLogs.length === 0) {
-          showToast('Chưa có lịch sử đối chiếu để gửi.');
-          return;
-        }
-        showToast('☁️ Đang gửi lịch sử đối chiếu lên Sheet...');
-        const summary = state.auditLogs.slice(0, 25).map(function (l) {
+        const summary = state.auditLogs.slice(0, 12).map(function (l) {
           return '[' + l.at + '] ' + l.title + ': ' + l.summary;
-        }).join('\n');
+        }).join('\n') || 'Chưa có biến động';
+        showToast('☁️ Đang gửi sổ đối chiếu lên Google Sheet...');
         try {
           await sendPayloadToGoogleSheet('📜 Sổ đối chiếu (' + APP_VERSION + ')', summary, false);
           showToast('✅ Đã gửi sổ đối chiếu lên Google Sheet!');
@@ -4720,25 +4899,30 @@
       };
 
       window.openFeedbackModal = function () {
-        const input = document.getElementById('fb-content-input');
-        if (input) input.value = '';
+        const inputEl = document.getElementById('fb-content-input');
+        if (inputEl) inputEl.value = '';
         openModal('modal-feedback');
+        setTimeout(function () {
+          try {
+            if (inputEl) inputEl.focus();
+          } catch (e) {}
+        }, 200);
       };
 
       window.submitFeedback = async function () {
-        const fbType = document.getElementById('fb-type-select').value;
-        const content = (document.getElementById('fb-content-input').value || '').trim();
+        const type = document.getElementById('fb-type-select').value;
+        const content = document.getElementById('fb-content-input').value.trim();
         if (!content) {
-          showToast('Vui lòng nhập nội dung trước khi gửi!');
+          showToast('Vui lòng nhập nội dung cần gửi Admin!');
           return;
         }
-        showToast('📤 Đang gửi thông báo lên trang Admin...');
+        showToast('📤 Đang gửi lên trang Admin...');
         try {
-          await sendPayloadToGoogleSheet(fbType, content, false);
+          await sendPayloadToGoogleSheet(type + ' (' + APP_VERSION + ')', content, false);
           closeModal('modal-feedback');
-          showToast('✅ Đã gửi thông báo thẳng lên trang Admin!');
+          showToast('✅ Đã gửi phản hồi thành công tới Admin!');
         } catch (e) {
-          showToast('Gửi thất bại, kiểm tra kết nối mạng nhé!');
+          showToast('Không thể gửi lúc này, hãy kiểm tra kết nối mạng.');
         }
       };
 
@@ -4747,106 +4931,93 @@
         const chip = document.getElementById('tools-ai-status-chip');
         if (chip) {
           chip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
-          chip.textContent = hasKey ? '✅ AI đã mở khóa' : '🔒 AI đang khóa';
+          chip.textContent = hasKey ? '✨ AI đã sẵn sàng' : '🔒 AI đang khóa';
         }
-        const keyInput = document.getElementById('gemini-api-key-input');
-        if (keyInput && hasKey && !keyInput.value) {
-          keyInput.value = state.geminiApiKey;
-        }
+        const inp = document.getElementById('gemini-api-key-input');
+        if (inp) inp.value = state.geminiApiKey || '';
       }
 
       window.saveGeminiApiKey = function () {
         const val = (document.getElementById('gemini-api-key-input').value || '').trim();
         state.geminiApiKey = val;
-        saveState(true);
+        saveState();
         updateAiStatusUI();
         showToast(val ? '✨ Đã lưu Gemini API Key!' : 'Đã xóa API Key.');
       };
 
       window.openAiGuideModal = function () {
-        const gInput = document.getElementById('guide-api-key-input');
-        if (gInput) gInput.value = state.geminiApiKey || '';
+        document.getElementById('guide-api-key-input').value = state.geminiApiKey || '';
         openModal('modal-ai-guide');
       };
 
       window.saveApiKeyFromGuide = function () {
-        const gInput = document.getElementById('guide-api-key-input');
-        const val = (gInput ? gInput.value : '').trim();
+        const val = (document.getElementById('guide-api-key-input').value || '').trim();
         state.geminiApiKey = val;
-        const mainInput = document.getElementById('gemini-api-key-input');
-        if (mainInput) mainInput.value = val;
-        saveState(true);
+        saveState();
         updateAiStatusUI();
         closeModal('modal-ai-guide');
-        showToast(val ? '✨ Đã mở khóa Gemini AI thành công!' : 'Vui lòng dán mã API Key hợp lệ.');
+        showToast(val ? '✨ Đã mở khóa Gemini AI!' : 'Vui lòng dán mã API Key hợp lệ.');
       };
 
-      function renderAll() {
-        renderOverview();
-        renderLedger();
-        renderCashCounter();
-        updateUndoButtonsUI();
-        updateCloudSyncStatusUI();
-        updateAiStatusUI();
-      }
-
+      // =====================================================================
+      // 12. CĂN CHỈNH THANH ĐIỀU HƯỚNG DƯỚI & KHỞI CHẠY ỨNG DỤNG
+      // =====================================================================
+      let lastBottomFix = -1;
       function syncViewportBottomPosition() {
-        try {
-          const probe = document.getElementById('viewport-fixed-probe');
-          if (!probe) return;
-          const fixedH = probe.getBoundingClientRect().height || 0;
-          const realH = Math.max(
-            window.innerHeight || 0,
-            document.documentElement.clientHeight || 0
-          );
-          const gap = realH - fixedH;
-          const fixPx = (gap > 4 && gap < 280) ? Math.round(gap) : 0;
-          document.documentElement.style.setProperty('--wv-bottom-fix', fixPx + 'px');
-        } catch (e) {}
+        const probe = document.getElementById('viewport-fixed-probe');
+        if (!probe) return;
+        const rect = probe.getBoundingClientRect();
+        const winH = window.innerHeight || document.documentElement.clientHeight || rect.height;
+        const overflowBottom = Math.max(0, Math.round(rect.bottom - winH));
+        if (overflowBottom !== lastBottomFix) {
+          lastBottomFix = overflowBottom;
+          document.documentElement.style.setProperty('--wv-bottom-fix', overflowBottom + 'px');
+        }
       }
 
-      syncViewportBottomPosition();
       window.addEventListener('resize', syncViewportBottomPosition, { passive: true });
-      window.addEventListener('orientationchange', function () {
-        setTimeout(syncViewportBottomPosition, 120);
-      }, { passive: true });
+      window.addEventListener('orientationchange', syncViewportBottomPosition, { passive: true });
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', syncViewportBottomPosition, { passive: true });
       }
+      syncViewportBottomPosition();
 
-      renderAll();
-      checkIndexedDbRecoveryOnBoot();
-      setTimeout(syncViewportBottomPosition, 80);
-      setTimeout(syncViewportBottomPosition, 350);
-      if (autoRecoveredFromShadow) {
-        setTimeout(function () {
-          showToast('🛡️ Đã tự động khôi phục dữ liệu ví của bạn!');
-        }, 400);
+      function renderAll(markAllDirty) {
+        if (markAllDirty) {
+          dirtyTabs = { overview: true, ledger: true, counter: true, tools: true };
+        }
+        renderActiveTabIfDirty(currentTab);
+        updateUndoButtonsUI();
       }
 
-      if (hasMeaningfulData(state)) {
-        writeShadowVault(state);
+      renderAll(true);
+      updateCloudSyncStatusUI();
+      updateAiStatusUI();
+      checkIndexedDbRecoveryOnBoot();
+
+      if (autoRecoveredFromShadow) {
+        setTimeout(function () {
+          showToast('🛡️ Đã tự động giữ lại toàn bộ ví & giao dịch sau khi cập nhật!');
+        }, 450);
       }
 
       setTimeout(function () {
         checkRemoteRestoreFromCloud(false);
-        syncDataToGoogleSheet(false, false, '👋 Mở app (' + APP_VERSION + ')');
+        if (hasMeaningfulData(state)) {
+          syncDataToGoogleSheet(false, false);
+        }
       }, 1500);
 
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden') {
-          stopLocketStream();
-          if (hasMeaningfulData(state)) {
-            writeShadowVault(state);
-            syncDataToGoogleSheet(false, true);
-          }
+        if (document.visibilityState === 'hidden' && hasMeaningfulData(state)) {
+          writeShadowVault(state);
+          syncDataToGoogleSheet(false, true);
         } else if (document.visibilityState === 'visible') {
           checkRemoteRestoreFromCloud(false);
         }
       });
 
       window.addEventListener('pagehide', function () {
-        stopLocketStream();
         if (hasMeaningfulData(state)) {
           writeShadowVault(state);
           syncDataToGoogleSheet(false, true);
