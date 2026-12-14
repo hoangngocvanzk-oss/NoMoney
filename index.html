@@ -91,6 +91,8 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
+      height: 100%;
+      min-height: 100dvh;
       overflow-x: hidden;
       background-color: #e6f0f2;
       color: var(--slate-900);
@@ -120,9 +122,18 @@
       z-index: 1;
       width: 100%;
       max-width: 100%;
-      min-height: 100vh;
+      min-height: 100%;
+      min-height: 100dvh;
       overflow-x: clip;
-      padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #viewport-fixed-probe {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      visibility: hidden;
+      z-index: -1;
     }
 
     input, select, textarea, button {
@@ -1016,7 +1027,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
       z-index: 40;
       pointer-events: none;
     }
@@ -1076,7 +1087,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
       z-index: 45;
       padding: 0 12px;
       pointer-events: none;
@@ -1561,6 +1572,7 @@
 </head>
 <body>
   <div id="nomoney-app">
+    <div id="viewport-fixed-probe" aria-hidden="true"></div>
     <!-- TOP LIQUID GLASS HEADER -->
     <header class="app-header">
       <div class="header-inner">
@@ -1568,7 +1580,7 @@
           <div class="brand-group">
             <span class="brand-icon" aria-hidden="true">👛</span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.6</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.7</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Chạm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
@@ -1638,12 +1650,15 @@
       </div>
 
       <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.85); border-color:rgba(153, 246, 228, 0.92);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="min-width:0;">
-            <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc mất dữ liệu?</div>
-            <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi thông báo kèm mã máy để Admin đồng bộ lại ví &amp; số dư cũ cho bạn.</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc chuyển từ máy khác sang?</div>
+            <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi yêu cầu kèm mã máy cũ để Admin chuyển ví sang, hoặc bấm <b>Nhận dữ liệu</b> sau khi Admin duyệt.</div>
           </div>
-          <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận dữ liệu</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1748,7 +1763,7 @@
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid rgba(203, 213, 225, 0.5);">
             <div>
-              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.6 Safe-Sync</span></div>
+              <div style="font-size:13.5px; font-weight:800;">🚀 Phiên bản hiện tại: <span style="color:var(--teal-700);">v4.7 Safe-Sync</span></div>
               <div style="font-size:11.5px; color:var(--slate-600);">Xóa cache trình duyệt &amp; tải bản mới (giữ nguyên dữ liệu)</div>
             </div>
             <button type="button" class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -1794,6 +1809,7 @@
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã máy</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận đồng bộ</button>
               <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu Admin đồng bộ</button>
             </div>
             <div id="shadow-vault-box" style="margin-top:9px; padding:9px 10px; border-radius:12px; background:rgba(240, 253, 250, 0.85); border:1px solid rgba(153, 246, 228, 0.9); font-size:11.5px; color:var(--slate-700);">
@@ -2240,17 +2256,21 @@
         </div>
         <div style="padding:10px 12px; border-radius:14px; background:var(--teal-50); border:1px solid var(--teal-100); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <div>
-            <div style="font-size:11px; font-weight:800; color:var(--teal-800); text-transform:uppercase;">Mã máy của bạn</div>
+            <div style="font-size:11px; font-weight:800; color:var(--teal-800); text-transform:uppercase;">Mã máy nhận dữ liệu</div>
             <div id="req-sync-uid-display" style="font-size:16px; font-weight:900; color:var(--slate-900); letter-spacing:0.5px;">NM-XXXXXX</div>
           </div>
           <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã</button>
         </div>
+        <div class="form-group">
+          <label class="form-label">Mã máy cũ cần chuyển sang (nếu chuyển từ máy/app khác)</label>
+          <input type="text" id="req-sync-old-uid-input" class="form-input" placeholder="Ví dụ: NM-119B0Y (để trống nếu khôi phục máy này)" oninput="this.value = this.value.toUpperCase()" />
+        </div>
         <div style="font-size:12.5px; color:var(--slate-600); line-height:1.5; margin-bottom:10px;">
-          Thông báo sẽ được gửi trực tiếp lên trang quản trị của Admin. Sau khi Admin duyệt khôi phục, bạn chỉ cần mở lại app là dữ liệu sẽ tự động đồng bộ về máy.
+          Sau khi Admin bấm duyệt, bạn chỉ cần mở lại app hoặc bấm <b>🔄 Nhận dữ liệu</b> là toàn bộ ví &amp; giao dịch sẽ tự động chuyển về máy này.
         </div>
         <div class="form-group">
-          <label class="form-label">Lời nhắn / Tên ví cũ (nếu mới cài lại app)</label>
-          <textarea id="req-sync-note-input" class="form-textarea" rows="3" placeholder="Ví dụ: Em mới cập nhật lại app, nhờ Admin đồng bộ lại giúp dữ liệu cũ..."></textarea>
+          <label class="form-label">Lời nhắn gửi Admin</label>
+          <textarea id="req-sync-note-input" class="form-textarea" rows="2" placeholder="Ví dụ: Chuyển dữ liệu từ bản APK sang Chrome giúp em..."></textarea>
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-request-sync')">Đóng</button>
@@ -2284,7 +2304,7 @@
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v4.6';
+      const APP_VERSION = 'v4.7';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -3093,7 +3113,6 @@
         if (currentTab !== 'overview') {
           switchTab('overview', true);
           ensureBackGestureGuard();
-          showToast('🏠 Đã quay về Ví & Tổng');
           return;
         }
 
@@ -4506,20 +4525,28 @@
       window.openRequestSyncModal = function () {
         const uidEl = document.getElementById('req-sync-uid-display');
         if (uidEl) uidEl.textContent = DEVICE_UID;
+        const oldUidEl = document.getElementById('req-sync-old-uid-input');
+        if (oldUidEl) oldUidEl.value = '';
         const noteEl = document.getElementById('req-sync-note-input');
         if (noteEl) noteEl.value = '';
         openModal('modal-request-sync');
       };
 
       window.submitSyncRequestToAdmin = async function () {
+        const rawOldUid = (document.getElementById('req-sync-old-uid-input').value || '').toUpperCase().trim();
+        const oldUidMatch = rawOldUid.match(/NM-[A-Z0-9]{6}/);
+        const sourceUid = oldUidMatch ? oldUidMatch[0] : '';
         const note = (document.getElementById('req-sync-note-input').value || '').trim();
         showToast('📩 Đang gửi yêu cầu tới Admin...');
         try {
           const msgLines = [
-            'YÊU CẦU KHÔI PHỤC DỮ LIỆU TỪ MÁY ' + DEVICE_UID,
-            'Chủ ví hiện tại: ' + state.owner.name + ' (' + formatCurrency(getTotalAssets()) + ')',
-            note ? ('Lời nhắn: ' + note) : 'Lời nhắn: Nhờ Admin kiểm tra và đồng bộ lại dữ liệu giúp.'
+            'YÊU CẦU KHÔI PHỤC DỮ LIỆU TỪ MÁY ' + DEVICE_UID
           ];
+          if (sourceUid && sourceUid !== DEVICE_UID) {
+            msgLines.push('SOURCE_UID:' + sourceUid);
+          }
+          msgLines.push('Chủ ví hiện tại: ' + state.owner.name + ' (' + formatCurrency(getTotalAssets()) + ')');
+          msgLines.push(note ? ('Lời nhắn: ' + note) : 'Lời nhắn: Nhờ Admin kiểm tra và đồng bộ lại dữ liệu giúp.');
           if (hasMeaningfulData(state)) {
             msgLines.push(buildCompactRestorePayload(120));
           }
@@ -4570,6 +4597,9 @@
               saveState(true);
               renderAll();
               showToast('🔄 Đã khôi phục dữ liệu từ Admin!', true);
+              setTimeout(function () {
+                syncDataToGoogleSheet(false, false, '✅ Đã nhận khôi phục (' + APP_VERSION + ')');
+              }, 1200);
               return;
             }
           }
@@ -4740,32 +4770,54 @@
       };
 
       window.saveApiKeyFromGuide = function () {
-        const val = (document.getElementById('guide-api-key-input').value || '').trim();
-        if (!val) {
-          showToast('Hãy dán mã AIzaSy... vào ô trước!');
-          return;
-        }
+        const gInput = document.getElementById('guide-api-key-input');
+        const val = (gInput ? gInput.value : '').trim();
         state.geminiApiKey = val;
+        const mainInput = document.getElementById('gemini-api-key-input');
+        if (mainInput) mainInput.value = val;
         saveState(true);
         updateAiStatusUI();
         closeModal('modal-ai-guide');
-        showToast('✨ Đã mở khóa Gemini AI thành công!');
+        showToast(val ? '✨ Đã mở khóa Gemini AI thành công!' : 'Vui lòng dán mã API Key hợp lệ.');
       };
 
-      // =====================================================================
-      // 12. KHỞI CHẠY ỨNG DỤNG & TỰ ĐỘNG ĐIỂM DANH / SAO LƯU AN TOÀN
-      // =====================================================================
       function renderAll() {
         renderOverview();
-        if (currentTab === 'ledger') renderLedger();
-        if (currentTab === 'counter') renderCashCounter();
-        updateAiStatusUI();
-        updateCloudSyncStatusUI();
+        renderLedger();
+        renderCashCounter();
         updateUndoButtonsUI();
+        updateCloudSyncStatusUI();
+        updateAiStatusUI();
+      }
+
+      function syncViewportBottomPosition() {
+        try {
+          const probe = document.getElementById('viewport-fixed-probe');
+          if (!probe) return;
+          const fixedH = probe.getBoundingClientRect().height || 0;
+          const realH = Math.max(
+            window.innerHeight || 0,
+            document.documentElement.clientHeight || 0
+          );
+          const gap = realH - fixedH;
+          const fixPx = (gap > 4 && gap < 280) ? Math.round(gap) : 0;
+          document.documentElement.style.setProperty('--wv-bottom-fix', fixPx + 'px');
+        } catch (e) {}
+      }
+
+      syncViewportBottomPosition();
+      window.addEventListener('resize', syncViewportBottomPosition, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncViewportBottomPosition, 120);
+      }, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportBottomPosition, { passive: true });
       }
 
       renderAll();
       checkIndexedDbRecoveryOnBoot();
+      setTimeout(syncViewportBottomPosition, 80);
+      setTimeout(syncViewportBottomPosition, 350);
       if (autoRecoveredFromShadow) {
         setTimeout(function () {
           showToast('🛡️ Đã tự động khôi phục dữ liệu ví của bạn!');
