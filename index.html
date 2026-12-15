@@ -1530,7 +1530,30 @@
     }
 
     .seg-tabs.cols-3 {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    }
+
+    /* Thanh tab Sổ & Lịch: cho phép vuốt ngang trên màn hình hẹp */
+    #tab-ledger > .seg-tabs.cols-3 {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      padding: 4px;
+    }
+    #tab-ledger > .seg-tabs.cols-3::-webkit-scrollbar { display: none; }
+    #tab-ledger > .seg-tabs.cols-3 > .seg-tab-btn {
+      flex: 0 0 auto;
+      min-width: max-content;
+      padding-left: 14px;
+      padding-right: 14px;
     }
 
     .seg-tab-btn {
@@ -2455,7 +2478,7 @@
               <button type="button" id="fpill-hidden" class="filter-pill" onclick="setLedgerFilter('hidden')">👁️ Đã ẩn</button>
             </div>
             <div class="form-group" style="margin-bottom:10px;">
-              <input type="text" id="ledger-search-input" class="form-input" autocomplete="off" placeholder="🔍 Tìm ghi chú, danh mục, số tiền..." oninput="renderLedger()" />
+              <input type="text" id="ledger-search-input" class="form-input" autocomplete="off" placeholder="🔍 Tìm ghi chú, danh mục, số tiền..." oninput="clearLedgerCategoryFilter(); renderLedger()" />
             </div>
             <div id="ledger-tx-list" class="tx-list"></div>
           </div>
@@ -4042,6 +4065,7 @@
       let calMonth = new Date().getMonth();
       let selectedCalDate = '';
       let ledgerFilter = 'visible';
+      let ledgerCategoryFilter = '';
       let ledgerSubTab = 'calendar';
       let reportPeriod = 'month';
       let reportType = 'expense';
@@ -4926,11 +4950,29 @@
       window.filterLedgerByCategory = function (catName) {
         setLedgerSubTab('calendar');
         selectedCalDate = '';
+        ledgerCategoryFilter = String(catName || '').trim();
         setLedgerFilter(reportType);
         const searchEl = document.getElementById('ledger-search-input');
-        if (searchEl) searchEl.value = catName;
+        if (searchEl) searchEl.value = ledgerCategoryFilter;
         renderLedger();
       };
+
+      window.clearLedgerCategoryFilter = function () {
+        ledgerCategoryFilter = '';
+      };
+
+      function categoryMatchesFilter(txCategory, selectedCategory) {
+        const raw = String(txCategory || '').trim().toLocaleLowerCase('vi');
+        const wanted = String(selectedCategory || '').trim().toLocaleLowerCase('vi');
+        if (!wanted) return true;
+        if (raw === wanted) return true;
+        const info = resolveCategoryInfo(txCategory);
+        const parent = String(info.parent || '').trim().toLocaleLowerCase('vi');
+        const sub = String(info.sub || '').trim().toLocaleLowerCase('vi');
+        const full = String(info.full || '').trim().toLocaleLowerCase('vi');
+        return wanted === parent || wanted === sub || wanted === full ||
+          full.indexOf(wanted + ' · ') === 0 || raw.indexOf(wanted + ' · ') === 0;
+      }
 
       function getMonthSpentForCategory(catName) {
         const now = new Date();
@@ -5297,8 +5339,10 @@
             if (ledgerFilter !== 'visible' && t.type !== ledgerFilter) return false;
           }
           if (selectedCalDate && normalizeDateISO(t.date) !== selectedCalDate) return false;
-          if (query) {
-            const hay = (String(t.note || '') + ' ' + String(t.category || '') + ' ' + String(t.amount || '')).toLowerCase();
+          if (ledgerCategoryFilter && !categoryMatchesFilter(t.category, ledgerCategoryFilter)) return false;
+          if (query && !ledgerCategoryFilter) {
+            const categoryInfo = resolveCategoryInfo(t.category);
+            const hay = (String(t.note || '') + ' ' + String(t.category || '') + ' ' + String(categoryInfo.parent || '') + ' ' + String(categoryInfo.sub || '') + ' ' + String(t.amount || '')).toLocaleLowerCase('vi');
             if (hay.indexOf(query) === -1) return false;
           }
           return true;
