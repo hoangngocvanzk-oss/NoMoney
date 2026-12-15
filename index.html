@@ -4822,7 +4822,7 @@
           toggleRecentBtn.textContent = recentTxCollapsed ? '▶️' : '🔽';
         }
         if (recentListEl) {
-          const recentTxs = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 12);
+          const recentTxs = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 50);
           if (!recentTxs.length) {
             recentListEl.style.display = 'flex';
             recentListEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào. Bấm <b>✍️ Ghi</b> hoặc <b>📸 Chụp</b> bên dưới để bắt đầu!</div>';
