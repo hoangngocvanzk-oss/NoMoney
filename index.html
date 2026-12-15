@@ -3672,7 +3672,8 @@
         return base;
       }
 
-      // Chuẩn hóa tên danh mục (hỗ trợ cả định dạng mới "Danh mục lớn · Danh mục con" lẫn dữ liệu cũ)
+      // Chuẩn hóa danh mục CHỈ để hiển thị/thống kê; tuyệt đối không ghi đè category gốc của giao dịch.
+      // Dữ liệu cũ không nhận diện được phải giữ nguyên tên, không tự gom vào Hiếu hỉ & Công việc.
       function resolveCategoryInfo(rawCat) {
         const s = String(rawCat || '').trim();
         if (!s) return { parent: '💸 Chi khác', sub: 'Chi khác', full: '💸 Chi khác · Chi khác' };
@@ -3685,27 +3686,41 @@
         const tree = (state && state.categoryTree) ? state.categoryTree : DEFAULT_CATEGORY_TREE;
         const allGroups = (tree.expense || []).concat(tree.income || []);
         for (let i = 0; i < allGroups.length; i++) {
-          if (allGroups[i].parent === s) {
+          if (String(allGroups[i].parent || '').toLowerCase() === s.toLowerCase()) {
             const firstSub = allGroups[i].subs[0] || s;
             return { parent: allGroups[i].parent, sub: firstSub, full: allGroups[i].parent + ' · ' + firstSub };
           }
           for (let j = 0; j < allGroups[i].subs.length; j++) {
-            if (allGroups[i].subs[j].toLowerCase() === s.toLowerCase()) {
+            if (String(allGroups[i].subs[j] || '').toLowerCase() === s.toLowerCase()) {
               return { parent: allGroups[i].parent, sub: allGroups[i].subs[j], full: allGroups[i].parent + ' · ' + allGroups[i].subs[j] };
             }
           }
         }
-        // Ánh xạ dữ liệu cũ từ bản trước sang Danh mục lớn tương ứng
-        if (/ăn|cà phê|nhậu|chợ/i.test(s)) return { parent: '🍜 Ăn uống', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '🍜 Ăn uống · ' + s };
-        if (/xăng|nhớt|xe|taxi/i.test(s)) return { parent: '🛵 Xe cộ', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '🛵 Xe cộ · ' + s };
-        if (/nhà|điện|4g/i.test(s)) return { parent: '🏠 Nhà cửa & Hóa đơn', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '🏠 Nhà cửa & Hóa đơn · ' + s };
-        if (/quần áo|mua sắm/i.test(s)) return { parent: '👕 Mua sắm', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '👕 Mua sắm · ' + s };
-        if (/giải trí|phim|game/i.test(s)) return { parent: '🎮 Giải trí', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '🎮 Giải trí · ' + s };
-        if (/thuốc|sức khỏe/i.test(s)) return { parent: '💊 Sức khỏe', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '💊 Sức khỏe · ' + s };
-        if (/lương|thưởng|làm thêm/i.test(s)) return { parent: '💼 Lương & Thưởng', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '💼 Lương & Thưởng · ' + s };
-        if (/kinh doanh/i.test(s)) return { parent: '📈 Kinh doanh', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '📈 Kinh doanh · ' + s };
-        if (/tặng|hoàn tiền|đếm tiền|thu khác/i.test(s)) return { parent: '🧧 Thu nhập khác', sub: s.replace(/^[^\w\u00C0-\u1EF9]+/, '').trim(), full: '🧧 Thu nhập khác · ' + s };
-        return { parent: '🎁 Hiếu hỉ & Công việc', sub: s, full: '🎁 Hiếu hỉ & Công việc · ' + s };
+
+        // Bỏ emoji/ký hiệu đầu dòng để nhận diện cả tên danh mục cũ có/không có biểu tượng.
+        const plain = s.replace(/^[^\w\u00C0-\u1EF9]+/u, '').trim().toLowerCase();
+        const aliases = [
+          { re: /ăn uống|ăn sáng|ăn trưa|ăn tối|đồ ăn|thức ăn|cà phê|coffee|nhậu|đi chợ|siêu thị/, parent: '🍜 Ăn uống' },
+          { re: /di chuyển|đi lại|xăng|nhiên liệu|nhớt|xe cộ|xe máy|sửa xe|bảo dưỡng|gửi xe|taxi|grab|xe ôm|xe bus|xe buýt/, parent: '🛵 Xe cộ' },
+          { re: /hóa đơn|hoa don|tiền nhà|tiền trọ|thuê trọ|phòng trọ|nhà cửa|điện|nước|internet|wifi|4g|điện thoại/, parent: '🏠 Nhà cửa & Hóa đơn' },
+          { re: /quần áo|mua sắm|đồ dùng|mỹ phẩm/, parent: '👕 Mua sắm' },
+          { re: /giải trí|phim|game|du lịch|đi chơi|nạp game/, parent: '🎮 Giải trí' },
+          { re: /thuốc|sức khỏe|khám bệnh|bệnh viện|thể thao|gym/, parent: '💊 Sức khỏe' },
+          { re: /hiếu hỉ|quà tặng|cưới hỏi|đám cưới|đám tang/, parent: '🎁 Hiếu hỉ & Công việc' },
+          { re: /học tập|công việc|văn phòng|dụng cụ làm việc/, parent: '🎁 Hiếu hỉ & Công việc' },
+          { re: /lương|thưởng|làm thêm|freelance|hoa hồng/, parent: '💼 Lương & Thưởng' },
+          { re: /kinh doanh|bán hàng|đầu tư|lợi nhuận/, parent: '📈 Kinh doanh' },
+          { re: /được tặng|lì xì|hoàn tiền|thu hồi|đếm tiền|thu khác/, parent: '🧧 Thu nhập khác' }
+        ];
+        for (let i = 0; i < aliases.length; i++) {
+          if (aliases[i].re.test(plain)) {
+            const sub = s.replace(/^[^\w\u00C0-\u1EF9]+/u, '').trim() || s;
+            return { parent: aliases[i].parent, sub: sub, full: aliases[i].parent + ' · ' + sub };
+          }
+        }
+
+        // Danh mục lạ/tự tạo: giữ nguyên tên thành một nhóm riêng, không gán nhầm.
+        return { parent: s, sub: s, full: s + ' · ' + s };
       }
 
       const CHART_PALETTE = [
