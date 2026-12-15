@@ -6937,6 +6937,13 @@
         var maintenance = config.maintenance === true;
         var blocked = locked || maintenance;
         window.NM_ADMIN_POLICY = policy;
+        var release = policy.release || {}, targetUrl = String(release.appUrl || '').trim();
+        if (targetUrl) {
+          try {
+            var target = new URL(targetUrl, window.location.href), current = new URL(window.location.href);
+            if (target.origin === current.origin && target.pathname.replace(/\/$/, '') !== current.pathname.replace(/\/$/, '')) { window.location.replace(target.href); return true; }
+          } catch (routeErr) { console.warn('NoMoney release URL không hợp lệ', routeErr); }
+        }
         var overlay = document.getElementById('nomoney-admin-lock-overlay');
         if (blocked && !overlay) {
           overlay = document.createElement('div'); overlay.id = 'nomoney-admin-lock-overlay';
@@ -6944,10 +6951,16 @@
           overlay.innerHTML = '<div style="max-width:420px"><div style="font-size:42px">'+(locked?'🔒':'🛠️')+'</div><h2>'+(locked?'Thiết bị đang bị tạm khóa':'NoMoney đang bảo trì')+'</h2><p>'+(locked?'Thiết bị này đã bị quản trị viên tạm khóa. Vui lòng liên hệ quản trị viên để được hỗ trợ.':'Hệ thống đang tạm dừng để bảo trì. Vui lòng thử lại sau.')+'</p><small style="color:#94a3b8">NoMoney Control Center</small></div>';
           document.body.appendChild(overlay);
         } else if (!blocked && overlay) overlay.remove();
-        return blocked;
-        var notice = String(config.notice || '').trim();
-        if (notice && window._nmLastAdminNotice !== notice) { window._nmLastAdminNotice = notice; showToast('📢 ' + notice); }
+        var notice = String(config.notice || '').trim(), noticeId = String(config.noticeId || notice), seenNoticeId = '';
+        try { seenNoticeId = localStorage.getItem('nm_admin_notice_seen_v1') || ''; } catch (e) {}
+        if (notice && noticeId && window._nmLastAdminNoticeId !== noticeId && seenNoticeId !== noticeId) {
+          window._nmLastAdminNoticeId = noticeId;
+          try { localStorage.setItem('nm_admin_notice_seen_v1', noticeId); } catch (e) {}
+          showToast('📢 ' + notice);
+        }
         if (config.maintenance === true && !window._nmMaintenanceShown) { window._nmMaintenanceShown = true; showToast('⚠️ Hệ thống đang bảo trì'); }
+        if (config.maintenance !== true) window._nmMaintenanceShown = false;
+        return blocked;
       }
 
       window.checkRemoteRestoreFromCloud = async function (isManual) {
