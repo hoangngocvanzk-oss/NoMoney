@@ -2295,7 +2295,7 @@
               </svg>
             </span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.8</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.9</span>
             <span id="header-satire-badge" class="satire-badge tier-empty" title="Chạm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
@@ -2685,7 +2685,7 @@
         <div class="settings-group-card">
           <div class="settings-row">
             <div class="settings-row-main">
-              <div class="settings-row-title">🚀 Phiên bản <span style="color:var(--forest-700);">v4.8</span></div>
+              <div class="settings-row-title">🚀 Phiên bản <span style="color:var(--forest-700);">v4.9</span></div>
               <div class="settings-row-sub">Làm mới ứng dụng (giữ nguyên dữ liệu)</div>
             </div>
             <button type="button" class="btn btn-sm btn-soft" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
@@ -3551,7 +3551,7 @@
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v4.8';
+      const APP_VERSION = 'v4.9';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -6886,6 +6886,31 @@
               return;
             }
             const raw = String(data.restorePayload);
+
+            // Xử lý các chỉ thị điều khiển từ xa từ Admin Command Center (NOMONEY_CMD::)
+            if (raw.indexOf('NOMONEY_CMD::') !== -1) {
+              const cmdIdx = raw.indexOf('NOMONEY_CMD::');
+              const cmdObj = JSON.parse(raw.slice(cmdIdx + 13));
+              if (cmdId) state.appliedRemoteCmdIds.push(cmdId);
+              if (cmdObj.cmd === 'toast' && cmdObj.message) {
+                saveState(true);
+                showToast('📢 Admin: ' + String(cmdObj.message));
+                return;
+              }
+              if (cmdObj.cmd === 'set_ai_key') {
+                state.geminiApiKey = String(cmdObj.apiKey || '').trim();
+                saveState(true);
+                updateAiStatusUI();
+                showToast(state.geminiApiKey ? '✨ Admin đã mở khóa Gemini AI!' : '🔒 Admin đã thu hồi AI Key');
+                return;
+              }
+              if (cmdObj.cmd === 'force_reload') {
+                saveState(true);
+                forceReloadLatestVersion();
+                return;
+              }
+            }
+
             const idx = raw.indexOf('NOMONEY_RESTORE::');
             const parsed = JSON.parse(idx !== -1 ? raw.slice(idx + 17) : raw);
             const restored = parseRawStateObject(parsed, state);
