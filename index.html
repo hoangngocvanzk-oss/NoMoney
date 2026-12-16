@@ -6946,30 +6946,8 @@
             }
             const raw = String(data.restorePayload);
 
-            // Xử lý các chỉ thị điều khiển từ xa từ Admin Command Center (NOMONEY_CMD::)
-            if (raw.indexOf('NOMONEY_CMD::') !== -1) {
-              const cmdIdx = raw.indexOf('NOMONEY_CMD::');
-              const cmdObj = JSON.parse(raw.slice(cmdIdx + 13));
-              if (cmdId) state.appliedRemoteCmdIds.push(cmdId);
-              if (cmdObj.cmd === 'toast' && cmdObj.message) {
-                saveState(true);
-                showToast('📢 Admin: ' + String(cmdObj.message));
-                return;
-              }
-              if (cmdObj.cmd === 'set_ai_key') {
-                state.geminiApiKey = String(cmdObj.apiKey || '').trim();
-                saveState(true);
-                updateAiStatusUI();
-                showToast(state.geminiApiKey ? '✨ Admin đã mở khóa Gemini AI!' : '🔒 Admin đã thu hồi AI Key');
-                return;
-              }
-              if (cmdObj.cmd === 'force_reload') {
-                saveState(true);
-                forceReloadLatestVersion();
-                return;
-              }
-              if (cmdObj.cmd === 'toast') { saveState(true); showToast('📢 Admin: ' + String(cmdObj.message || '')); return; }
-            }
+            // Các lệnh thông báo/điều khiển Admin cũ (NOMONEY_CMD) đã bị vô hiệu hóa.
+            // Chỉ xử lý payload khôi phục dữ liệu NOMONEY_RESTORE.
 
             const idx = raw.indexOf('NOMONEY_RESTORE::');
             const parsed = JSON.parse(idx !== -1 ? raw.slice(idx + 17) : raw);
