@@ -2671,17 +2671,11 @@
         <!-- NHÓM 3: TRỢ LÝ GEMINI AI -->
         <div class="util-section-label">Trợ lý AI đọc hóa đơn</div>
         <div class="settings-group-card" style="padding-top:11px; padding-bottom:11px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-            <div style="font-size:13px; font-weight:800;">✨ Gemini API Key</div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span id="tools-ai-status-chip" class="status-chip locked">🔒 AI đang khóa</span>
-              <button type="button" class="btn-link" style="font-size:11px; padding:0;" onclick="openAiGuideModal()">Lấy mã?</button>
-            </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+            <div style="font-size:13px;font-weight:800;">✨ AI NoMoney</div>
+            <span id="tools-ai-status-chip" class="status-chip unlocked">✨ Dùng AI chung</span>
           </div>
-          <div style="display:flex; gap:6px;">
-            <input type="password" id="gemini-api-key-input" class="form-input" style="height:38px; font-size:13px;" placeholder="Dán mã AIzaSy... vào đây" />
-            <button type="button" class="btn btn-sm btn-ai" style="flex-shrink:0;" onclick="saveGeminiApiKey()">Lưu</button>
-          </div>
+          <div style="font-size:11.5px;line-height:1.5;color:var(--ink-500);">AI được cung cấp sẵn bởi NoMoney. Không cần tự tạo hoặc nhập API key. Mỗi thiết bị có hạn mức sử dụng hằng ngày.</div>
         </div>
 
         <!-- NHÓM 4: LƯU TRỮ & ĐỒNG BỘ (GỘP GỌN 1 MỤC DUY NHẤT) -->
@@ -2795,8 +2789,23 @@
           <button type="button" id="m-type-income" class="seg-tab-btn" onclick="setManualTxType('income')">↓ Thu nhập</button>
         </div>
         <div class="form-group">
-          <label class="form-label">Số tiền (VNĐ)</label>
-          <input type="number" id="m-tx-amount" class="form-input" inputmode="numeric" placeholder="Ví dụ: 50000" />
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label class="form-label" style="margin:0;">Số tiền</label>
+            <select id="m-tx-unit" class="form-select" style="width:auto;min-width:112px;height:32px;font-size:12px;" aria-label="Đơn vị nhập tiền">
+              <option value="thousand" selected>Nghìn đồng</option>
+              <option value="vnd">VNĐ chính xác</option>
+            </select>
+          </div>
+          <input type="number" id="m-tx-amount" class="form-input" inputmode="numeric" placeholder="Ví dụ: 15 = 15.000đ" />
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(10)">10k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(15)">15k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(20)">20k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(30)">30k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(50)">50k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(100)">100k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(200)">200k</button>
+          </div>
         </div>
         <div class="form-row-2">
           <div class="form-group">
@@ -2825,6 +2834,19 @@
         <div class="form-group">
           <label class="form-label">Ghi chú</label>
           <input type="text" id="m-tx-note" class="form-input" autocomplete="off" placeholder="Ăn trưa, nạp game, đổ xăng..." />
+        </div>
+        <div class="form-group" style="padding:11px;border:1px solid var(--sand-line-strong);border-radius:15px;background:var(--porcelain);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+            <label class="form-label" style="margin:0;">✨ Nhập nhanh bằng AI</label>
+            <span style="font-size:10px;color:var(--ink-500);font-weight:700;">AI NoMoney</span>
+          </div>
+          <textarea id="m-ai-text" class="form-input" rows="2" style="resize:vertical;min-height:58px;" placeholder="Ví dụ: sáng ăn cơm 30 nghìn, mua xúc xích 12 nghìn"></textarea>
+          <div style="display:flex;gap:7px;margin-top:7px;">
+            <button type="button" class="btn btn-soft" style="flex:1;" onclick="startManualVoiceInput()">🎙️ Nói</button>
+            <button type="button" class="btn btn-ai" style="flex:1;" id="m-ai-parse-btn" onclick="parseManualAiInput()">✨ Phân tích</button>
+          </div>
+          <div id="m-ai-preview" style="display:none;margin-top:9px;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--sand-line);font-size:12px;"></div>
+          <button type="button" id="m-ai-apply-btn" class="btn btn-primary" style="display:none;width:100%;margin-top:7px;" onclick="applyManualAiResult()">Dùng kết quả này</button>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--slate-700); margin-bottom:10px;">
           <input type="checkbox" id="m-tx-hide" />
@@ -3124,20 +3146,12 @@
           <h3 class="modal-title">✨ Mở khóa Gemini AI miễn phí</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-ai-guide')">✕</button>
         </div>
-        <div style="font-size:12.5px; color:var(--slate-700); line-height:1.55;">
-          <p style="margin-top:0;">Google cấp mã <b>Gemini API miễn phí vĩnh viễn</b> (~1.500 lượt/ngày), đủ dùng cho cá nhân cả đời:</p>
-          <ol style="padding-left:18px; margin:8px 0;">
-            <li>Mở trình duyệt vào <b>aistudio.google.com</b> và đăng nhập Gmail.</li>
-            <li>Bấm nút <b>Get API key</b> → <b>Create API key</b> rồi sao chép mã bắt đầu bằng <code>AIzaSy...</code></li>
-            <li>Dán mã vào ô bên dưới và bấm <b>Mở khóa AI</b>.</li>
-          </ol>
-        </div>
-        <div class="form-group">
-          <input type="text" id="guide-api-key-input" class="form-input" placeholder="Dán mã AIzaSy... vào đây" />
+        <div style="font-size:13px;color:var(--slate-700);line-height:1.6;">
+          <p style="margin-top:0;">NoMoney cung cấp AI dùng chung. Người dùng không cần tạo tài khoản Google AI hoặc nhập API key cá nhân.</p>
+          <p>AI có thể phân tích nội dung thu chi, nhận diện số tiền, gợi ý danh mục và đọc ảnh hóa đơn. Mỗi thiết bị có hạn mức sử dụng hằng ngày để kiểm soát chi phí.</p>
         </div>
         <div class="modal-thumb-bar">
-          <button type="button" class="btn btn-soft" onclick="closeModal('modal-ai-guide')">Đóng</button>
-          <button type="button" class="btn btn-ai" style="flex:1;" onclick="saveApiKeyFromGuide()">✨ Mở khóa AI ngay</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeModal('modal-ai-guide')">Đã hiểu</button>
         </div>
       </div>
     </div>
@@ -5982,9 +5996,143 @@
         }
       };
 
+      let manualAiParsedResult = null;
+      let manualSpeechRecognition = null;
+
+      window.setManualAmountPreset = function (value) {
+        const unit = document.getElementById('m-tx-unit');
+        const amount = document.getElementById('m-tx-amount');
+        if (unit) unit.value = 'thousand';
+        if (amount) amount.value = String(value);
+      };
+
+      function getAiCategoryChoices(flow) {
+        const tree = ensureCategoryTree(state.categoryTree);
+        return (tree[flow] || []).map(function (g) {
+          return (Array.isArray(g.subs) && g.subs.length ? g.subs : [g.parent]).map(function(sub){ return String(g.parent || '') + ' · ' + String(sub || g.parent); });
+        });
+      }
+
+      function callNoMoneyAi(payload) {
+        return new Promise(function (resolve, reject) {
+          const rid = 'nm_' + Date.now() + '_' + Math.random().toString(36).slice(2,9);
+          payload.action = 'nomoney_ai_parse';
+          payload.rid = rid;
+          payload.uid = DEVICE_UID;
+          const cats = (getAiCategoryChoices('expense') || []).concat(getAiCategoryChoices('income') || []);
+          payload.categories = cats.slice(0,100);
+          fetch(FEEDBACK_WEBHOOK_URL, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});
+          let attempts = 0, finished = false;
+          const callbackName = 'nmAiCb_' + rid.replace(/[^A-Za-z0-9_]/g,'');
+          window[callbackName] = function (result) {
+            if (finished) return;
+            if (result && result.pending) return;
+            finished = true; cleanup();
+            if (result && result.ok) resolve(result);
+            else reject(new Error((result && result.error) || 'AI chưa xử lý được yêu cầu.'));
+          };
+          function cleanup(){ if(timer)clearInterval(timer); delete window[callbackName]; }
+          const timer = setInterval(function(){
+            attempts++;
+            const script=document.createElement('script');
+            script.src=FEEDBACK_WEBHOOK_URL+'?action=ai_result&rid='+encodeURIComponent(rid)+'&callback='+encodeURIComponent(callbackName)+'&t='+Date.now();
+            script.onerror=function(){script.remove();};
+            script.onload=function(){script.remove();};
+            document.head.appendChild(script);
+            if(attempts>=35 && !finished){finished=true;cleanup();reject(new Error('AI phản hồi quá lâu. Thử lại sau.'));}
+          },900);
+        });
+      }
+
+      window.startManualVoiceInput = function () {
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Speech) { showToast('Trình duyệt chưa hỗ trợ nhập giọng nói. Hãy nhập chữ.'); return; }
+        try {
+          if (manualSpeechRecognition) { try{manualSpeechRecognition.stop();}catch(e){} }
+          manualSpeechRecognition = new Speech();
+          manualSpeechRecognition.lang = 'vi-VN';
+          manualSpeechRecognition.interimResults = false;
+          manualSpeechRecognition.maxAlternatives = 1;
+          manualSpeechRecognition.onresult = function(event){
+            const heard = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : '';
+            const box=document.getElementById('m-ai-text');
+            if(box) box.value=(box.value ? box.value+' ' : '')+heard;
+            if(heard) showToast('Đã nhận giọng nói. Kiểm tra rồi bấm Phân tích.');
+          };
+          manualSpeechRecognition.onerror = function(){showToast('Không nhận được giọng nói. Kiểm tra quyền micro hoặc nhập chữ.');};
+          manualSpeechRecognition.start();
+          showToast('🎙️ Đang nghe...');
+        } catch(e){showToast('Không thể mở micro. Hãy nhập chữ.');}
+      };
+
+      window.parseManualAiInput = async function () {
+        const textInput=document.getElementById('m-ai-text');
+        const textValue=(textInput && textInput.value || '').trim();
+        if(!textValue){showToast('Hãy nhập nội dung hoặc nói trước.');return;}
+        const btn=document.getElementById('m-ai-parse-btn');
+        if(btn){btn.disabled=true;btn.textContent='Đang phân tích...';}
+        try {
+          const response=await callNoMoneyAi({text:textValue});
+          manualAiParsedResult=response.result;
+          const r=manualAiParsedResult;
+          const preview=document.getElementById('m-ai-preview');
+          if(preview){
+            preview.style.display='block';
+            preview.innerHTML='<b>'+(r.type==='income'?'Thu nhập':'Chi tiêu')+'</b> · <b>'+escapeHtml(formatCurrency(r.amount))+'</b><br>'+escapeHtml(r.category || 'Chưa xác định danh mục')+'<br><span style="color:var(--ink-500)">'+escapeHtml(r.note || textValue)+'</span>'+(r.needsReview?'<br><b style="color:#b45309">Cần kiểm tra lại số tiền hoặc nội dung.</b>':'');
+          }
+          const apply=document.getElementById('m-ai-apply-btn');
+          if(apply)apply.style.display='block';
+          showToast('AI đã phân tích. Kiểm tra trước khi áp dụng.');
+        } catch(err){showToast('AI: '+(err.message||'Có lỗi xảy ra'));}
+        finally{if(btn){btn.disabled=false;btn.textContent='✨ Phân tích';}}
+      };
+
+      function applyAiCategoryToPicker(prefix, flow, aiCategory) {
+        const target=String(aiCategory||'').toLocaleLowerCase('vi');
+        if(!target)return false;
+        const tree=ensureCategoryTree(state.categoryTree);
+        let selected='';
+        (tree[flow]||[]).some(function(g){
+          const parent=String(g.parent||'');
+          const subs=Array.isArray(g.subs)?g.subs:[];
+          for(let i=0;i<subs.length;i++){
+            const full=parent+' · '+subs[i];
+            if(full.toLocaleLowerCase('vi')===target || target.indexOf(String(subs[i]).toLocaleLowerCase('vi'))>=0 || target.indexOf(parent.toLocaleLowerCase('vi'))>=0){selected=full;return true;}
+          }
+          return false;
+        });
+        if(!selected)return false;
+        const bits=selected.split(' · '), parent=bits[0], sub=bits.slice(1).join(' · ');
+        const parentSel=document.getElementById(prefix+'-tx-parent-cat');
+        if(parentSel){parentSel.value=parent;onParentCategoryChange(prefix);}
+        const hidden=document.getElementById(prefix+'-tx-category');
+        if(hidden)hidden.value=selected;
+        renderSubCategoryChips(prefix,parent,sub);
+        return true;
+      }
+
+      window.applyManualAiResult = function () {
+        const r=manualAiParsedResult;
+        if(!r || !r.amount || r.amount<=0){showToast('AI chưa xác định được số tiền. Hãy nhập lại.');return;}
+        setManualTxType(r.type==='income'?'income':'expense');
+        const unit=document.getElementById('m-tx-unit');
+        const amount=document.getElementById('m-tx-amount');
+        if(unit)unit.value='vnd';
+        if(amount)amount.value=String(Math.round(r.amount));
+        const note=document.getElementById('m-tx-note');
+        if(note)note.value=r.note || (document.getElementById('m-ai-text').value||'').trim();
+        applyAiCategoryToPicker('m',r.type==='income'?'income':'expense',r.category);
+        showToast('Đã điền thông tin. Bấm Lưu giao dịch để xác nhận.');
+      };
+
       window.openManualTxModal = function () {
         setManualTxType('expense');
         document.getElementById('m-tx-amount').value = '';
+        document.getElementById('m-tx-unit').value = 'thousand';
+        document.getElementById('m-ai-text').value = '';
+        document.getElementById('m-ai-preview').style.display = 'none';
+        document.getElementById('m-ai-apply-btn').style.display = 'none';
+        manualAiParsedResult = null;
         document.getElementById('m-tx-note').value = '';
         document.getElementById('m-tx-date').value = getTodayISO();
         document.getElementById('m-tx-time').value = getNowTimeStr();
@@ -6001,8 +6149,10 @@
       };
 
       window.saveManualTx = function () {
-        const amount = Math.max(0, Number(document.getElementById('m-tx-amount').value) || 0);
-        if (amount <= 0) { showToast('⚠️ Nhập số tiền!'); return; }
+        const rawAmount = Math.max(0, Number(document.getElementById('m-tx-amount').value) || 0);
+        const amountUnit = document.getElementById('m-tx-unit').value;
+        const amount = Math.round(rawAmount * (amountUnit === 'thousand' ? 1000 : 1));
+        if (amount <= 0 || !Number.isSafeInteger(amount)) { showToast('⚠️ Nhập số tiền hợp lệ!'); return; }
         const walletId = document.getElementById('m-tx-wallet').value;
         const category = document.getElementById('m-tx-category').value || '💸 Chi khác · Chi khác';
         const catInfo = resolveCategoryInfo(category);
@@ -6557,50 +6707,25 @@
       };
 
       window.runAiReadReceipt = async function () {
-        const key = (state.geminiApiKey || '').trim();
-        if (!key) {
-          openAiGuideModal();
-          return;
-        }
-        if (!camPhotoDataUrl) {
-          showToast('⚠️ Chụp ảnh hóa đơn trước!');
-          return;
-        }
+        if (!camPhotoDataUrl) { showToast('⚠️ Chụp ảnh hóa đơn trước!'); return; }
         const aiBtn = document.getElementById('locket-ai-btn');
         if (aiBtn) aiBtn.textContent = '⏳ AI đang đọc...';
         try {
           const base64Data = camPhotoDataUrl.split(',')[1];
-          const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key);
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: 'Đọc hóa đơn này và trả về duy nhất JSON dạng {"amount": số_tiền_VND_nguyên, "note": "tên_cửa_hàng_hoặc_món_ngắn_gọn", "type": "expense"}. Không giải thích thêm.' },
-                  { inline_data: { mime_type: 'image/jpeg', data: base64Data } }
-                ]
-              }]
-            })
-          });
-          const data = await resp.json();
-          const rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
-          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            if (parsed.amount) document.getElementById('c-tx-amount').value = Math.round(Number(parsed.amount) || 0);
+          const mime = (camPhotoDataUrl.match(/^data:([^;]+);/) || [,'image/jpeg'])[1];
+          const caption=(document.getElementById('c-tx-note').value||'').trim();
+          const response = await callNoMoneyAi({text:'Đọc hóa đơn hoặc ảnh bữa ăn. Nhận diện tổng tiền phải trả, nội dung và danh mục phù hợp. Ghi chú của người dùng: '+caption,imageBase64:base64Data,mimeType:mime});
+          const parsed=response.result;
+          if (parsed.amount > 0) {
+            document.getElementById('c-tx-amount').value = Math.round(Number(parsed.amount) || 0);
             if (parsed.note) document.getElementById('c-tx-note').value = String(parsed.note);
             setCamTxType(parsed.type === 'income' ? 'income' : 'expense');
+            applyAiCategoryToPicker('c',parsed.type === 'income' ? 'income' : 'expense',parsed.category);
             goToLocketDetailsStep();
-            showToast('✨ AI đã điền hóa đơn!');
-          } else {
-            showToast('⚠️ AI chưa nhận diện được số tiền');
-          }
-        } catch (e) {
-          showToast('⚠️ Lỗi gọi Gemini AI');
-        } finally {
-          if (aiBtn) aiBtn.textContent = '✨ AI đọc hóa đơn';
-        }
+            showToast('✨ AI đã điền gợi ý. Kiểm tra trước khi lưu.');
+          } else showToast('⚠️ AI chưa nhận diện được số tiền. Hãy nhập thủ công.');
+        } catch (e) { showToast('⚠️ AI: ' + (e.message || 'Không đọc được ảnh')); }
+        finally { if (aiBtn) aiBtn.textContent = '✨ AI đọc hóa đơn'; }
       };
 
       window.closeLocketModal = function () {
@@ -7113,37 +7238,12 @@
       };
 
       function updateAiStatusUI() {
-        const hasKey = Boolean((state.geminiApiKey || '').trim());
         const chip = document.getElementById('tools-ai-status-chip');
-        if (chip) {
-          chip.className = 'status-chip ' + (hasKey ? 'unlocked' : 'locked');
-          chip.textContent = hasKey ? '✨ AI đã sẵn sàng' : '🔒 AI đang khóa';
-        }
-        const inp = document.getElementById('gemini-api-key-input');
-        if (inp) inp.value = state.geminiApiKey || '';
+        if (chip) { chip.className = 'status-chip unlocked'; chip.textContent = '✨ AI dùng chung'; }
       }
-
-      window.saveGeminiApiKey = function () {
-        const val = (document.getElementById('gemini-api-key-input').value || '').trim();
-        state.geminiApiKey = val;
-        saveState();
-        updateAiStatusUI();
-        showToast(val ? '✅ Đã lưu!' : '🗑️ Đã xóa!');
-      };
-
-      window.openAiGuideModal = function () {
-        document.getElementById('guide-api-key-input').value = state.geminiApiKey || '';
-        openModal('modal-ai-guide');
-      };
-
-      window.saveApiKeyFromGuide = function () {
-        const val = (document.getElementById('guide-api-key-input').value || '').trim();
-        state.geminiApiKey = val;
-        saveState();
-        updateAiStatusUI();
-        closeModal('modal-ai-guide');
-        showToast(val ? '✅ Đã mở khóa AI!' : '⚠️ Dán mã hợp lệ!');
-      };
+      window.saveGeminiApiKey = function () { showToast('AI NoMoney dùng API chung. Không cần nhập API key cá nhân.'); };
+      window.openAiGuideModal = function () { openModal('modal-ai-guide'); };
+      window.saveApiKeyFromGuide = function () { closeModal('modal-ai-guide'); };
 
       // =====================================================================
       // 11B. QUẢN LÝ HẠN MỨC CHI TIÊU, SỔ NỢ & MỤC TIÊU ĐỂ DÀNH
