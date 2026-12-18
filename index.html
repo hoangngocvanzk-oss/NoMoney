@@ -6070,15 +6070,19 @@
             else reject(new Error((result && result.error) || 'AI chưa xử lý được yêu cầu.'));
           };
           function cleanup(){ if(timer)clearInterval(timer); delete window[callbackName]; }
-          const timer = setInterval(function(){
+          function pollResult(){
+            if(finished) return;
             attempts++;
             const script=document.createElement('script');
             script.src=FEEDBACK_WEBHOOK_URL+'?action=ai_result&rid='+encodeURIComponent(rid)+'&callback='+encodeURIComponent(callbackName)+'&t='+Date.now();
             script.onerror=function(){script.remove();};
             script.onload=function(){script.remove();};
             document.head.appendChild(script);
-            if(attempts>=35 && !finished){finished=true;cleanup();reject(new Error('AI phản hồi quá lâu. Thử lại sau.'));}
-          },900);
+            if(attempts>=55 && !finished){finished=true;cleanup();reject(new Error('AI đang quá tải hoặc mạng phản hồi chậm. Nội dung vẫn được giữ lại; mày có thể thử lại sau.'));}
+          }
+          // Kiểm tra kết quả ngay, sau đó mới lặp; không bắt người dùng chờ chu kỳ đầu.
+          pollResult();
+          const timer = setInterval(pollResult,700);
         });
       }
 
