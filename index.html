@@ -2668,16 +2668,6 @@
           </div>
         </div>
 
-        <!-- NHÓM 3: TRỢ LÝ GEMINI AI -->
-        <div class="util-section-label">Trợ lý AI đọc hóa đơn</div>
-        <div class="settings-group-card" style="padding-top:11px; padding-bottom:11px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
-            <div style="font-size:13px;font-weight:800;">✨ AI NoMoney</div>
-            <span id="tools-ai-status-chip" class="status-chip unlocked">✨ Dùng AI chung</span>
-          </div>
-          <div style="font-size:11.5px;line-height:1.5;color:var(--ink-500);">AI được cung cấp sẵn bởi NoMoney. Không cần tự tạo hoặc nhập API key. Mỗi thiết bị có hạn mức sử dụng hằng ngày.</div>
-        </div>
-
         <!-- NHÓM 4: LƯU TRỮ & ĐỒNG BỘ (GỘP GỌN 1 MỤC DUY NHẤT) -->
         <div class="util-section-label">Lưu trữ &amp; Đồng bộ dữ liệu</div>
         <div class="settings-group-card" style="padding-top:11px; padding-bottom:6px;">
@@ -2789,22 +2779,16 @@
           <button type="button" id="m-type-income" class="seg-tab-btn" onclick="setManualTxType('income')">↓ Thu nhập</button>
         </div>
         <div class="form-group">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <label class="form-label" style="margin:0;">Số tiền</label>
-            <select id="m-tx-unit" class="form-select" style="width:auto;min-width:112px;height:32px;font-size:12px;" aria-label="Đơn vị nhập tiền">
-              <option value="thousand" selected>Nghìn đồng</option>
-              <option value="vnd">VNĐ chính xác</option>
-            </select>
-          </div>
-          <input type="number" id="m-tx-amount" class="form-input" inputmode="numeric" placeholder="Ví dụ: 15 = 15.000đ" />
+          <label class="form-label" style="margin:0 0 7px;">Số tiền (VNĐ)</label>
+          <input type="text" id="m-tx-amount" class="form-input" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 15.000 hoặc 15k" />
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(10)">10k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(15)">15k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(20)">20k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(30)">30k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(50)">50k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(100)">100k</button>
-            <button type="button" class="filter-pill" onclick="setManualAmountPreset(200)">200k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(10000)">10k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(15000)">15k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(20000)">20k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(30000)">30k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(50000)">50k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(100000)">100k</button>
+            <button type="button" class="filter-pill" onclick="setManualAmountPreset(200000)">200k</button>
           </div>
         </div>
         <div class="form-row-2">
@@ -2834,26 +2818,6 @@
         <div class="form-group">
           <label class="form-label">Ghi chú</label>
           <input type="text" id="m-tx-note" class="form-input" autocomplete="off" placeholder="Ăn trưa, nạp game, đổ xăng..." />
-        </div>
-        <div class="form-group" style="padding:11px;border:1px solid var(--sand-line-strong);border-radius:15px;background:var(--porcelain);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
-            <label class="form-label" style="margin:0;">✨ Nhập nhanh bằng AI</label>
-            <span style="font-size:10px;color:var(--ink-500);font-weight:700;">AI NoMoney</span>
-          </div>
-          <textarea id="m-ai-text" class="form-input" rows="2" style="resize:vertical;min-height:58px;" placeholder="Ví dụ: sáng ăn cơm 30 nghìn, mua xúc xích 12 nghìn"></textarea>
-          <div style="display:flex;gap:7px;margin-top:7px;">
-            <button type="button" class="btn btn-soft" style="flex:1;" id="m-ai-voice-btn" onclick="startManualVoiceInput()">🎙️ Bắt đầu nói</button>
-            <button type="button" class="btn btn-ai" style="flex:1;" id="m-ai-parse-btn" onclick="parseManualAiInput()">✨ Phân tích</button>
-          </div>
-          <div id="m-ai-voice-status" aria-live="polite" style="display:none;margin-top:9px;padding:10px 12px;border-radius:12px;background:#f2eee5;border:1px solid #d9cfbd;color:#40372d;align-items:center;gap:10px;">
-            <span id="m-ai-voice-dot" style="width:10px;height:10px;border-radius:50%;background:#999;display:inline-block;flex:0 0 auto;"></span>
-            <span id="m-ai-voice-label" style="font-size:12px;font-weight:700;flex:1;">Đang chờ micro</span>
-            <span id="m-ai-voice-bars" style="display:none;align-items:center;gap:3px;height:22px;"><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" id="m-ai-voice-stop" class="btn btn-soft" style="padding:5px 10px;font-size:11px;" onclick="stopManualVoiceInput()">Dừng</button>
-          </div>
-          <div id="m-ai-voice-interim" style="display:none;margin-top:5px;color:var(--ink-500);font-size:12px;line-height:1.4;"></div>
-          <div id="m-ai-preview" style="display:none;margin-top:9px;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--sand-line);font-size:12px;"></div>
-          <button type="button" id="m-ai-apply-btn" class="btn btn-primary" style="display:none;width:100%;margin-top:7px;" onclick="applyManualAiResult()">Dùng kết quả này</button>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--slate-700); margin-bottom:10px;">
           <input type="checkbox" id="m-tx-hide" />
@@ -6003,213 +5967,27 @@
         }
       };
 
-      let manualAiParsedResult = null;
-      let manualSpeechRecognition = null;
-      let manualSpeechActive = false;
-      let manualSpeechRestartTimer = null;
-      let manualSpeechFinalText = '';
-
-      function setManualVoiceUi(active, label, interim) {
-        const status=document.getElementById('m-ai-voice-status');
-        const dot=document.getElementById('m-ai-voice-dot');
-        const text=document.getElementById('m-ai-voice-label');
-        const bars=document.getElementById('m-ai-voice-bars');
-        const stop=document.getElementById('m-ai-voice-stop');
-        const btn=document.getElementById('m-ai-voice-btn');
-        const live=document.getElementById('m-ai-voice-interim');
-        if(!document.getElementById('nm-voice-animation-style')){
-          const st=document.createElement('style');st.id='nm-voice-animation-style';
-          st.textContent='@keyframes nmVoiceWave{0%,100%{height:5px;opacity:.55}50%{height:19px;opacity:1}}#m-ai-voice-bars i{display:block;width:3px;height:7px;border-radius:5px;background:#d64e43;animation:nmVoiceWave .7s ease-in-out infinite}#m-ai-voice-bars i:nth-child(2){animation-delay:.12s}#m-ai-voice-bars i:nth-child(3){animation-delay:.24s}#m-ai-voice-bars i:nth-child(4){animation-delay:.36s}#m-ai-voice-bars i:nth-child(5){animation-delay:.48s}';document.head.appendChild(st);
-        }
-        if(status) status.style.display=(active || label) ? 'flex' : 'none';
-        if(dot){dot.style.background=active?'#dc5147':'#999';dot.style.boxShadow=active?'0 0 0 5px rgba(220,81,71,.14)':'none';}
-        if(text) text.textContent=label || (active?'Đang nghe...':'');
-        if(bars) bars.style.display=active?'flex':'none';
-        if(stop) stop.style.display=active?'inline-flex':'none';
-        if(btn){btn.textContent=active?'⏹ Dừng nói':'🎙️ Bắt đầu nói';btn.setAttribute('aria-pressed',active?'true':'false');}
-        if(live){live.style.display=interim?'block':'none';live.textContent=interim?'Đang nhận diện: '+interim:'';}
-      }
-
-      window.stopManualVoiceInput = function () {
-        manualSpeechActive=false;
-        if(manualSpeechRestartTimer){clearTimeout(manualSpeechRestartTimer);manualSpeechRestartTimer=null;}
-        if(manualSpeechRecognition){try{manualSpeechRecognition.stop();}catch(e){}}
-        setManualVoiceUi(false, 'Đã dừng nghe. Nội dung đã nhận được giữ nguyên.');
-      };
-
       window.setManualAmountPreset = function (value) {
-        const unit = document.getElementById('m-tx-unit');
         const amount = document.getElementById('m-tx-amount');
-        if (unit) unit.value = 'thousand';
-        if (amount) amount.value = String(value);
+        if (amount) { amount.value = String(value); amount.focus(); }
       };
 
-      function getAiCategoryChoices(flow) {
-        const tree = ensureCategoryTree(state.categoryTree);
-        return (tree[flow] || []).map(function (g) {
-          return (Array.isArray(g.subs) && g.subs.length ? g.subs : [g.parent]).map(function(sub){ return String(g.parent || '') + ' · ' + String(sub || g.parent); });
-        });
+      // 15.000 means fifteen thousand; 15k means fifteen thousand; 15 means fifteen.
+      function parseManualAmount(value) {
+        let raw = String(value == null ? '' : value).trim().toLocaleLowerCase('vi');
+        if (!raw) return 0;
+        const hasK = /k$/.test(raw);
+        raw = raw.replace(/\s/g, '').replace(/k$/, '');
+        if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) raw = raw.replace(/[.,]/g, '');
+        else raw = raw.replace(/,/g, '.');
+        const n = Number(raw);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return Math.round(n * (hasK ? 1000 : 1));
       }
-
-      function callNoMoneyAi(payload) {
-        return new Promise(function (resolve, reject) {
-          const rid = 'nm_' + Date.now() + '_' + Math.random().toString(36).slice(2,9);
-          payload.action = 'nomoney_ai_parse';
-          payload.rid = rid;
-          payload.uid = DEVICE_UID;
-          const cats = (getAiCategoryChoices('expense') || []).concat(getAiCategoryChoices('income') || []);
-          payload.categories = cats.slice(0,100);
-          fetch(FEEDBACK_WEBHOOK_URL, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});
-          let attempts = 0, finished = false;
-          const callbackName = 'nmAiCb_' + rid.replace(/[^A-Za-z0-9_]/g,'');
-          window[callbackName] = function (result) {
-            if (finished) return;
-            if (result && result.pending) return;
-            finished = true; cleanup();
-            if (result && result.ok) resolve(result);
-            else reject(new Error((result && result.error) || 'AI chưa xử lý được yêu cầu.'));
-          };
-          function cleanup(){ if(timer)clearInterval(timer); delete window[callbackName]; }
-          function pollResult(){
-            if(finished) return;
-            attempts++;
-            const script=document.createElement('script');
-            script.src=FEEDBACK_WEBHOOK_URL+'?action=ai_result&rid='+encodeURIComponent(rid)+'&callback='+encodeURIComponent(callbackName)+'&t='+Date.now();
-            script.onerror=function(){script.remove();};
-            script.onload=function(){script.remove();};
-            document.head.appendChild(script);
-            if(attempts>=55 && !finished){finished=true;cleanup();reject(new Error('AI đang quá tải hoặc mạng phản hồi chậm. Nội dung vẫn được giữ lại; mày có thể thử lại sau.'));}
-          }
-          // Kiểm tra kết quả ngay, sau đó mới lặp; không bắt người dùng chờ chu kỳ đầu.
-          pollResult();
-          const timer = setInterval(pollResult,700);
-        });
-      }
-
-      window.startManualVoiceInput = function () {
-        if (manualSpeechActive) { window.stopManualVoiceInput(); return; }
-        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!Speech) { showToast('Trình duyệt chưa hỗ trợ nhập giọng nói. Hãy nhập chữ.'); return; }
-        const box=document.getElementById('m-ai-text');
-        manualSpeechFinalText = box ? box.value.trim() : '';
-        manualSpeechActive=true;
-        setManualVoiceUi(true, 'Đang nghe. Nói xong bấm Dừng nói.', '');
-
-        function createRecognition() {
-          if(!manualSpeechActive) return;
-          try {
-            const recognition = new Speech();
-            manualSpeechRecognition = recognition;
-            recognition.lang = 'vi-VN';
-            recognition.interimResults = true;
-            recognition.continuous = true;
-            recognition.maxAlternatives = 1;
-            recognition.onresult = function(event){
-              let interim='';
-              for(let i=event.resultIndex;i<event.results.length;i++){
-                const transcript=event.results[i][0] && event.results[i][0].transcript ? event.results[i][0].transcript.trim() : '';
-                if(event.results[i].isFinal && transcript){
-                  manualSpeechFinalText=(manualSpeechFinalText ? manualSpeechFinalText+' ' : '')+transcript;
-                  if(box) box.value=manualSpeechFinalText;
-                } else if(transcript) interim += (interim?' ':'')+transcript;
-              }
-              setManualVoiceUi(true, 'Đang nghe. Bấm Dừng nói khi hoàn tất.', interim);
-            };
-            recognition.onerror = function(event){
-              const fatal=['not-allowed','service-not-allowed','audio-capture'].indexOf(event && event.error)>=0;
-              if(fatal){
-                manualSpeechActive=false;
-                setManualVoiceUi(false, event.error==='audio-capture'?'Không tìm thấy micro. Kiểm tra thiết bị.':'Micro chưa được cấp quyền. Cho phép Chrome dùng micro rồi thử lại.');
-                return;
-              }
-              setManualVoiceUi(manualSpeechActive, 'Micro bị gián đoạn, đang thử kết nối lại...');
-            };
-            recognition.onend = function(){
-              if(manualSpeechActive){
-                setManualVoiceUi(true, 'Đang nối lại micro...', '');
-                if(manualSpeechRestartTimer) clearTimeout(manualSpeechRestartTimer);
-                manualSpeechRestartTimer=setTimeout(function(){manualSpeechRestartTimer=null;createRecognition();},350);
-              } else {
-                setManualVoiceUi(false, 'Đã dừng nghe. Nội dung đã nhận được giữ nguyên.');
-              }
-            };
-            recognition.start();
-          } catch(e){
-            manualSpeechActive=false;
-            setManualVoiceUi(false, 'Không thể mở micro. Kiểm tra quyền micro hoặc nhập chữ.');
-          }
-        }
-        createRecognition();
-      };
-
-      window.parseManualAiInput = async function () {
-        const textInput=document.getElementById('m-ai-text');
-        const textValue=(textInput && textInput.value || '').trim();
-        if(!textValue){showToast('Hãy nhập nội dung hoặc nói trước.');return;}
-        const btn=document.getElementById('m-ai-parse-btn');
-        if(btn){btn.disabled=true;btn.textContent='Đang phân tích...';}
-        try {
-          const response=await callNoMoneyAi({text:textValue});
-          manualAiParsedResult=response.result;
-          const r=manualAiParsedResult;
-          const preview=document.getElementById('m-ai-preview');
-          if(preview){
-            preview.style.display='block';
-            preview.innerHTML='<b>'+(r.type==='income'?'Thu nhập':'Chi tiêu')+'</b> · <b>'+escapeHtml(formatCurrency(r.amount))+'</b><br>'+escapeHtml(r.category || 'Chưa xác định danh mục')+'<br><span style="color:var(--ink-500)">'+escapeHtml(r.note || textValue)+'</span>'+(r.needsReview?'<br><b style="color:#b45309">Cần kiểm tra lại số tiền hoặc nội dung.</b>':'');
-          }
-          const apply=document.getElementById('m-ai-apply-btn');
-          if(apply)apply.style.display='block';
-          showToast('AI đã phân tích. Kiểm tra trước khi áp dụng.');
-        } catch(err){showToast('AI: '+(err.message||'Có lỗi xảy ra'));}
-        finally{if(btn){btn.disabled=false;btn.textContent='✨ Phân tích';}}
-      };
-
-      function applyAiCategoryToPicker(prefix, flow, aiCategory) {
-        const target=String(aiCategory||'').toLocaleLowerCase('vi');
-        if(!target)return false;
-        const tree=ensureCategoryTree(state.categoryTree);
-        let selected='';
-        (tree[flow]||[]).some(function(g){
-          const parent=String(g.parent||'');
-          const subs=Array.isArray(g.subs)?g.subs:[];
-          for(let i=0;i<subs.length;i++){
-            const full=parent+' · '+subs[i];
-            if(full.toLocaleLowerCase('vi')===target || target.indexOf(String(subs[i]).toLocaleLowerCase('vi'))>=0 || target.indexOf(parent.toLocaleLowerCase('vi'))>=0){selected=full;return true;}
-          }
-          return false;
-        });
-        if(!selected)return false;
-        const bits=selected.split(' · '), parent=bits[0], sub=bits.slice(1).join(' · ');
-        const parentSel=document.getElementById(prefix+'-tx-parent-cat');
-        if(parentSel){parentSel.value=parent;onParentCategoryChange(prefix);}
-        const hidden=document.getElementById(prefix+'-tx-category');
-        if(hidden)hidden.value=selected;
-        renderSubCategoryChips(prefix,parent,sub);
-        return true;
-      }
-
-      window.applyManualAiResult = function () {
-        const r=manualAiParsedResult;
-        if(!r || !r.amount || r.amount<=0){showToast('AI chưa xác định được số tiền. Hãy nhập lại.');return;}
-        setManualTxType(r.type==='income'?'income':'expense');
-        const unit=document.getElementById('m-tx-unit');
-        const amount=document.getElementById('m-tx-amount');
-        if(unit)unit.value='vnd';
-        if(amount)amount.value=String(Math.round(r.amount));
-        const note=document.getElementById('m-tx-note');
-        if(note)note.value=r.note || (document.getElementById('m-ai-text').value||'').trim();
-        applyAiCategoryToPicker('m',r.type==='income'?'income':'expense',r.category);
-        showToast('Đã điền thông tin. Bấm Lưu giao dịch để xác nhận.');
-      };
 
       window.openManualTxModal = function () {
         setManualTxType('expense');
         document.getElementById('m-tx-amount').value = '';
-        document.getElementById('m-tx-unit').value = 'thousand';
-        document.getElementById('m-ai-text').value = '';
-        document.getElementById('m-ai-preview').style.display = 'none';
-        document.getElementById('m-ai-apply-btn').style.display = 'none';
-        manualAiParsedResult = null;
         document.getElementById('m-tx-note').value = '';
         document.getElementById('m-tx-date').value = getTodayISO();
         document.getElementById('m-tx-time').value = getNowTimeStr();
@@ -6226,9 +6004,7 @@
       };
 
       window.saveManualTx = function () {
-        const rawAmount = Math.max(0, Number(document.getElementById('m-tx-amount').value) || 0);
-        const amountUnit = document.getElementById('m-tx-unit').value;
-        const amount = Math.round(rawAmount * (amountUnit === 'thousand' ? 1000 : 1));
+        const amount = parseManualAmount(document.getElementById('m-tx-amount').value);
         if (amount <= 0 || !Number.isSafeInteger(amount)) { showToast('⚠️ Nhập số tiền hợp lệ!'); return; }
         const walletId = document.getElementById('m-tx-wallet').value;
         const category = document.getElementById('m-tx-category').value || '💸 Chi khác · Chi khác';
