@@ -2303,7 +2303,7 @@
     }
 
     /* =====================================================================
-       v5.0 — GIAO DIỆN PHẲNG, THỰC DỤNG (ghi đè lớp style phía trên)
+       v5.1 — GIAO DIỆN PHẲNG, THỰC DỤNG (ghi đè lớp style phía trên)
        Chỉ đổi cách hiển thị. Không đổi ID, hàm hay dữ liệu.
        ===================================================================== */
     :root {
@@ -2471,6 +2471,93 @@
     @media (min-width: 700px) {
       .bottom-nav { left: 50%; right: auto; width: 520px; transform: translateX(-50%); }
     }
+  
+    /* =====================================================
+       v5.1 — LÀM GIAO DIỆN PHONG PHÚ HƠN (vẫn phẳng, không lòe loẹt)
+       ===================================================== */
+    :root {
+      --nm-bg: #F1F0EA;
+      --nm-card: #FFFFFF;
+      --nm-line: #E7E4DA;
+      --nm-income: #1F8A5B;
+      --nm-expense: #D2553D;
+      --nm-sand: #F6F3EA;
+      --nm-sh1: 0 1px 2px rgba(31,45,40,.05), 0 4px 14px rgba(31,45,40,.05);
+      --nm-sh2: 0 2px 4px rgba(31,45,40,.06), 0 12px 28px rgba(31,45,40,.10);
+    }
+    body { background: var(--nm-bg); }
+
+    /* Header: logo xanh + tên rõ hơn */
+    .app-header { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--nm-line); }
+    .app-header .brand-mark, .app-header [class*="logo"] { box-shadow: 0 2px 8px rgba(30,58,50,.25); }
+    .version-pill { background: var(--nm-sand); border: 1px solid var(--nm-line); color: var(--forest-700); font-weight: 700; }
+
+    /* Thẻ chủ ví: thêm viền màu nhấn bên trái */
+    .owner-bar { border: 1px solid var(--nm-line); box-shadow: var(--nm-sh1); position: relative; overflow: hidden; }
+    .owner-bar::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: #D9A441; }
+    .owner-avatar { background: #E6EFEB; color: var(--forest-800); }
+
+    /* Thẻ tổng tài sản: có chiều sâu, vòng tròn trang trí, số lớn */
+    .hero-card {
+      position: relative; overflow: hidden; border-radius: 22px;
+      background: linear-gradient(155deg, #1B3A31 0%, #244B3F 55%, #2C5A4B 100%);
+      box-shadow: var(--nm-sh2);
+    }
+    .hero-card::before, .hero-card::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-card::before { width: 220px; height: 220px; right: -70px; top: -90px; background: rgba(255,255,255,.06); }
+    .hero-card::after { width: 140px; height: 140px; right: 40px; bottom: -80px; background: rgba(217,164,65,.14); }
+    .hero-card > * { position: relative; z-index: 1; }
+    .hero-top-label { letter-spacing: .06em; }
+    .hero-balance { font-size: clamp(34px, 10vw, 44px); letter-spacing: -.02em; }
+    .hero-stat-box { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.10); border-radius: 14px; }
+    .hero-stat-label { color: rgba(255,255,255,.75); }
+    .hero-ratio-track { background: rgba(255,255,255,.16); height: 8px; border-radius: 8px; }
+    .hero-ratio-fill { background: linear-gradient(90deg, #7CE0A8, #D9A441); border-radius: 8px; }
+    .hero-eye-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+
+    /* Lối tắt: chấm màu để dễ phân biệt */
+    .quick-hub-pill { background: var(--nm-card); border: 1px solid var(--nm-line); box-shadow: var(--nm-sh1); position: relative; }
+    .quick-hub-pill:nth-child(1)::before, .quick-hub-pill:nth-child(2)::before, .quick-hub-pill:nth-child(3)::before {
+      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px;
+    }
+    .quick-hub-pill:nth-child(1)::before { background: #3C7DD9; }
+    .quick-hub-pill:nth-child(2)::before { background: #D9A441; }
+    .quick-hub-pill:nth-child(3)::before { background: #1F8A5B; }
+
+    .quick-hub-pill { padding-left: 6px; padding-right: 6px; font-size: 13px; white-space: nowrap; }
+    .quick-hub-pill::before { flex: 0 0 8px; }
+
+    /* Tiêu đề từng khu: vạch nhấn nhỏ */
+    .section-title { position: relative; padding-left: 12px; }
+    .section-title::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 4px; background: var(--forest-700); }
+
+    /* Danh sách ví: thẻ nổi nhẹ, mỗi ví một màu icon */
+    .wallet-item { background: var(--nm-card); border: 1px solid var(--nm-line); box-shadow: var(--nm-sh1); border-radius: 18px; }
+    .wallet-icon-box { border: none; border-radius: 14px; background: #EEF3F0; }
+    .wallet-list .wallet-item:nth-child(4n+1) .wallet-icon-box { background: #E6F1EB; }
+    .wallet-list .wallet-item:nth-child(4n+2) .wallet-icon-box { background: #E5EDF9; }
+    .wallet-list .wallet-item:nth-child(4n+3) .wallet-icon-box { background: #FBF0D9; }
+    .wallet-list .wallet-item:nth-child(4n+4) .wallet-icon-box { background: #F8E6E1; }
+    .wallet-bal { font-weight: 800; letter-spacing: -.01em; }
+    .wallet-default-tag { background: #FBF0D9; color: #8A5A0B; border: none; }
+
+    /* Giao dịch: ô icon tô màu theo thu / chi */
+    .tx-item { background: var(--nm-card); border: 1px solid var(--nm-line); border-radius: 16px; box-shadow: var(--nm-sh1); }
+
+    /* Thanh điều hướng: nổi nhẹ, mục đang chọn rõ ràng */
+    .bottom-nav, nav.bottom-nav { box-shadow: 0 -6px 24px rgba(31,45,40,.07); }
+    .nav-btn.active { background: #E6EFEB; color: var(--forest-800); }
+    .nav-btn.active .nav-icon { color: var(--forest-800); }
+    .nav-btn.nav-center, .nav-center-btn { box-shadow: 0 6px 16px rgba(30,58,50,.35), 0 0 0 5px var(--nm-bg); }
+
+    /* Nút chính */
+    .btn:not(.btn-soft):not(.btn-ghost):not(.btn-danger) { box-shadow: 0 1px 2px rgba(30,58,50,.2); }
+    .form-input:focus, .form-select:focus { border-color: var(--forest-700); box-shadow: 0 0 0 3px rgba(30,58,50,.14); }
+
+    /* Màn hình rộng */
+    @media (min-width: 700px) {
+      .hero-card { border-radius: 24px; }
+    }
   </style>
 </head>
 <body>
@@ -2488,7 +2575,7 @@
               </svg>
             </span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v5.0</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v5.1</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
             <button type="button" id="header-undo-btn" class="header-undo-btn" style="display:none;" title="Hoàn tác" aria-label="Hoàn tác" onclick="undoLastAction()"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -2853,7 +2940,7 @@
         <div class="settings-group-card">
           <div class="settings-row">
             <div class="settings-row-main">
-              <div class="settings-row-title">Phiên bản <span style="color:var(--forest-700);">v5.0</span></div>
+              <div class="settings-row-title">Phiên bản <span style="color:var(--forest-700);">v5.1</span></div>
               <div class="settings-row-sub">Làm mới ứng dụng (giữ nguyên dữ liệu)</div>
             </div>
             <button type="button" class="btn btn-sm btn-soft" onclick="forceReloadLatestVersion()">Cập nhật</button>
@@ -3737,7 +3824,7 @@
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v5.0';
+      const APP_VERSION = 'v5.1';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -7599,6 +7686,32 @@
           writeShadowVault(state);
           syncDataToGoogleSheet(false, true);
         }
+      });
+
+      // Tự kiểm tra bản mới mỗi lần mở app (bỏ qua cache của WebView/GitHub Pages).
+      // Nếu bản trên máy cũ hơn bản mới nhất thì tự tải lại đúng 1 lần, dữ liệu trong máy được giữ nguyên.
+      function nmAutoUpdateCheck() {
+        try {
+          if (!/^https?:/i.test(window.location.protocol)) return;
+          const u = new URL(window.location.href);
+          u.searchParams.set('_chk', Date.now());
+          fetch(u.toString(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+            const m = t && t.match(/const APP_VERSION = '([^']+)'/);
+            if (!m || m[1] === APP_VERSION) return;
+            let tried = '';
+            try { tried = sessionStorage.getItem('nm_update_tried') || ''; } catch (e) {}
+            if (tried === m[1]) return; // đã thử rồi, không lặp vô hạn
+            try { sessionStorage.setItem('nm_update_tried', m[1]); } catch (e) {}
+            try { if (hasMeaningfulData(state)) writeShadowVault(state); } catch (e) {}
+            const go = new URL(window.location.href);
+            go.searchParams.set('v', Date.now());
+            window.location.replace(go.toString());
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      setTimeout(nmAutoUpdateCheck, 800);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') setTimeout(nmAutoUpdateCheck, 300);
       });
     })();
   </script>
