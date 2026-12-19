@@ -10,7 +10,7 @@
   <title>NoMoney - Sổ Thu Chi, Chụp Locket & Đếm Tiền Mặt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. BẢO VỆ KHUNG APP & CHẤT LIỆU GIẤY THỦ CÔNG (ARTISANAL PAPER CANVAS)
@@ -2301,6 +2301,176 @@
       gap: 7px;
       padding: 6px 0 10px;
     }
+
+    /* =====================================================================
+       v5.0 — GIAO DIỆN PHẲNG, THỰC DỤNG (ghi đè lớp style phía trên)
+       Chỉ đổi cách hiển thị. Không đổi ID, hàm hay dữ liệu.
+       ===================================================================== */
+    :root {
+      --paper-bg: #F4F3EF;
+      --paper-warm: #ECEAE3;
+      --porcelain: #FFFFFF;
+      --porcelain-soft: #FFFFFF;
+      --gold-500: var(--forest-700);
+      --gold-400: var(--forest-700);
+      --gold-300: #CFDCD6;
+      --gold-100: #EAF0ED;
+      --terracotta-600: #C0392B;
+      --font-display: var(--font-sans);
+      --card-shadow: none;
+      --float-shadow: 0 6px 18px rgba(28, 25, 23, 0.14);
+      --sand-line: rgba(28, 25, 23, 0.09);
+      --sand-line-strong: rgba(28, 25, 23, 0.16);
+    }
+
+    html, body { background: var(--paper-bg); }
+    body::before { background: var(--paper-bg); bottom: 0; min-height: 100vh; }
+    body::after { display: none; }
+    #nomoney-app { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+
+    .nm-ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: block; }
+
+    /* Header */
+    .app-header { background: var(--paper-bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--sand-line); padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; }
+    .brand-crest { width: 30px; height: 30px; background: var(--forest-800); border: none; box-shadow: none; border-radius: 9px; }
+    .brand-crest svg { stroke: #FFFFFF; }
+    .brand-crest svg circle { fill: #FFFFFF; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+    .version-pill { font-size: 11px; background: transparent; }
+    .header-bug-btn, .header-undo-btn, .header-redo-btn {
+      width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 12px;
+      background: #FFFFFF; border: 1px solid var(--sand-line-strong); box-shadow: none; color: var(--ink-700);
+    }
+    .header-undo-btn, .header-redo-btn { display: inline-flex; }
+    .header-undo-btn[style*="none"], .header-redo-btn[style*="none"] { display: none !important; }
+
+    /* Khối chủ ví + thẻ tổng tài sản */
+    .main-container { padding-top: 12px; }
+    .owner-bar { box-shadow: none; border-radius: 16px; background: #FFFFFF; }
+    .owner-avatar { background: var(--paper-warm); border: none; border-radius: 12px; color: var(--forest-800); }
+    .hero-card { background: var(--forest-800); border: none; box-shadow: none; border-radius: 20px; padding: 18px 16px 16px; }
+    .hero-topo-art { display: none; }
+    .hero-top-label { color: rgba(255,255,255,0.72); font-size: 12px; letter-spacing: 0.4px; }
+    .hero-eye-btn { min-height: 36px; padding: 6px 14px; font-size: 12px; background: rgba(255,255,255,0.12); border: none; }
+    .hero-balance { font-family: var(--font-sans); font-size: 34px; font-weight: 800; letter-spacing: -0.8px; text-shadow: none; margin: 6px 0 14px; }
+    .hero-stat-box { background: rgba(0,0,0,0.20); border: none; border-radius: 14px; padding: 11px 12px; }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .hero-stat-val { font-size: 16px; }
+    .hero-ratio-track { background: rgba(255,255,255,0.16); }
+    .hero-ratio-fill { background: #86EFAC; }
+
+    /* Thẻ, nút, ô nhập */
+    .card, .wallet-item, .settings-group-card, .budget-card, .plan-item-card, .report-cat-row, .util-tile {
+      box-shadow: none; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--sand-line);
+    }
+    .card { padding: 14px; }
+    .section-title { font-size: 15px; }
+    .btn { min-height: 44px; border-radius: 12px; font-size: 14px; box-shadow: none; padding: 10px 16px; }
+    .btn-sm { min-height: 44px; font-size: 13px; padding: 8px 14px; border-radius: 12px; }
+    .btn-primary { background: var(--forest-800); border: none; color: #FFFFFF; box-shadow: none; }
+    .btn-blue, .btn-soft { background: #FFFFFF; border: 1px solid var(--sand-line-strong); box-shadow: none; color: var(--ink-900); }
+    .btn-danger-soft { background: #FFFFFF; border: 1px solid rgba(192, 57, 43, 0.35); color: var(--terracotta-600); }
+    .btn-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; }
+    .icon-action-btn { width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; color: var(--ink-700); }
+    .icon-action-btn.del { background: #FFFFFF; color: var(--terracotta-600); border-color: rgba(192,57,43,0.3); }
+    .tx-mini-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; opacity: 1; color: var(--ink-500); padding: 0; }
+    .form-input, .form-select { height: 46px; font-size: 16px; border-radius: 12px; }
+    .form-textarea { font-size: 16px; border-radius: 12px; }
+    .form-label { font-size: 12.5px; }
+    .filter-pill { min-height: 40px; display: inline-flex; align-items: center; font-size: 13px; padding: 6px 14px; }
+    .filter-pill.active, .cat-sub-chip.active { background: var(--forest-800); border-color: var(--forest-800); }
+    .cat-sub-chip { min-height: 38px; font-size: 13px; padding: 6px 12px; }
+    .cat-sub-chip.add-new { background: var(--paper-warm); color: var(--ink-700); border-color: var(--sand-line-strong); }
+    .seg-tab-btn { min-height: 44px; font-size: 13px; }
+    .seg-tab-btn.active.memory { color: var(--forest-700); }
+    .modal-close-btn { width: 44px; height: 44px; }
+    .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28, 25, 23, 0.5); }
+    .modal-sheet { background: #FFFFFF; border-radius: 22px; box-shadow: none; }
+    .wallet-default-tag, .wallet-today-badge, .tx-wallet-pill, .budget-status-tag, .debt-pill { font-size: 11px; }
+    .wallet-icon-box, .tx-cat-icon, .util-tile-icon { background: var(--paper-warm); border: none; color: var(--forest-800); }
+    .wallet-bal { font-size: 16px; font-weight: 800; }
+
+    /* Giao dịch gần đây / sổ */
+    .recent-day-group { background: transparent; border: none; padding: 4px 0; }
+    .recent-day-header { font-size: 13px; color: var(--ink-700); min-height: 36px; }
+    .recent-day-items { border-left: none; padding-left: 0; margin-left: 0; }
+    .tx-item { box-shadow: none; padding: 11px 12px; border-radius: 14px; }
+    .tx-item.is-hidden-tx { background: var(--paper-warm); }
+    .tx-note { font-size: 14px; }
+    .tx-meta { font-size: 12px; }
+    .tx-amount { font-size: 14px; }
+    .tx-amount.memory { color: var(--ink-500); font-size: 12px; }
+    .tx-locket-thumb { transform: none; border: 1px solid var(--sand-line-strong); box-shadow: none; border-radius: 10px; }
+    .cal-cell { min-height: 50px; }
+    .cal-cell.today { border: 1.5px solid var(--forest-700); background: #FFFFFF; }
+    .cal-cell.selected { background: var(--forest-800); border-color: var(--forest-800); }
+    .cal-cell.selected .cal-day-dots div { color: #FFFFFF !important; }
+    .cal-day-dots { font-size: 10px; }
+    .cal-weekday { font-size: 12px; }
+
+    /* Đếm tiền */
+    .denom-table-head, .denom-row { grid-template-columns: 82px 1fr 88px; }
+    .denom-badge { font-size: 12px; box-shadow: none; }
+    .step-btn { width: 38px; height: 38px; }
+    .step-input { width: 42px; height: 38px; font-size: 14px; }
+    .denom-sub { font-size: 12.5px; }
+
+    /* Thanh điều hướng dưới: phẳng, bám cạnh dưới màn hình */
+    .bottom-nav {
+      left: 0; right: 0; padding: 0 0 env(safe-area-inset-bottom, 0px);
+      bottom: calc(0px - var(--wv-bottom-fix, 0px));
+      background: #FFFFFF; border-top: 1px solid var(--sand-line-strong); pointer-events: auto;
+    }
+    .bottom-nav-wrap { max-width: 520px; }
+    .bottom-nav-inner {
+      height: 64px; padding: 4px 6px; border-radius: 0; background: transparent; border: none; box-shadow: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .nav-btn { height: 54px; border-radius: 12px; font-size: 12px; gap: 3px; color: var(--ink-500); }
+    .nav-btn .nav-icon { display: flex; align-items: center; justify-content: center; }
+    .nav-btn.active { background: var(--forest-50); border-color: transparent; color: var(--forest-800); }
+    .nav-plus-btn { width: 50px; height: 50px; background: var(--forest-800); border: none; color: #FFFFFF; box-shadow: none; }
+    .nav-plus-btn.open { background: var(--terracotta-600); border: none; }
+    .quick-menu-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28, 25, 23, 0.35); }
+    .quick-pop-menu { bottom: 80px; }
+    .quick-pop-btn { width: 60px; height: 60px; box-shadow: var(--float-shadow); }
+    .quick-pop-btn.camera { background: var(--forest-800); border: none; color: #FFFFFF; }
+    .quick-pop-btn.manual { background: #FFFFFF; color: var(--forest-800); }
+    .quick-pop-icon, .quick-pop-btn.manual .quick-pop-icon, .quick-pop-btn.camera .quick-pop-icon { background: transparent; }
+    .quick-pop-icon .nm-ico { width: 26px; height: 26px; }
+
+    /* Toast */
+    .toast-banner {
+      bottom: calc(80px + env(safe-area-inset-bottom, 0px) - var(--wv-bottom-fix, 0px));
+      background: #1F2421; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; box-shadow: var(--float-shadow);
+      font-size: 13px; padding: 9px 16px;
+    }
+    .toast-undo-btn, .toast-redo-btn { background: #FFFFFF; border: none; min-height: 28px; padding: 4px 11px; }
+
+    /* Camera Locket: giữ bố cục, bỏ ánh vàng và kính mờ */
+    #modal-camera.open { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(16, 20, 18, 0.94); }
+    .locket-frame { box-shadow: none; border: 3px solid #FFFFFF; border-radius: 32px; background: #1F2421; }
+    .locket-glass-chip { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(16,20,18,0.78); border-color: rgba(255,255,255,0.35); min-height: 36px; font-size: 12px; }
+    .locket-caption-input { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(16,20,18,0.72); border-color: rgba(255,255,255,0.35); font-size: 14px; }
+    .locket-shutter-ring { border-color: #FFFFFF; box-shadow: none; }
+    .locket-side-btn, .locket-center-close { border-color: rgba(255,255,255,0.3); box-shadow: none; }
+
+    @media (max-width: 390px) {
+      .hero-balance { font-size: 30px; }
+      .nav-btn { font-size: 12px; }
+    }
+    #modal-manual-tx .form-row-2 { grid-template-columns: 1fr; }
+    #modal-manual-tx #m-tx-date, #modal-manual-tx #m-tx-time { font-size: 15px !important; height: 46px; padding: 6px 10px !important; }
+    #modal-manual-tx #m-tx-time { width: 110px !important; }
+    #modal-manual-tx #m-tx-date { flex: 1; min-width: 0; }
+    @media (min-width: 700px) {
+      body { background: #E9E7E1; }
+      body::before { background: #E9E7E1; }
+      #nomoney-app { max-width: 520px; margin: 0 auto; background: var(--paper-bg); box-shadow: 0 0 0 1px var(--sand-line); }
+    }
+    @media (min-width: 700px) {
+      .bottom-nav { left: 50%; right: auto; width: 520px; transform: translateX(-50%); }
+    }
   </style>
 </head>
 <body>
@@ -2318,16 +2488,14 @@
               </svg>
             </span>
             <h1 class="brand-title">NoMoney</h1>
-            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v4.9</span>
-            <span id="header-satire-badge" class="satire-badge tier-empty" title="Chạm để đổi câu nói" onclick="shuffleMoodQuote()">VÍ RỖNG</span>
+            <span id="header-version-pill" class="version-pill" title="Chạm để tải lại bản mới nhất" onclick="forceReloadLatestVersion()">v5.0</span>
           </div>
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-            <button type="button" id="header-undo-btn" class="header-undo-btn" style="display:none;" title="Hoàn tác" onclick="undoLastAction()">↩️</button>
-            <button type="button" id="header-redo-btn" class="header-redo-btn" style="display:none;" title="Tiếp theo" onclick="redoLastAction()">↪️</button>
-            <button type="button" class="header-bug-btn" onclick="openFeedbackModal()">🐞 Ghi lỗi</button>
+            <button type="button" id="header-undo-btn" class="header-undo-btn" style="display:none;" title="Hoàn tác" aria-label="Hoàn tác" onclick="undoLastAction()"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            <button type="button" id="header-redo-btn" class="header-redo-btn" style="display:none;" title="Tiếp theo" aria-label="Tiếp theo" onclick="redoLastAction()"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+            <button type="button" class="header-bug-btn" title="Báo lỗi &amp; Góp ý" aria-label="Báo lỗi và góp ý" onclick="openFeedbackModal()"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg></button>
           </div>
         </div>
-        <div id="header-sub-quote" class="header-sub-quote">Đủ sống qua ngày, nhưng đừng vung tay quá trán!</div>
       </div>
     </header>
 
@@ -2338,13 +2506,13 @@
       <section id="tab-overview" class="tab-panel active">
         <div class="owner-bar">
           <div class="owner-info">
-            <div class="owner-avatar">🖋️</div>
+            <div class="owner-avatar"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
             <div style="min-width:0;">
               <div id="ov-owner-name" class="owner-name">Ví của anh Vân</div>
               <div id="ov-owner-motto" class="owner-motto">Quản lý chi tiêu thông minh</div>
             </div>
           </div>
-          <button type="button" class="btn btn-sm btn-soft" onclick="openOwnerModal()">✏️ Sửa</button>
+          <button type="button" class="btn btn-sm btn-soft" onclick="openOwnerModal()">Sửa</button>
         </div>
 
         <div class="hero-card">
@@ -2358,13 +2526,9 @@
 
           <div class="hero-top-label">
             <span>TỔNG TÀI SẢN TẤT CẢ VÍ</span>
-            <button type="button" id="btn-toggle-privacy" class="hero-eye-btn" onclick="toggleBalancePrivacy()">👁️ Hiện</button>
+            <button type="button" id="btn-toggle-privacy" class="hero-eye-btn" onclick="toggleBalancePrivacy()">Hiện</button>
           </div>
           <div id="ov-total-balance" class="hero-balance tabular">0 đ</div>
-          <div class="hero-mood-pill" onclick="shuffleMoodQuote()">
-            <span>✦</span>
-            <span id="hero-mood-text">Đủ sống qua ngày, nhưng đừng vung tay quá trán!</span>
-          </div>
           <div class="hero-stats">
             <div class="hero-stat-box" onclick="openMonthFilteredLedger('income')">
               <div id="ov-month-income-label" class="hero-stat-label">↓ Thu tháng này</div>
@@ -2383,15 +2547,12 @@
         <!-- Lối tắt nhanh sang Báo cáo Biểu đồ, Hạn mức & Sổ nợ / Mục tiêu -->
         <div class="quick-hub-strip">
           <button type="button" class="quick-hub-pill" onclick="openLedgerSubTab('report')">
-            <span>📊</span>
             <span>Biểu đồ</span>
           </button>
           <button type="button" id="ov-budget-hub-btn" class="quick-hub-pill" onclick="openLedgerSubTab('report')">
-            <span>🎯</span>
             <span id="ov-budget-hub-text">Hạn mức</span>
           </button>
           <button type="button" class="quick-hub-pill" onclick="openLedgerSubTab('plan')">
-            <span>🤝</span>
             <span>Nợ &amp; Tiết kiệm</span>
           </button>
         </div>
@@ -2421,12 +2582,12 @@
         <div id="empty-account-restore-card" class="card" style="display:none; background:rgba(240, 253, 250, 0.85); border-color:rgba(153, 246, 228, 0.92);">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <div style="min-width:0; flex:1;">
-              <div style="font-size:13px; font-weight:900; color:var(--teal-900);">📩 Mới cài lại app hoặc chuyển từ máy khác sang?</div>
+              <div style="font-size:13px; font-weight:900; color:var(--teal-900);">Mới cài lại app hoặc chuyển từ máy khác sang?</div>
               <div style="font-size:11.5px; color:var(--slate-600); margin-top:2px;">Gửi yêu cầu kèm mã máy cũ để Admin chuyển ví sang, hoặc bấm <b>Nhận dữ liệu</b> sau khi Admin duyệt.</div>
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
-              <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận dữ liệu</button>
-              <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Yêu cầu</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">Nhận dữ liệu</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">Yêu cầu</button>
             </div>
           </div>
         </div>
@@ -2437,9 +2598,9 @@
            ================================================================= -->
       <section id="tab-ledger" class="tab-panel">
         <div class="seg-tabs cols-3" style="margin-bottom:12px;">
-          <button type="button" id="lsub-btn-calendar" class="seg-tab-btn active" onclick="setLedgerSubTab('calendar')">📅 Lịch &amp; Sổ</button>
-          <button type="button" id="lsub-btn-report" class="seg-tab-btn" onclick="setLedgerSubTab('report')">📊 Biểu đồ &amp; Hạn mức</button>
-          <button type="button" id="lsub-btn-plan" class="seg-tab-btn" onclick="setLedgerSubTab('plan')">🤝 Nợ &amp; Mục tiêu</button>
+          <button type="button" id="lsub-btn-calendar" class="seg-tab-btn active" onclick="setLedgerSubTab('calendar')">Lịch &amp; Sổ</button>
+          <button type="button" id="lsub-btn-report" class="seg-tab-btn" onclick="setLedgerSubTab('report')">Biểu đồ &amp; Hạn mức</button>
+          <button type="button" id="lsub-btn-plan" class="seg-tab-btn" onclick="setLedgerSubTab('plan')">Nợ &amp; Mục tiêu</button>
         </div>
 
         <!-- SUB-TAB 2A: LỊCH & SỔ GIAO DỊCH -->
@@ -2468,17 +2629,17 @@
           <div class="card">
             <div class="section-header">
               <h2 id="ledger-list-title" class="section-title">Sổ giao dịch</h2>
-              <button type="button" class="btn btn-sm btn-soft" onclick="openAuditModal()">📜 Đối chiếu</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="openAuditModal()">Đối chiếu</button>
             </div>
             <div class="filter-pills">
               <button type="button" id="fpill-visible" class="filter-pill active" onclick="setLedgerFilter('visible')">Tất cả</button>
               <button type="button" id="fpill-expense" class="filter-pill" onclick="setLedgerFilter('expense')">Chi tiêu</button>
               <button type="button" id="fpill-income" class="filter-pill" onclick="setLedgerFilter('income')">Thu nhập</button>
-              <button type="button" id="fpill-memory" class="filter-pill" onclick="setLedgerFilter('memory')">📸 Locket / Kỷ niệm</button>
-              <button type="button" id="fpill-hidden" class="filter-pill" onclick="setLedgerFilter('hidden')">👁️ Đã ẩn</button>
+              <button type="button" id="fpill-memory" class="filter-pill" onclick="setLedgerFilter('memory')">Locket / Kỷ niệm</button>
+              <button type="button" id="fpill-hidden" class="filter-pill" onclick="setLedgerFilter('hidden')">Đã ẩn</button>
             </div>
             <div class="form-group" style="margin-bottom:10px;">
-              <input type="text" id="ledger-search-input" class="form-input" autocomplete="off" placeholder="🔍 Tìm ghi chú, danh mục, số tiền..." oninput="clearLedgerCategoryFilter(); renderLedger()" />
+              <input type="text" id="ledger-search-input" class="form-input" autocomplete="off" placeholder="Tìm ghi chú, danh mục, số tiền..." oninput="clearLedgerCategoryFilter(); renderLedger()" />
             </div>
             <div id="ledger-tx-list" class="tx-list"></div>
           </div>
@@ -2488,7 +2649,7 @@
         <div id="ledger-sub-report" style="display:none;">
           <div class="card">
             <div class="section-header">
-              <h2 class="section-title">📊 Biểu đồ Thu / Chi</h2>
+              <h2 class="section-title">Biểu đồ Thu / Chi</h2>
               <div style="display:flex; gap:4px;">
                 <button type="button" id="rep-type-expense" class="filter-pill active" onclick="setReportType('expense')">Chi tiêu</button>
                 <button type="button" id="rep-type-income" class="filter-pill" onclick="setReportType('income')">Thu nhập</button>
@@ -2504,7 +2665,7 @@
 
           <div class="card">
             <div class="section-header">
-              <h2 class="section-title">🎯 Hạn mức chi tiêu tháng</h2>
+              <h2 class="section-title">Hạn mức chi tiêu tháng</h2>
               <button type="button" class="btn btn-sm btn-primary" onclick="openBudgetModal()">+ Đặt hạn mức</button>
             </div>
             <div style="font-size:11.5px; color:var(--ink-500); margin-bottom:10px;">
@@ -2518,7 +2679,7 @@
         <div id="ledger-sub-plan" style="display:none;">
           <div class="card">
             <div class="section-header">
-              <h2 class="section-title">🤝 Sổ Nợ (Cho vay &amp; Đi vay)</h2>
+              <h2 class="section-title">Sổ Nợ (Cho vay &amp; Đi vay)</h2>
               <button type="button" class="btn btn-sm btn-primary" onclick="openDebtModal()">+ Ghi nợ</button>
             </div>
             <div class="debt-summary-grid">
@@ -2542,7 +2703,7 @@
 
           <div class="card">
             <div class="section-header">
-              <h2 class="section-title">🐷 Mục tiêu để dành tiền</h2>
+              <h2 class="section-title">Mục tiêu để dành tiền</h2>
               <button type="button" class="btn btn-sm btn-primary" onclick="openGoalModal()">+ Tạo mục tiêu</button>
             </div>
             <div id="goal-list-container"></div>
@@ -2580,10 +2741,10 @@
           </label>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.95); color:var(--teal-900);" onclick="applyCounterToWallet('add')">📥 Cộng vào ví</button>
-            <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.9); color:#fff;" onclick="applyCounterToWallet('sync')">✅ Khớp số dư ví</button>
-            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.24); color:#fff;" onclick="saveCashCountOnly()">💾 Lưu lịch sử</button>
-            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="resetCashCounter()">🔄 Về 0</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.95); color:var(--teal-900);" onclick="applyCounterToWallet('add')">Cộng vào ví</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.9); color:#fff;" onclick="applyCounterToWallet('sync')">Khớp số dư ví</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.24); color:#fff;" onclick="saveCashCountOnly()">Lưu lịch sử</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="resetCashCounter()">Về 0</button>
             <button type="button" id="counter-undo-btn" class="btn btn-sm" style="display:none; background:rgba(254,243,199,0.95); color:#92400e;" title="Hoàn tác" onclick="undoLastAction()">↩️</button>
             <button type="button" id="counter-redo-btn" class="btn btn-sm" style="display:none; background:rgba(224,242,254,0.95); color:#075985;" title="Tiếp theo" onclick="redoLastAction()">↪️</button>
           </div>
@@ -2591,7 +2752,7 @@
 
         <div class="card">
           <div class="section-header">
-            <h2 class="section-title">📜 Lịch sử đếm tiền</h2>
+            <h2 class="section-title">Lịch sử đếm tiền</h2>
             <button type="button" class="btn-link" onclick="clearCashCountHistory()">Xóa lịch sử</button>
           </div>
           <div id="cash-count-history-list" class="tx-list"></div>
@@ -2620,7 +2781,7 @@
             </div>
           </button>
           <button type="button" class="util-tile" onclick="openManageCategoriesModal()">
-            <div class="util-tile-icon">🗂️</div>
+            <div class="util-tile-icon">️</div>
             <div style="min-width:0;">
               <div class="util-tile-title">Danh mục thu chi</div>
               <div class="util-tile-sub">Thêm &amp; sửa mục lớn/con</div>
@@ -2640,7 +2801,7 @@
         <div class="settings-group-card">
           <div class="settings-row">
             <div class="settings-row-main">
-              <div class="settings-row-title">🎨 Tông màu thẻ &amp; giao diện</div>
+              <div class="settings-row-title">Tông màu thẻ &amp; giao diện</div>
               <div class="settings-row-sub">Đổi sắc thái chủ đạo của sổ</div>
             </div>
             <div class="theme-swatch-group">
@@ -2653,7 +2814,7 @@
 
           <div class="settings-row" style="cursor:pointer;" onclick="toggleBalancePrivacy()">
             <div class="settings-row-main">
-              <div class="settings-row-title">👁️ Chế độ riêng tư số dư</div>
+              <div class="settings-row-title">Chế độ riêng tư số dư</div>
               <div class="settings-row-sub">Che số tiền trên màn hình chính</div>
             </div>
             <span id="tools-privacy-pill" class="filter-pill" style="margin:0;">Đang hiện</span>
@@ -2661,7 +2822,7 @@
 
           <div class="settings-row" style="cursor:pointer;" onclick="openOwnerModal()">
             <div class="settings-row-main">
-              <div class="settings-row-title">👤 Hồ sơ chủ ví</div>
+              <div class="settings-row-title">Hồ sơ chủ ví</div>
               <div id="tools-owner-sub" class="settings-row-sub">Ví của anh Vân</div>
             </div>
             <span style="font-size:12px; font-weight:800; color:var(--forest-700);">Sửa →</span>
@@ -2672,17 +2833,17 @@
         <div class="util-section-label">Lưu trữ &amp; Đồng bộ dữ liệu</div>
         <div class="settings-group-card" style="padding-top:11px; padding-bottom:6px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-            <div id="shadow-vault-box" style="font-size:12.5px; font-weight:800; color:var(--ink-900);">🛡️ Két sắt cục bộ đang bật</div>
+            <div id="shadow-vault-box" style="font-size:12.5px; font-weight:800; color:var(--ink-900);">Két sắt cục bộ đang bật</div>
             <span id="user-device-id-badge" class="selectable-text" onclick="copyDeviceUidToClipboard()" title="Chạm để sao chép mã máy" style="cursor:pointer; font-size:11px; font-weight:900; padding:2px 9px; border-radius:999px; background:var(--forest-50); color:var(--forest-800); border:1px solid var(--forest-100); flex-shrink:0;">ID: ...</span>
           </div>
           <div id="cloud-sync-status-text" style="font-size:11px; color:var(--ink-500); margin-bottom:8px;">
             Tự động sao lưu an toàn trên thiết bị.
           </div>
           <div class="storage-action-grid">
-            <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJSON()">⬇️ Xuất tệp (.json)</button>
-            <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('backup-file-input').click()">⬆️ Nhập tệp (.json)</button>
-            <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">🔄 Nhận đồng bộ</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">📩 Nhờ Admin hỗ trợ</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJSON()">Xuất tệp (.json)</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('backup-file-input').click()">Nhập tệp (.json)</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="checkRemoteRestoreFromCloud(true)">Nhận đồng bộ</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openRequestSyncModal()">Nhờ Admin hỗ trợ</button>
           </div>
           <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
         </div>
@@ -2692,14 +2853,14 @@
         <div class="settings-group-card">
           <div class="settings-row">
             <div class="settings-row-main">
-              <div class="settings-row-title">🚀 Phiên bản <span style="color:var(--forest-700);">v4.9</span></div>
+              <div class="settings-row-title">Phiên bản <span style="color:var(--forest-700);">v5.0</span></div>
               <div class="settings-row-sub">Làm mới ứng dụng (giữ nguyên dữ liệu)</div>
             </div>
-            <button type="button" class="btn btn-sm btn-soft" onclick="forceReloadLatestVersion()">🔄 Cập nhật</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="forceReloadLatestVersion()">Cập nhật</button>
           </div>
           <div class="settings-row" style="cursor:pointer;" onclick="openFeedbackModal()">
             <div class="settings-row-main">
-              <div class="settings-row-title">🐞 Báo lỗi &amp; Góp ý</div>
+              <div class="settings-row-title">Báo lỗi &amp; Góp ý</div>
               <div class="settings-row-sub">Gửi phản hồi trực tiếp cho Admin</div>
             </div>
             <span style="font-size:12px; font-weight:800; color:var(--forest-700);">Gửi →</span>
@@ -2717,20 +2878,20 @@
         <!-- Menu bung ra khi chạm nút (+) ở giữa -->
         <div id="quick-pop-menu" class="quick-pop-menu" role="menu" aria-label="Chọn thao tác">
           <button type="button" class="quick-pop-btn manual" title="Ghi giao dịch" aria-label="Ghi giao dịch" onclick="closeQuickActionMenu(); openManualTxModal();">
-            <span class="quick-pop-icon">✍️</span>
+            <span class="quick-pop-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
           </button>
           <button type="button" class="quick-pop-btn camera" title="Chụp ảnh Locket" aria-label="Chụp ảnh Locket" onclick="closeQuickActionMenu(); openCameraModal();">
-            <span class="quick-pop-icon">📸</span>
+            <span class="quick-pop-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
           </button>
         </div>
 
         <div class="bottom-nav-inner">
           <button type="button" id="nav-overview" class="nav-btn active" onclick="switchTab('overview')">
-            <span class="nav-icon">👛</span>
+            <span class="nav-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5z"/></svg></span>
             <span>Ví &amp; Tổng</span>
           </button>
           <button type="button" id="nav-ledger" class="nav-btn" onclick="switchTab('ledger')">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
             <span>Sổ &amp; Lịch</span>
           </button>
 
@@ -2744,11 +2905,11 @@
           </div>
 
           <button type="button" id="nav-counter" class="nav-btn" onclick="switchTab('counter')">
-            <span class="nav-icon">🧮</span>
+            <span class="nav-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
             <span>Đếm tiền</span>
           </button>
           <button type="button" id="nav-tools" class="nav-btn" onclick="switchTab('tools')">
-            <span class="nav-icon">⚙️</span>
+            <span class="nav-icon"><svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
             <span>Tiện ích</span>
           </button>
         </div>
@@ -2771,7 +2932,7 @@
     <div id="modal-manual-tx" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-manual-tx')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">✍️ Ghi chép Thu / Chi</h3>
+          <h3 class="modal-title">Ghi chép Thu / Chi</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-manual-tx')">✕</button>
         </div>
         <div class="seg-tabs">
@@ -2825,7 +2986,7 @@
         </label>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-manual-tx')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveManualTx()">💾 Lưu giao dịch</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveManualTx()">Lưu giao dịch</button>
         </div>
       </div>
     </div>
@@ -2836,17 +2997,16 @@
         <!-- BƯỚC 1: KHUNG CHỤP LOCKET Ở CHÍNH GIỮA MÀN HÌNH + NÚT CHỤP VỪA TAY -->
         <div id="locket-step-capture">
           <div class="locket-center-head">
-            <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:#FAF6EE;">📸 Locket</div>
+            <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:#FAF6EE;">Locket</div>
             <button type="button" class="locket-center-close" onclick="closeLocketModal()">✕</button>
           </div>
 
           <div class="locket-stage">
             <div class="locket-frame">
               <div class="locket-top-pills">
-                <button type="button" id="locket-ai-btn" class="locket-glass-chip ai" style="display:none;" onclick="runAiReadReceipt()">✨ AI đọc hóa đơn</button>
                 <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
-                  <button type="button" id="locket-save-photo-btn" class="locket-glass-chip" style="display:none;" onclick="saveCurrentLocketPhoto()">⬇️</button>
-                  <button type="button" id="locket-retake-btn" class="locket-glass-chip" style="display:none;" onclick="retakeLocketPhoto()">🔄 Chụp lại</button>
+                  <button type="button" id="locket-save-photo-btn" class="locket-glass-chip" style="display:none;" onclick="saveCurrentLocketPhoto()">️</button>
+                  <button type="button" id="locket-retake-btn" class="locket-glass-chip" style="display:none;" onclick="retakeLocketPhoto()">Chụp lại</button>
                 </div>
               </div>
 
@@ -2865,7 +3025,7 @@
             </div>
 
             <div class="locket-controls-row">
-              <button type="button" class="locket-side-btn" title="Chọn từ thư viện" onclick="document.getElementById('cam-gallery-input').click()">🖼️</button>
+              <button type="button" class="locket-side-btn" title="Chọn từ thư viện" onclick="document.getElementById('cam-gallery-input').click()">️</button>
               <button type="button" class="locket-shutter-ring" title="Chụp ảnh Locket" onclick="handleLocketShutter()">
                 <div class="locket-shutter-core"></div>
               </button>
@@ -2873,7 +3033,7 @@
             </div>
 
             <div class="locket-next-bar">
-              <button type="button" id="locket-quick-save-btn" class="btn btn-sm" style="display:none; background:rgba(255,250,240,0.16); color:#FAF6EE; border-color:rgba(235,208,148,0.4); border-radius:999px; padding:9px 14px;" onclick="quickSaveLocketMemory()">💛 Lưu kỷ niệm</button>
+              <button type="button" id="locket-quick-save-btn" class="btn btn-sm" style="display:none; background:rgba(255,250,240,0.16); color:#FAF6EE; border-color:rgba(235,208,148,0.4); border-radius:999px; padding:9px 14px;" onclick="quickSaveLocketMemory()">Lưu kỷ niệm</button>
               <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg, #EBD094, #C89B4B); color:#101B18; font-weight:900; border-radius:999px; padding:9px 18px;" onclick="goToLocketDetailsStep()">Tiếp tục nhập tiền &amp; ví →</button>
             </div>
 
@@ -2898,13 +3058,13 @@
               <div id="locket-mini-caption" style="font-size:12.5px; font-weight:800; color:var(--ink-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Khoảnh khắc Locket</div>
               <div style="font-size:11px; color:var(--ink-500);">Chạm "← Ảnh" nếu muốn chụp lại hoặc sửa lời nhắn</div>
             </div>
-            <button type="button" class="btn btn-sm btn-soft" style="padding:4px 8px; font-size:11px;" onclick="saveCurrentLocketPhoto()">⬇️</button>
+            <button type="button" class="btn btn-sm btn-soft" style="padding:4px 8px; font-size:11px;" onclick="saveCurrentLocketPhoto()">️</button>
           </div>
 
           <div class="seg-tabs cols-3">
             <button type="button" id="c-type-expense" class="seg-tab-btn active expense" onclick="setCamTxType('expense')">↑ Chi tiêu</button>
             <button type="button" id="c-type-income" class="seg-tab-btn" onclick="setCamTxType('income')">↓ Thu nhập</button>
-            <button type="button" id="c-type-memory" class="seg-tab-btn" onclick="setCamTxType('memory')">✨ Kỷ niệm</button>
+            <button type="button" id="c-type-memory" class="seg-tab-btn" onclick="setCamTxType('memory')">Kỷ niệm</button>
           </div>
 
           <div class="form-row-2">
@@ -2937,7 +3097,7 @@
 
           <div class="modal-thumb-bar">
             <button type="button" class="btn btn-soft" onclick="backToLocketCaptureStep()">← Quay lại</button>
-            <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveCameraTx()">💛 Lưu Locket vào sổ</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveCameraTx()">Lưu Locket vào sổ</button>
           </div>
         </div>
       </div>
@@ -2947,14 +3107,14 @@
     <div id="modal-edit-tx" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-edit-tx')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">✏️ Chi tiết &amp; Sửa giao dịch</h3>
+          <h3 class="modal-title">Chi tiết &amp; Sửa giao dịch</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-edit-tx')">✕</button>
         </div>
         <input type="hidden" id="edit-tx-id" />
         <div id="edit-tx-photo-wrap" style="display:none; text-align:center; margin-bottom:12px;">
           <img id="edit-tx-photo-img" src="" alt="Ảnh giao dịch" style="width:100%; max-width:260px; aspect-ratio:1/1; object-fit:cover; border-radius:26px; border:2px solid #fff; box-shadow:0 8px 24px rgba(15,23,42,0.16);" />
           <div style="margin-top:8px;">
-            <button type="button" class="btn btn-sm btn-primary" onclick="downloadEditingTxPhoto()">⬇️ Lưu ảnh về máy</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="downloadEditingTxPhoto()">Lưu ảnh về máy</button>
           </div>
         </div>
         <div class="form-row-2">
@@ -3005,8 +3165,8 @@
           <span>Ẩn khỏi thống kê Thu/Chi tháng</span>
         </label>
         <div class="modal-thumb-bar">
-          <button type="button" class="btn btn-danger-soft" onclick="deleteEditingTx()">🗑️ Xóa</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveEditedTx()">💾 Lưu thay đổi</button>
+          <button type="button" class="btn btn-danger-soft" onclick="deleteEditingTx()">Xóa</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveEditedTx()">Lưu thay đổi</button>
         </div>
       </div>
     </div>
@@ -3052,7 +3212,7 @@
 
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-wallet')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveWalletModal()">💾 Lưu ví</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveWalletModal()">Lưu ví</button>
         </div>
       </div>
     </div>
@@ -3092,7 +3252,7 @@
     <div id="modal-owner" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-owner')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">👤 Thông tin chủ ví</h3>
+          <h3 class="modal-title">Thông tin chủ ví</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-owner')">✕</button>
         </div>
         <div class="form-group">
@@ -3105,7 +3265,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-owner')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveOwnerModal()">💾 Lưu</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveOwnerModal()">Lưu</button>
         </div>
       </div>
     </div>
@@ -3114,7 +3274,7 @@
     <div id="modal-ai-guide" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-ai-guide')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">✨ Mở khóa Gemini AI miễn phí</h3>
+          <h3 class="modal-title">Mở khóa Gemini AI miễn phí</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-ai-guide')">✕</button>
         </div>
         <div style="font-size:13px;color:var(--slate-700);line-height:1.6;">
@@ -3131,12 +3291,12 @@
     <div id="modal-audit" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-audit')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">📜 Lịch sử thao tác &amp; Đối chiếu</h3>
+          <h3 class="modal-title">Lịch sử thao tác &amp; Đối chiếu</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-audit')">✕</button>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-primary" onclick="exportAuditTxt()">⬇️ Xuất tệp .txt</button>
-          <button type="button" class="btn btn-sm btn-soft" onclick="sendAuditToSheet()">☁️ Gửi Google Sheet</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="exportAuditTxt()">Xuất tệp .txt</button>
+          <button type="button" class="btn btn-sm btn-soft" onclick="sendAuditToSheet()">Gửi Google Sheet</button>
         </div>
         <div id="audit-log-list" style="display:flex; flex-direction:column; gap:8px; max-height:55vh; overflow-y:auto;"></div>
       </div>
@@ -3146,7 +3306,7 @@
     <div id="modal-feedback" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-feedback')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🐞 Báo lỗi &amp; Góp ý cho Admin</h3>
+          <h3 class="modal-title">Báo lỗi &amp; Góp ý cho Admin</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-feedback')">✕</button>
         </div>
         <div class="form-group">
@@ -3162,7 +3322,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-feedback')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitFeedback()">📤 Gửi lên trang Admin</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitFeedback()">Gửi lên trang Admin</button>
         </div>
       </div>
     </div>
@@ -3171,7 +3331,7 @@
     <div id="modal-confirm-sync" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-confirm-sync')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">⚠️ Xác nhận khớp ví về 0 đ</h3>
+          <h3 class="modal-title">Xác nhận khớp ví về 0 đ</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-confirm-sync')">✕</button>
         </div>
         <div id="confirm-sync-msg" style="font-size:13.5px; color:var(--slate-700); line-height:1.5; margin-bottom:10px;">
@@ -3179,7 +3339,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-confirm-sync')">Hủy bỏ</button>
-          <button type="button" class="btn btn-danger-soft" style="flex:1; font-weight:900;" onclick="confirmZeroSyncAction()">✅ Vẫn đặt về 0 đ</button>
+          <button type="button" class="btn btn-danger-soft" style="flex:1; font-weight:900;" onclick="confirmZeroSyncAction()">Vẫn đặt về 0 đ</button>
         </div>
       </div>
     </div>
@@ -3188,7 +3348,7 @@
     <div id="modal-request-sync" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-request-sync')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">📩 Yêu cầu Admin đồng bộ dữ liệu</h3>
+          <h3 class="modal-title">Yêu cầu Admin đồng bộ dữ liệu</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-request-sync')">✕</button>
         </div>
         <div style="padding:10px 12px; border-radius:14px; background:var(--teal-50); border:1px solid var(--teal-100); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -3196,14 +3356,14 @@
             <div style="font-size:11px; font-weight:800; color:var(--teal-800); text-transform:uppercase;">Mã máy nhận dữ liệu</div>
             <div id="req-sync-uid-display" class="selectable-text" style="font-size:16px; font-weight:900; color:var(--slate-900); letter-spacing:0.5px;">NM-XXXXXX</div>
           </div>
-          <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">📋 Chép mã</button>
+          <button type="button" class="btn btn-sm btn-soft" onclick="copyDeviceUidToClipboard()">Chép mã</button>
         </div>
         <div class="form-group">
           <label class="form-label">Mã máy cũ cần chuyển sang (nếu chuyển từ máy/app khác)</label>
           <input type="text" id="req-sync-old-uid-input" class="form-input" placeholder="Ví dụ: NM-119B0Y (để trống nếu khôi phục máy này)" oninput="this.value = this.value.toUpperCase()" />
         </div>
         <div style="font-size:12.5px; color:var(--slate-600); line-height:1.5; margin-bottom:10px;">
-          Sau khi Admin bấm duyệt, bạn chỉ cần mở lại app hoặc bấm <b>🔄 Nhận dữ liệu</b> là toàn bộ ví &amp; giao dịch sẽ tự động chuyển về máy này.
+          Sau khi Admin bấm duyệt, bạn chỉ cần mở lại app hoặc bấm <b>Nhận dữ liệu</b> là toàn bộ ví &amp; giao dịch sẽ tự động chuyển về máy này.
         </div>
         <div class="form-group">
           <label class="form-label">Lời nhắn gửi Admin</label>
@@ -3211,7 +3371,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-request-sync')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitSyncRequestToAdmin()">🚀 Gửi thông báo cho Admin</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitSyncRequestToAdmin()">Gửi thông báo cho Admin</button>
         </div>
       </div>
     </div>
@@ -3220,7 +3380,7 @@
     <div id="modal-exit-app" class="modal-backdrop" onclick="dismissExitAppModal()">
       <div class="modal-sheet" onclick="event.stopPropagation()">
         <div class="modal-head">
-          <h3 class="modal-title">🚪 Thoát ứng dụng?</h3>
+          <h3 class="modal-title">Thoát ứng dụng?</h3>
           <button type="button" class="modal-close-btn" onclick="dismissExitAppModal()">✕</button>
         </div>
         <div style="font-size:13.5px; color:var(--slate-700); line-height:1.5; margin-bottom:12px;">
@@ -3228,7 +3388,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" style="flex:1;" onclick="dismissExitAppModal()">Ở lại ứng dụng</button>
-          <button type="button" class="btn btn-danger-soft" style="flex:1; font-weight:900;" onclick="confirmExitAppNow()">🚪 Thoát ngay</button>
+          <button type="button" class="btn btn-danger-soft" style="flex:1; font-weight:900;" onclick="confirmExitAppNow()">Thoát ngay</button>
         </div>
       </div>
     </div>
@@ -3237,7 +3397,7 @@
     <div id="modal-budget" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-budget')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🎯 Đặt hạn mức chi tiêu tháng</h3>
+          <h3 class="modal-title">Đặt hạn mức chi tiêu tháng</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-budget')">✕</button>
         </div>
         <div class="form-group">
@@ -3253,7 +3413,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-budget')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveBudgetModal()">💾 Lưu hạn mức</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveBudgetModal()">Lưu hạn mức</button>
         </div>
       </div>
     </div>
@@ -3295,7 +3455,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-add-cat')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveNewCategoryItem()">✅ Thêm ngay</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveNewCategoryItem()">Thêm ngay</button>
         </div>
       </div>
     </div>
@@ -3304,12 +3464,12 @@
     <div id="modal-debt" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-debt')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🤝 Ghi khoản Nợ / Cho vay</h3>
+          <h3 class="modal-title">Ghi khoản Nợ / Cho vay</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-debt')">✕</button>
         </div>
         <div class="seg-tabs">
-          <button type="button" id="db-type-lend" class="seg-tab-btn active income" onclick="setDebtModalType('lend')">📤 Cho vay (Người ta nợ mình)</button>
-          <button type="button" id="db-type-borrow" class="seg-tab-btn" onclick="setDebtModalType('borrow')">📥 Đi vay (Mình nợ người ta)</button>
+          <button type="button" id="db-type-lend" class="seg-tab-btn active income" onclick="setDebtModalType('lend')">Cho vay (Người ta nợ mình)</button>
+          <button type="button" id="db-type-borrow" class="seg-tab-btn" onclick="setDebtModalType('borrow')">Đi vay (Mình nợ người ta)</button>
         </div>
         <div class="form-group">
           <label class="form-label">Tên người vay / chủ nợ</label>
@@ -3341,7 +3501,7 @@
         </label>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-debt')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveDebtModal()">💾 Lưu khoản nợ</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveDebtModal()">Lưu khoản nợ</button>
         </div>
       </div>
     </div>
@@ -3350,7 +3510,7 @@
     <div id="modal-debt-pay" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-debt-pay')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 id="db-pay-title" class="modal-title">💵 Ghi nhận trả nợ</h3>
+          <h3 id="db-pay-title" class="modal-title">Ghi nhận trả nợ</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-debt-pay')">✕</button>
         </div>
         <input type="hidden" id="db-pay-id" />
@@ -3371,7 +3531,7 @@
         </label>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-debt-pay')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="executeDebtPayment()">✅ Xác nhận</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="executeDebtPayment()">Xác nhận</button>
         </div>
       </div>
     </div>
@@ -3380,7 +3540,7 @@
     <div id="modal-goal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-goal')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🐷 Tạo mục tiêu để dành</h3>
+          <h3 class="modal-title">Tạo mục tiêu để dành</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-goal')">✕</button>
         </div>
         <div class="form-row-2">
@@ -3417,7 +3577,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-goal')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveGoalModal()">💾 Lưu mục tiêu</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveGoalModal()">Lưu mục tiêu</button>
         </div>
       </div>
     </div>
@@ -3426,7 +3586,7 @@
     <div id="modal-goal-adjust" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-goal-adjust')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 id="gl-adj-title" class="modal-title">💰 Nạp tiền vào mục tiêu</h3>
+          <h3 id="gl-adj-title" class="modal-title">Nạp tiền vào mục tiêu</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-goal-adjust')">✕</button>
         </div>
         <input type="hidden" id="gl-adj-id" />
@@ -3447,7 +3607,7 @@
         </label>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-goal-adjust')">Hủy</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="executeGoalAdjust()">✅ Xác nhận</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="executeGoalAdjust()">Xác nhận</button>
         </div>
       </div>
     </div>
@@ -3456,7 +3616,7 @@
     <div id="modal-bill-split" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-bill-split')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🧾 Chia tiền hóa đơn nhóm</h3>
+          <h3 class="modal-title">Chia tiền hóa đơn nhóm</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-bill-split')">✕</button>
         </div>
         <div class="form-group">
@@ -3491,7 +3651,7 @@
         </div>
         <div class="modal-thumb-bar">
           <button type="button" class="btn btn-soft" onclick="closeModal('modal-bill-split')">Đóng</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" onclick="recordMySplitShare()">✍️ Ghi phần của tôi vào Chi tiêu</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="recordMySplitShare()">Ghi phần của tôi vào Chi tiêu</button>
         </div>
       </div>
     </div>
@@ -3500,12 +3660,12 @@
     <div id="modal-savings-calc" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-savings-calc')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">📈 Tính lãi &amp; Tích lũy</h3>
+          <h3 class="modal-title">Tính lãi &amp; Tích lũy</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-savings-calc')">✕</button>
         </div>
         <div class="seg-tabs">
-          <button type="button" id="sc-mode-deposit" class="seg-tab-btn active" onclick="setSavingsCalcMode('deposit')">🏦 Gửi tiết kiệm</button>
-          <button type="button" id="sc-mode-target" class="seg-tab-btn" onclick="setSavingsCalcMode('target')">🎯 Tích lũy mục tiêu</button>
+          <button type="button" id="sc-mode-deposit" class="seg-tab-btn active" onclick="setSavingsCalcMode('deposit')">Gửi tiết kiệm</button>
+          <button type="button" id="sc-mode-target" class="seg-tab-btn" onclick="setSavingsCalcMode('target')">Tích lũy mục tiêu</button>
         </div>
         <div class="form-group">
           <label id="sc-amount-label" class="form-label">Số tiền gửi ban đầu (VNĐ)</label>
@@ -3536,7 +3696,7 @@
     <div id="modal-manage-cats" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-manage-cats')">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h3 class="modal-title">🗂️ Quản lý danh mục</h3>
+          <h3 class="modal-title">Quản lý danh mục</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modal-manage-cats')">✕</button>
         </div>
         <div class="seg-tabs">
@@ -3556,10 +3716,28 @@
     (function () {
       'use strict';
 
+      const NM_ICONS = {
+        wallet: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5z"/></svg>',
+        cal: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+        calc: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',
+        sliders: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+        pen: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+        cam: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        undo: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+        redo: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>',
+        flag: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>',
+        trash: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>',
+        eye: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeoff: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>',
+        up: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+        down: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>',
+        swap: '<svg class="nm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>'
+      };
+
       // =====================================================================
       // 1. HẰNG SỐ, KHỞI TẠO & KÉT SẮT CHỐNG MẤT DỮ LIỆU KHI UPDATE
       // =====================================================================
-      const APP_VERSION = 'v4.9';
+      const APP_VERSION = 'v5.0';
       const STORAGE_KEY = 'nomoney_v3_data';
       const SHADOW_VAULT_KEY = 'nomoney_shadow_vault_v1';
       const SHADOW_VAULT_PREV_KEY = 'nomoney_shadow_vault_prev_v1';
@@ -4033,7 +4211,7 @@
                     ensureTodayOpeningSnapshot(true);
                     saveState(true);
                     renderAll(true);
-                    showToast('🛡️ Đã tự động khôi phục dữ liệu từ Két sắt dự phòng!');
+                    showToast('Đã tự động khôi phục dữ liệu từ Két sắt dự phòng!');
                   }
                 }
               };
@@ -4305,7 +4483,7 @@
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           } catch (e) {
-            showToast('⚠️ Bộ nhớ đầy!');
+            showToast('Bộ nhớ đầy!');
           }
           writeShadowVault(state);
         }, 0);
@@ -4613,7 +4791,7 @@
       };
 
       window.forceReloadLatestVersion = async function () {
-        showToast('🔄 Đang làm mới ứng dụng (giữ nguyên dữ liệu)...');
+        showToast('Đang làm mới ứng dụng (giữ nguyên dữ liệu)...');
         try {
           if ('caches' in window) {
             const keys = await caches.keys();
@@ -4658,11 +4836,11 @@
       function renderTxItemHTML(tx) {
         const w = getWalletById(tx.walletId);
         const toW = tx.toWalletId ? getWalletById(tx.toWalletId) : null;
-        let icon = '💸';
+        let icon = NM_ICONS.up;
         let sign = '-';
-        if (tx.type === 'income') { icon = '💰'; sign = '+'; }
-        else if (tx.type === 'transfer') { icon = '⇄'; sign = ''; }
-        else if (tx.type === 'memory') { icon = '📸'; sign = ''; }
+        if (tx.type === 'income') { icon = NM_ICONS.down; sign = '+'; }
+        else if (tx.type === 'transfer') { icon = NM_ICONS.swap; sign = ''; }
+        else if (tx.type === 'memory') { icon = NM_ICONS.cam; sign = ''; }
 
         const amountText = tx.type === 'memory'
           ? 'Kỷ niệm'
@@ -4695,7 +4873,7 @@
             '<div class="tx-amount tabular ' + escapeHtml(tx.type) + '">' + escapeHtml(amountText) + '</div>' +
             '<div class="tx-mini-tools">' +
               '<button type="button" class="tx-mini-btn" title="Ẩn/Hiện khỏi thống kê" onclick="event.stopPropagation(); toggleTxHidden(\'' + escapeHtml(tx.id) + '\')">' +
-                (tx.hideFromStats ? '👁️‍🗨️' : '👁️') +
+                (tx.hideFromStats ? NM_ICONS.eyeoff : NM_ICONS.eye) +
               '</button>' +
             '</div>' +
           '</div>' +
@@ -4735,7 +4913,7 @@
         if (ownerMottoEl) ownerMottoEl.textContent = state.owner.motto;
 
         const eyeBtn = document.getElementById('btn-toggle-privacy');
-        if (eyeBtn) eyeBtn.textContent = state.hideBalances ? '🙈 Ẩn' : '👁️ Hiện';
+        if (eyeBtn) eyeBtn.textContent = state.hideBalances ? 'Đang ẩn' : 'Đang hiện';
 
         const totalAssets = getTotalAssets();
         const totalEl = document.getElementById('ov-total-balance');
@@ -4771,7 +4949,7 @@
             let deltaBadgeHtml = '';
             if (todayDelta !== 0) {
               const cls = todayDelta > 0 ? 'up' : 'down';
-              const sign = todayDelta > 0 ? '📈 +' : '📉 -';
+              const sign = todayDelta > 0 ? '+' : '-';
               deltaBadgeHtml = '<div class="wallet-today-badge ' + cls + ' tabular">' +
                 escapeHtml(maskIfHidden(sign + formatCurrency(Math.abs(todayDelta)))) +
               '</div>';
@@ -4779,7 +4957,7 @@
 
             const delBtnHtml = w.isDefault
               ? ''
-              : '<button type="button" class="icon-action-btn del" title="Xóa ví" onclick="deleteWallet(\'' + escapeHtml(w.id) + '\')">🗑️</button>';
+              : '<button type="button" class="icon-action-btn del" title="Xóa ví" aria-label="Xóa ví" onclick="deleteWallet(\'' + escapeHtml(w.id) + '\')">' + NM_ICONS.trash + '</button>';
 
             return '<div class="wallet-item">' +
               '<div class="wallet-left">' +
@@ -4794,7 +4972,7 @@
                 '</div>' +
               '</div>' +
               '<div class="wallet-actions">' +
-                '<button type="button" class="icon-action-btn" title="Sửa số dư ví" onclick="openWalletModal(\'' + escapeHtml(w.id) + '\')">✏️</button>' +
+                '<button type="button" class="icon-action-btn" title="Sửa số dư ví" aria-label="Sửa ví" onclick="openWalletModal(\'' + escapeHtml(w.id) + '\')">' + NM_ICONS.pen + '</button>' +
                 delBtnHtml +
               '</div>' +
             '</div>';
@@ -4804,13 +4982,13 @@
         const recentListEl = document.getElementById('recent-tx-list');
         const toggleRecentBtn = document.getElementById('btn-toggle-recent');
         if (toggleRecentBtn) {
-          toggleRecentBtn.textContent = recentTxCollapsed ? '▶️' : '🔽';
+          toggleRecentBtn.textContent = recentTxCollapsed ? '▸' : '▾';
         }
         if (recentListEl) {
           const recentTxs = state.transactions.filter(function (t) { return !t.hideFromStats; }).slice(0, 50);
           if (!recentTxs.length) {
             recentListEl.style.display = 'flex';
-            recentListEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào. Bấm <b>✍️ Ghi</b> hoặc <b>📸 Chụp</b> bên dưới để bắt đầu!</div>';
+            recentListEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào. Bấm <b>+</b> bên dưới để bắt đầu!</div>';
           } else if (recentTxCollapsed) {
             recentListEl.style.display = 'none';
           } else {
@@ -4839,7 +5017,7 @@
 
               return '<div class="recent-day-group' + (isDayCollapsed ? ' collapsed' : '') + '">' +
                 '<div class="recent-day-header" onclick="toggleRecentDayGroup(\'' + escapeHtml(grp.date) + '\')">' +
-                  '<span>' + (isDayCollapsed ? '▶️ ' : '📅 ') + escapeHtml(getFriendlyDayLabel(grp.date)) + '</span>' +
+                  '<span>' + (isDayCollapsed ? '▸ ' : '') + escapeHtml(getFriendlyDayLabel(grp.date)) + '</span>' +
                   netBadge +
                 '</div>' +
                 '<div class="recent-day-items">' +
@@ -5107,17 +5285,17 @@
               const barColor = isOver ? '#BE123C' : (isWarn ? '#D97706' : '#15803D');
               const label = b.category === '__ALL__' ? '📊 Tổng chi tiêu cả tháng' : b.category;
               const statusHtml = isOver
-                ? '<span class="budget-status-tag over">🚨 VƯỢT +' + escapeHtml(formatCurrency(spent - limit)) + '</span>'
+                ? '<span class="budget-status-tag over">Vượt +' + escapeHtml(formatCurrency(spent - limit)) + '</span>'
                 : (isWarn
-                    ? '<span class="budget-status-tag warn">⚠️ Sắp chạm (' + pct + '%)</span>'
-                    : '<span class="budget-status-tag ok">✅ Còn ' + escapeHtml(formatCurrency(limit - spent)) + '</span>');
+                    ? '<span class="budget-status-tag warn">Sắp chạm (' + pct + '%)</span>'
+                    : '<span class="budget-status-tag ok">Còn ' + escapeHtml(formatCurrency(limit - spent)) + '</span>');
 
               return '<div class="' + cardCls + '">' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;">' +
                   '<div style="font-size:13px;font-weight:800;color:var(--ink-900);">' + escapeHtml(label) + '</div>' +
                   '<div style="display:flex;align-items:center;gap:5px;">' +
                     statusHtml +
-                    '<button type="button" class="tx-mini-btn" title="Xóa hạn mức" onclick="deleteBudget(\'' + escapeHtml(b.id) + '\')">🗑️</button>' +
+                    '<button type="button" class="tx-mini-btn" title="Xóa hạn mức" aria-label="Xóa hạn mức" onclick="deleteBudget(\'' + escapeHtml(b.id) + '\')">' + NM_ICONS.trash + '</button>' +
                   '</div>' +
                 '</div>' +
                 '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-700);margin-bottom:5px;">' +
@@ -5175,10 +5353,10 @@
               const paid = Number(d.paidAmount) || 0;
               const rem = Math.max(0, total - paid);
               const badgeHtml = d.settled
-                ? '<span class="debt-pill done">✅ Đã tất toán</span>'
+                ? '<span class="debt-pill done">Đã tất toán</span>'
                 : (d.type === 'lend'
-                    ? '<span class="debt-pill lend">📤 Cho vay</span>'
-                    : '<span class="debt-pill borrow">📥 Đi vay</span>');
+                    ? '<span class="debt-pill lend">Cho vay</span>'
+                    : '<span class="debt-pill borrow">Đi vay</span>');
               const dueText = d.dueDate ? (' · Hẹn trả: ' + formatDateVN(d.dueDate)) : '';
               const actionHtml = d.settled
                 ? '<button type="button" class="btn btn-sm btn-danger-soft" style="padding:4px 8px;font-size:11px;" onclick="deleteDebt(\'' + escapeHtml(d.id) + '\')">🗑️</button>'
@@ -5223,7 +5401,7 @@
               return '<div class="plan-item-card">' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">' +
                   '<div style="font-size:13.5px;font-weight:800;color:var(--ink-900);">' + escapeHtml(g.icon || '🐷') + ' ' + escapeHtml(g.name) + '</div>' +
-                  '<span class="budget-status-tag ' + (done ? 'ok' : 'warn') + '">' + (done ? '🎉 Hoàn thành!' : (pct + '%')) + '</span>' +
+                  '<span class="budget-status-tag ' + (done ? 'ok' : 'warn') + '">' + (done ? 'Hoàn thành' : (pct + '%')) + '</span>' +
                 '</div>' +
                 '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-700);margin-bottom:5px;">' +
                   '<span>Đã để dành: <b>' + escapeHtml(maskIfHidden(formatCurrency(cur))) + '</b></span>' +
@@ -5437,7 +5615,7 @@
             ? state.cashCountHistory.map(function (h) {
                 return '<div class="tx-item" style="cursor:default;">' +
                   '<div class="tx-left">' +
-                    '<div class="tx-cat-icon">🧮</div>' +
+                    '<div class="tx-cat-icon">' + NM_ICONS.calc + '</div>' +
                     '<div class="tx-body">' +
                       '<div class="tx-note">' + escapeHtml(formatCurrency(h.total)) + ' (' + escapeHtml(String(h.bills || 0)) + ' tờ)</div>' +
                       '<div class="tx-meta">' +
@@ -5495,7 +5673,7 @@
         recordAuditLog('counter', 'KHỚP SỐ DƯ VÍ TỪ ĐẾM TIỀN', defWallet.name + ': ' + formatCurrency(oldBal) + ' → ' + formatCurrency(targetAmount), [], snapBefore);
         saveState();
         renderAll(true);
-        showToast('✅ Đã khớp ví!', true);
+        showToast('Đã khớp ví!', true);
       }
 
       window.applyCounterToWallet = function (mode) {
@@ -5505,7 +5683,7 @@
 
         if (mode === 'add') {
           if (res.totalAmount <= 0) {
-            showToast('⚠️ Nhập số tờ trước!');
+            showToast('Nhập số tờ trước!');
             return;
           }
           const snapBefore = pushUndoSnapshot('Cộng tiền đếm vào ' + defWallet.name);
@@ -5540,7 +5718,7 @@
           recordAuditLog('counter', 'CỘNG TIỀN ĐẾM VÀO VÍ', '+' + formatCurrency(res.totalAmount) + ' vào ' + defWallet.name, [], snapBefore);
           saveState();
           renderAll(true);
-          showToast('✅ Đã cộng vào ví!', true);
+          showToast('Đã cộng vào ví!', true);
         } else if (mode === 'sync') {
           if (res.totalAmount === 0 && (Number(defWallet.balance) || 0) !== 0) {
             const msgEl = document.getElementById('confirm-sync-msg');
@@ -5562,7 +5740,7 @@
       window.saveCashCountOnly = function () {
         const res = getCounterTotals();
         if (res.totalAmount <= 0) {
-          showToast('⚠️ Nhập số tờ trước!');
+          showToast('Nhập số tờ trước!');
           return;
         }
         pushUndoSnapshot('Lưu lịch sử đếm tiền');
@@ -5578,13 +5756,13 @@
         activeCounts = {};
         saveState();
         renderAll(true);
-        showToast('💾 Đã lưu!', true);
+        showToast('Đã lưu!', true);
       };
 
       window.resetCashCounter = function () {
         activeCounts = {};
         renderCounter();
-        showToast('🔄 Đã đặt về 0');
+        showToast('Đã đặt về 0');
       };
 
       window.clearCashCountHistory = function () {
@@ -5596,7 +5774,7 @@
         state.cashCountHistory = [];
         saveState();
         renderCounter();
-        showToast('🗑️ Đã xóa!', true);
+        showToast('Đã xóa!', true);
       };
 
       function renderTools() {
@@ -5604,7 +5782,7 @@
         updateAiStatusUI();
         const privPill = document.getElementById('tools-privacy-pill');
         if (privPill) {
-          privPill.textContent = state.hideBalances ? '🙈 Đang che' : '👁️ Đang hiện';
+          privPill.textContent = state.hideBalances ? 'Đang che' : 'Đang hiện';
           privPill.classList.toggle('active', Boolean(state.hideBalances));
         }
         const ownerSub = document.getElementById('tools-owner-sub');
@@ -5643,7 +5821,7 @@
 
       window.setAppThemeAccent = function (key) {
         applyAppThemeAccent(key, false);
-        showToast('🎨 Đã đổi tông màu!');
+        showToast('Đã đổi tông màu!');
       };
 
       // --- Tiện ích 1: Chia tiền hóa đơn ---
@@ -5678,7 +5856,7 @@
         const tipPct = Math.max(0, Number(document.getElementById('bs-tip-select').value) || 0);
         const perPerson = Math.round((total * (1 + tipPct / 100)) / people);
         if (perPerson <= 0) {
-          showToast('⚠️ Nhập tổng hóa đơn trước!');
+          showToast('Nhập tổng hóa đơn trước!');
           return;
         }
         closeModal('modal-bill-split');
@@ -5752,7 +5930,7 @@
             return '<span class="cat-sub-chip" style="cursor:default;">' + escapeHtml(sub) + delSubHtml + '</span>';
           }).join('');
           const delParentHtml = groups.length > 1
-            ? '<button type="button" class="tx-mini-btn" title="Xóa danh mục lớn" onclick="deleteManagedParentCat(' + gIdx + ')">🗑️</button>'
+            ? '<button type="button" class="tx-mini-btn" title="Xóa danh mục lớn" aria-label="Xóa danh mục lớn" onclick="deleteManagedParentCat(' + gIdx + ')">' + NM_ICONS.trash + '</button>'
             : '';
           return '<div style="padding:10px 11px; border-radius:14px; background:var(--porcelain); border:1px solid var(--sand-line-strong);">' +
             '<div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">' +
@@ -5797,7 +5975,7 @@
         state.categoryTree = tree;
         saveState();
         renderManageCategoriesList();
-        showToast('🗑️ Đã xóa mục con');
+        showToast('Đã xóa mục con');
       };
 
       window.deleteManagedParentCat = function (gIdx) {
@@ -5807,7 +5985,7 @@
         state.categoryTree = tree;
         saveState();
         renderManageCategoriesList();
-        showToast('🗑️ Đã xóa danh mục');
+        showToast('Đã xóa danh mục');
       };
 
       const pickerFlowState = { m: 'expense', c: 'expense', edit: 'expense', mgr: 'expense' };
@@ -5921,7 +6099,7 @@
           const icon = document.getElementById('add-cat-icon').value;
           const pRaw = document.getElementById('add-cat-parent-name').value.trim();
           const sRaw = document.getElementById('add-cat-sub-name').value.trim();
-          if (!pRaw) { showToast('⚠️ Nhập tên danh mục lớn!'); return; }
+          if (!pRaw) { showToast('Nhập tên danh mục lớn!'); return; }
           const fullParent = icon + ' ' + pRaw;
           const firstSub = sRaw || pRaw;
           const existing = tree[flow].find(function (g) { return g.parent.toLowerCase() === fullParent.toLowerCase(); });
@@ -5938,23 +6116,23 @@
             renderHierarchicalCategoryPicker(prefix, flow, fullParent + ' · ' + firstSub);
           }
           closeModal('modal-add-cat');
-          showToast('✅ Đã thêm danh mục!');
+          showToast('Đã thêm danh mục!');
         } else if (mode === 'sub_mgr') {
           const gIdx = Number(prefix) || 0;
           const sRaw = document.getElementById('add-cat-sub-name').value.trim();
-          if (!sRaw) { showToast('⚠️ Nhập tên danh mục con!'); return; }
+          if (!sRaw) { showToast('Nhập tên danh mục con!'); return; }
           const grp = tree[manageCatFlow][gIdx];
           if (grp && grp.subs.indexOf(sRaw) === -1) grp.subs.push(sRaw);
           state.categoryTree = tree;
           saveState();
           renderManageCategoriesList();
           closeModal('modal-add-cat');
-          showToast('✅ Đã thêm "' + sRaw + '"!');
+          showToast('Đã thêm "' + sRaw + '"!');
         } else {
           const parentSel = document.getElementById(prefix + '-tx-parent-cat');
           const parentName = parentSel ? parentSel.value : '';
           const sRaw = document.getElementById('add-cat-sub-name').value.trim();
-          if (!sRaw) { showToast('⚠️ Nhập tên danh mục con!'); return; }
+          if (!sRaw) { showToast('Nhập tên danh mục con!'); return; }
           const grp = tree[flow].find(function (g) { return g.parent === parentName; });
           if (grp && grp.subs.indexOf(sRaw) === -1) {
             grp.subs.push(sRaw);
@@ -5963,7 +6141,7 @@
           saveState();
           renderSubCategoryChips(prefix, parentName, sRaw);
           closeModal('modal-add-cat');
-          showToast('✅ Đã thêm "' + sRaw + '"!');
+          showToast('Đã thêm "' + sRaw + '"!');
         }
       };
 
@@ -6005,7 +6183,7 @@
 
       window.saveManualTx = function () {
         const amount = parseManualAmount(document.getElementById('m-tx-amount').value);
-        if (amount <= 0 || !Number.isSafeInteger(amount)) { showToast('⚠️ Nhập số tiền hợp lệ!'); return; }
+        if (amount <= 0 || !Number.isSafeInteger(amount)) { showToast('Nhập số tiền hợp lệ!'); return; }
         const walletId = document.getElementById('m-tx-wallet').value;
         const category = document.getElementById('m-tx-category').value || '💸 Chi khác · Chi khác';
         const catInfo = resolveCategoryInfo(category);
@@ -6043,7 +6221,7 @@
         if (manualTxType === 'expense' && !hideFromStats) {
           checkAndAlertBudgetOverrun(category);
         } else {
-          showToast('✅ Đã lưu!', true);
+          showToast('Đã lưu!', true);
         }
       };
 
@@ -6056,11 +6234,11 @@
           const spent = getMonthSpentForCategory(matched.category);
           const limit = Number(matched.amount) || 0;
           if (spent > limit) {
-            showToast('🚨 Vượt hạn mức ' + (matched.category === '__ALL__' ? 'tháng' : matched.category) + '!', true);
+            showToast('Vượt hạn mức ' + (matched.category === '__ALL__' ? 'tháng' : matched.category) + '!', true);
             return;
           }
         }
-        showToast('✅ Đã lưu!', true);
+        showToast('Đã lưu!', true);
       }
 
       window.onEditTxTypeChange = function () {
@@ -6145,7 +6323,7 @@
         saveState();
         renderAll(true);
         closeModal('modal-edit-tx');
-        showToast('✅ Đã cập nhật!', true);
+        showToast('Đã cập nhật!', true);
       };
 
       window.deleteEditingTx = function () {
@@ -6168,7 +6346,7 @@
         saveState();
         renderAll(true);
         closeModal('modal-edit-tx');
-        showToast('🗑️ Đã xóa!', true);
+        showToast('Đã xóa!', true);
       };
 
       window.toggleTxHidden = function (txId) {
@@ -6232,7 +6410,7 @@
       window.saveWalletModal = function () {
         const id = document.getElementById('w-edit-id').value;
         const name = document.getElementById('w-name-input').value.trim();
-        if (!name) { showToast('⚠️ Nhập tên ví!'); return; }
+        if (!name) { showToast('Nhập tên ví!'); return; }
         const icon = document.getElementById('w-icon-select').value;
         const balance = Number(document.getElementById('w-balance-input').value) || 0;
         let toastText = '✅ Đã lưu!';
@@ -6294,12 +6472,12 @@
         recordAuditLog('wallet', 'XÓA VÍ', removed.name + ' (' + formatCurrency(removed.balance) + ')', [], snapBefore);
         saveState();
         renderAll(true);
-        showToast('🗑️ Đã xóa ví!', true);
+        showToast('Đã xóa ví!', true);
       };
 
       window.openTransferModal = function () {
         if (state.wallets.length < 2) {
-          showToast('⚠️ Cần ít nhất 2 ví!');
+          showToast('Cần ít nhất 2 ví!');
           return;
         }
         populateWalletSelect('tr-from-wallet', state.wallets[0].id);
@@ -6312,9 +6490,9 @@
       window.executeTransfer = function () {
         const fromId = document.getElementById('tr-from-wallet').value;
         const toId = document.getElementById('tr-to-wallet').value;
-        if (fromId === toId) { showToast('⚠️ Chọn 2 ví khác nhau!'); return; }
+        if (fromId === toId) { showToast('Chọn 2 ví khác nhau!'); return; }
         const amount = Math.max(0, Number(document.getElementById('tr-amount-input').value) || 0);
-        if (amount <= 0) { showToast('⚠️ Nhập số tiền!'); return; }
+        if (amount <= 0) { showToast('Nhập số tiền!'); return; }
 
         const wFrom = getWalletById(fromId);
         const wTo = getWalletById(toId);
@@ -6354,7 +6532,7 @@
         saveState();
         renderOverview();
         closeModal('modal-owner');
-        showToast('✅ Đã lưu!');
+        showToast('Đã lưu!');
       };
 
       // =====================================================================
@@ -6427,7 +6605,7 @@
 
       async function downloadImageDataUrl(dataUrl, filename) {
         if (!dataUrl) {
-          showToast('⚠️ Chưa có ảnh!');
+          showToast('Chưa có ảnh!');
           return;
         }
         const safeName = filename || ('NoMoney_Locket_' + getTodayISO() + '.jpg');
@@ -6453,7 +6631,7 @@
                 files: [fileObj],
                 title: 'Lưu ảnh Locket NoMoney'
               });
-              showToast('⬇️ Đã lưu ảnh!');
+              showToast('Đã lưu ảnh!');
               return;
             }
           }
@@ -6467,7 +6645,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2500);
-          showToast('⬇️ Đã lưu ảnh!');
+          showToast('Đã lưu ảnh!');
         } catch (e) {
           try {
             const fallbackA = document.createElement('a');
@@ -6476,16 +6654,16 @@
             document.body.appendChild(fallbackA);
             fallbackA.click();
             document.body.removeChild(fallbackA);
-            showToast('⬇️ Đã lưu ảnh!');
+            showToast('Đã lưu ảnh!');
           } catch (err) {
-            showToast('⚠️ Không tải được ảnh');
+            showToast('Không tải được ảnh');
           }
         }
       }
 
       window.saveCurrentLocketPhoto = function () {
         if (!camPhotoDataUrl) {
-          showToast('⚠️ Chưa có ảnh!');
+          showToast('Chưa có ảnh!');
           return;
         }
         downloadImageDataUrl(camPhotoDataUrl, 'NoMoney_Locket_' + getTodayISO() + '_' + Date.now() + '.jpg');
@@ -6495,7 +6673,7 @@
         const id = document.getElementById('edit-tx-id').value;
         const tx = state.transactions.find(function (t) { return t.id === id; });
         if (!tx || !tx.photo) {
-          showToast('⚠️ Không có ảnh');
+          showToast('Không có ảnh');
           return;
         }
         downloadImageDataUrl(tx.photo, 'NoMoney_Locket_' + normalizeDateISO(tx.date) + '_' + tx.id + '.jpg');
@@ -6505,7 +6683,6 @@
         camPhotoDataUrl = '';
         setCamTxType('expense');
         document.getElementById('cam-preview-img').style.display = 'none';
-        document.getElementById('locket-ai-btn').style.display = 'none';
         document.getElementById('locket-retake-btn').style.display = 'none';
         const savePhotoBtn = document.getElementById('locket-save-photo-btn');
         if (savePhotoBtn) savePhotoBtn.style.display = 'none';
@@ -6559,28 +6736,6 @@
         saveCameraTx();
       };
 
-      window.runAiReadReceipt = async function () {
-        if (!camPhotoDataUrl) { showToast('⚠️ Chụp ảnh hóa đơn trước!'); return; }
-        const aiBtn = document.getElementById('locket-ai-btn');
-        if (aiBtn) aiBtn.textContent = '⏳ AI đang đọc...';
-        try {
-          const base64Data = camPhotoDataUrl.split(',')[1];
-          const mime = (camPhotoDataUrl.match(/^data:([^;]+);/) || [,'image/jpeg'])[1];
-          const caption=(document.getElementById('c-tx-note').value||'').trim();
-          const response = await callNoMoneyAi({text:'Đọc hóa đơn hoặc ảnh bữa ăn. Nhận diện tổng tiền phải trả, nội dung và danh mục phù hợp. Ghi chú của người dùng: '+caption,imageBase64:base64Data,mimeType:mime});
-          const parsed=response.result;
-          if (parsed.amount > 0) {
-            document.getElementById('c-tx-amount').value = Math.round(Number(parsed.amount) || 0);
-            if (parsed.note) document.getElementById('c-tx-note').value = String(parsed.note);
-            setCamTxType(parsed.type === 'income' ? 'income' : 'expense');
-            applyAiCategoryToPicker('c',parsed.type === 'income' ? 'income' : 'expense',parsed.category);
-            goToLocketDetailsStep();
-            showToast('✨ AI đã điền gợi ý. Kiểm tra trước khi lưu.');
-          } else showToast('⚠️ AI chưa nhận diện được số tiền. Hãy nhập thủ công.');
-        } catch (e) { showToast('⚠️ AI: ' + (e.message || 'Không đọc được ảnh')); }
-        finally { if (aiBtn) aiBtn.textContent = '✨ AI đọc hóa đơn'; }
-      };
-
       window.closeLocketModal = function () {
         stopLocketStream();
         backToLocketCaptureStep();
@@ -6609,7 +6764,7 @@
           }
           ctx.drawImage(vid, sx, sy, size, size, 0, 0, outSize, outSize);
           showCapturedLocketPhoto(canvas.toDataURL('image/jpeg', 0.78));
-          showToast('📸 Đã chụp!');
+          showToast('Đã chụp!');
         } else {
           triggerNativeCamera();
         }
@@ -6627,7 +6782,6 @@
       window.retakeLocketPhoto = function () {
         camPhotoDataUrl = '';
         document.getElementById('cam-preview-img').style.display = 'none';
-        document.getElementById('locket-ai-btn').style.display = 'none';
         document.getElementById('locket-retake-btn').style.display = 'none';
         const savePhotoBtn = document.getElementById('locket-save-photo-btn');
         if (savePhotoBtn) savePhotoBtn.style.display = 'none';
@@ -6682,7 +6836,7 @@
         const hideFromStats = document.getElementById('ctx-hide-stats').checked;
 
         if (!camPhotoDataUrl && amount <= 0 && !rawNote) {
-          showToast('⚠️ Chụp ảnh hoặc nhập ghi chú!');
+          showToast('Chụp ảnh hoặc nhập ghi chú!');
           return;
         }
 
@@ -6716,7 +6870,7 @@
         if (finalType === 'expense' && !hideFromStats) {
           checkAndAlertBudgetOverrun(finalCategory);
         } else {
-          showToast('💛 Đã lưu!', true);
+          showToast('Đã lưu!', true);
         }
       };
 
@@ -6806,7 +6960,7 @@
         if (!isManual && !customTag && sig === state.lastCloudSyncHash) return;
 
         if (isManual) {
-          showToast('☁️ Đang sao lưu...');
+          showToast('Đang sao lưu...');
         }
         try {
           const nowStr = formatDateVN(getTodayISO()) + ' ' + getNowTimeStr();
@@ -6826,11 +6980,11 @@
           saveState(true);
           updateCloudSyncStatusUI();
           if (isManual) {
-            showToast('✅ Đã sao lưu!');
+            showToast('Đã sao lưu!');
           }
         } catch (e) {
           if (isManual) {
-            showToast('⚠️ Lỗi kết nối mạng');
+            showToast('Lỗi kết nối mạng');
           }
         }
       };
@@ -6848,7 +7002,7 @@
 
         const vaultBox = document.getElementById('shadow-vault-box');
         if (vaultBox) {
-          vaultBox.textContent = '🛡️ Két sắt cục bộ (' + state.wallets.length + ' ví · ' + state.transactions.length + ' giao dịch)';
+          vaultBox.textContent = 'Két sắt cục bộ (' + state.wallets.length + ' ví · ' + state.transactions.length + ' giao dịch)';
         }
       }
 
@@ -6862,7 +7016,7 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('📋 Đã sao chép!');
+          showToast('Đã sao chép!');
         } catch (e) {
           showToast(DEVICE_UID);
         }
@@ -6883,7 +7037,7 @@
         const oldUidMatch = rawOldUid.match(/NM-[A-Z0-9]{6}/);
         const sourceUid = oldUidMatch ? oldUidMatch[0] : '';
         const note = (document.getElementById('req-sync-note-input').value || '').trim();
-        showToast('📤 Đang gửi...');
+        showToast('Đang gửi...');
         try {
           const msgLines = [
             'YÊU CẦU KHÔI PHỤC DỮ LIỆU TỪ MÁY ' + DEVICE_UID
@@ -6898,20 +7052,20 @@
           }
           await sendPayloadToGoogleSheet('🔔 YÊU CẦU KHÔI PHỤC', msgLines.join('\n'), false);
           closeModal('modal-request-sync');
-          showToast('✅ Đã gửi!');
+          showToast('Đã gửi!');
           checkRemoteRestoreFromCloud(false);
         } catch (e) {
-          showToast('⚠️ Lỗi kết nối mạng');
+          showToast('Lỗi kết nối mạng');
         }
       };
 
       window.checkRemoteRestoreFromCloud = async function (isManual) {
-        if (isManual) showToast('🔄 Đang kiểm tra...');
+        if (isManual) showToast('Đang kiểm tra...');
         try {
           const url = FEEDBACK_WEBHOOK_URL + '?action=pull_restore&uid=' + encodeURIComponent(DEVICE_UID) + '&t=' + Date.now();
           const resp = await fetch(url, { method: 'GET' });
           if (!resp.ok) {
-            if (isManual) showToast('⚠️ Lỗi kết nối mạng');
+            if (isManual) showToast('Lỗi kết nối mạng');
             return;
           }
           const data = await resp.json();
@@ -6947,7 +7101,7 @@
               recordAuditLog('restore', 'KHÔI PHỤC TỪ ADMIN', 'Nhận dữ liệu từ xa (' + formatCurrency(getTotalAssets()) + ')', [], snapBefore);
               saveState(true);
               renderAll(true);
-              showToast('✅ Đã nhận dữ liệu!', true);
+              showToast('Đã nhận dữ liệu!', true);
               setTimeout(function () {
                 syncDataToGoogleSheet(false, false, '✅ Đã nhận khôi phục (' + APP_VERSION + ')');
               }, 1200);
@@ -6956,7 +7110,7 @@
           }
           if (isManual) showToast('Chưa có dữ liệu mới');
         } catch (e) {
-          if (isManual) showToast('⚠️ Lỗi kết nối mạng');
+          if (isManual) showToast('Lỗi kết nối mạng');
         }
       };
 
@@ -6974,9 +7128,9 @@
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('⬇️ Đã xuất tệp!');
+          showToast('Đã xuất tệp!');
         } catch (e) {
-          showToast('⚠️ Không xuất được tệp');
+          showToast('Không xuất được tệp');
         }
       };
 
@@ -6989,7 +7143,7 @@
             const parsed = JSON.parse(ev.target.result);
             const restored = parseRawStateObject(parsed, state);
             if (!restored) {
-              showToast('⚠️ Tệp không hợp lệ!');
+              showToast('Tệp không hợp lệ!');
               return;
             }
             const snapBefore = pushUndoSnapshot('Nhập tệp sao lưu .json');
@@ -6998,9 +7152,9 @@
             recordAuditLog('restore', 'NHẬP TỆP SAO LƯU JSON', 'Khôi phục từ tệp ' + file.name, [], snapBefore);
             saveState();
             renderAll(true);
-            showToast('✅ Đã khôi phục!', true);
+            showToast('Đã khôi phục!', true);
           } catch (err) {
-            showToast('⚠️ Lỗi đọc tệp!');
+            showToast('Lỗi đọc tệp!');
           }
         };
         reader.readAsText(file);
@@ -7046,19 +7200,19 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('⬇️ Đã xuất tệp!');
+        showToast('Đã xuất tệp!');
       };
 
       window.sendAuditToSheet = async function () {
         const summary = state.auditLogs.slice(0, 12).map(function (l) {
           return '[' + l.at + '] ' + l.title + ': ' + l.summary;
         }).join('\n') || 'Chưa có biến động';
-        showToast('📤 Đang gửi...');
+        showToast('Đang gửi...');
         try {
           await sendPayloadToGoogleSheet('📜 Sổ đối chiếu (' + APP_VERSION + ')', summary, false);
-          showToast('✅ Đã gửi!');
+          showToast('Đã gửi!');
         } catch (e) {
-          showToast('⚠️ Lỗi kết nối mạng');
+          showToast('Lỗi kết nối mạng');
         }
       };
 
@@ -7077,16 +7231,16 @@
         const type = document.getElementById('fb-type-select').value;
         const content = document.getElementById('fb-content-input').value.trim();
         if (!content) {
-          showToast('⚠️ Nhập nội dung!');
+          showToast('Nhập nội dung!');
           return;
         }
-        showToast('📤 Đang gửi...');
+        showToast('Đang gửi...');
         try {
           await sendPayloadToGoogleSheet(type + ' (' + APP_VERSION + ')', content, false);
           closeModal('modal-feedback');
-          showToast('✅ Đã gửi!');
+          showToast('Đã gửi!');
         } catch (e) {
-          showToast('⚠️ Lỗi kết nối mạng');
+          showToast('Lỗi kết nối mạng');
         }
       };
 
@@ -7121,7 +7275,7 @@
         const category = document.getElementById('bg-category-select').value;
         const amount = Math.max(0, Number(document.getElementById('bg-amount-input').value) || 0);
         if (amount <= 0) {
-          showToast('⚠️ Nhập số tiền hạn mức!');
+          showToast('Nhập số tiền hạn mức!');
           return;
         }
         const snapBefore = pushUndoSnapshot('Đặt hạn mức chi tiêu');
@@ -7140,7 +7294,7 @@
         saveState();
         renderAll(true);
         closeModal('modal-budget');
-        showToast('🎯 Đã lưu hạn mức!', true);
+        showToast('Đã lưu hạn mức!', true);
       };
 
       window.deleteBudget = function (id) {
@@ -7148,7 +7302,7 @@
         state.budgets = (state.budgets || []).filter(function (b) { return b.id !== id; });
         saveState();
         renderAll(true);
-        showToast('🗑️ Đã xóa!', true);
+        showToast('Đã xóa!', true);
       };
 
       window.openDebtModal = function () {
@@ -7177,8 +7331,8 @@
       window.saveDebtModal = function () {
         const person = document.getElementById('db-person-input').value.trim();
         const amount = Math.max(0, Number(document.getElementById('db-amount-input').value) || 0);
-        if (!person) { showToast('⚠️ Nhập tên người!'); return; }
-        if (amount <= 0) { showToast('⚠️ Nhập số tiền!'); return; }
+        if (!person) { showToast('Nhập tên người!'); return; }
+        if (amount <= 0) { showToast('Nhập số tiền!'); return; }
 
         const walletId = document.getElementById('db-wallet-select').value;
         const dueDate = document.getElementById('db-due-input').value || '';
@@ -7212,7 +7366,7 @@
         saveState();
         renderAll(true);
         closeModal('modal-debt');
-        showToast('✅ Đã lưu sổ nợ!', true);
+        showToast('Đã lưu sổ nợ!', true);
       };
 
       window.openDebtPayModal = function (debtId, fullPay) {
@@ -7239,7 +7393,7 @@
         const rem = Math.max(0, (Number(d.amount) || 0) - (Number(d.paidAmount) || 0));
         const payAmt = Math.min(rem, Math.max(0, Number(document.getElementById('db-pay-amount').value) || 0));
         if (payAmt <= 0) {
-          showToast('⚠️ Nhập số tiền!');
+          showToast('Nhập số tiền!');
           return;
         }
         const walletId = document.getElementById('db-pay-wallet').value;
@@ -7271,7 +7425,7 @@
         state.debts = (state.debts || []).filter(function (d) { return d.id !== id; });
         saveState();
         renderAll(true);
-        showToast('🗑️ Đã xóa!', true);
+        showToast('Đã xóa!', true);
       };
 
       window.openGoalModal = function () {
@@ -7288,8 +7442,8 @@
         const target = Math.max(0, Number(document.getElementById('gl-target-input').value) || 0);
         const current = Math.max(0, Number(document.getElementById('gl-current-input').value) || 0);
         const deadline = document.getElementById('gl-deadline-input').value || '';
-        if (!name) { showToast('⚠️ Nhập tên mục tiêu!'); return; }
-        if (target <= 0) { showToast('⚠️ Nhập số tiền mục tiêu!'); return; }
+        if (!name) { showToast('Nhập tên mục tiêu!'); return; }
+        if (target <= 0) { showToast('Nhập số tiền mục tiêu!'); return; }
 
         const snapBefore = pushUndoSnapshot('Tạo mục tiêu ' + name);
         if (!Array.isArray(state.goals)) state.goals = [];
@@ -7306,7 +7460,7 @@
         saveState();
         renderAll(true);
         closeModal('modal-goal');
-        showToast('🐷 Đã tạo mục tiêu!', true);
+        showToast('Đã tạo mục tiêu!', true);
       };
 
       window.openGoalAdjustModal = function (goalId, mode) {
@@ -7332,7 +7486,7 @@
         const g = (state.goals || []).find(function (x) { return x.id === id; });
         if (!g) return;
         const amt = Math.max(0, Number(document.getElementById('gl-adj-amount').value) || 0);
-        if (amt <= 0) { showToast('⚠️ Nhập số tiền!'); return; }
+        if (amt <= 0) { showToast('Nhập số tiền!'); return; }
 
         const walletId = document.getElementById('gl-adj-wallet').value;
         const linkWallet = document.getElementById('gl-adj-wallet-check').checked;
@@ -7364,7 +7518,7 @@
         state.goals = (state.goals || []).filter(function (g) { return g.id !== id; });
         saveState();
         renderAll(true);
-        showToast('🗑️ Đã xóa!', true);
+        showToast('Đã xóa!', true);
       };
 
       // =====================================================================
@@ -7416,7 +7570,7 @@
 
       if (autoRecoveredFromShadow) {
         setTimeout(function () {
-          showToast('🛡️ Đã tự động giữ lại toàn bộ ví & giao dịch sau khi cập nhật!');
+          showToast('Đã tự động giữ lại toàn bộ ví & giao dịch sau khi cập nhật!');
         }, 450);
       }
 
