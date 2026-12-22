@@ -3415,6 +3415,20 @@
     </div>
 
     <!-- 9. CONFIRM ZERO SYNC MODAL (CHỐNG LỠ TAY ĐẶT VÍ VỀ 0 Đ) -->
+    <div id="modal-cc-detail" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-cc-detail')">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h3 class="modal-title">Chi tiết lần đếm</h3>
+          <button type="button" class="modal-close-btn" onclick="closeModal('modal-cc-detail')">✕</button>
+        </div>
+        <div id="cc-detail-body"></div>
+        <div class="modal-thumb-bar" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-danger-soft" onclick="deleteCashCountItem()">Xóa mục này</button>
+          <button type="button" class="btn" style="flex:1; font-weight:900; background:var(--forest-800); color:#fff; border-color:var(--forest-800);" onclick="loadCashCountToCounter()">Nạp lại vào bàn đếm</button>
+        </div>
+      </div>
+    </div>
+
     <div id="modal-confirm-sync" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-confirm-sync')">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -5700,7 +5714,7 @@
         if (histEl) {
           histEl.innerHTML = state.cashCountHistory.length
             ? state.cashCountHistory.map(function (h) {
-                return '<div class="tx-item" style="cursor:default;">' +
+                return '<div class="tx-item cc-hist-item" role="button" tabindex="0" style="cursor:pointer;" onclick="openCashCountDetail(\'' + escapeHtml(String(h.id || '')) + '\')">' +
                   '<div class="tx-left">' +
                     '<div class="tx-cat-icon">' + NM_ICONS.calc + '</div>' +
                     '<div class="tx-body">' +
@@ -5850,6 +5864,65 @@
         activeCounts = {};
         renderCounter();
         showToast('Đã đặt về 0');
+      };
+
+      // ===== Lịch sử đếm tiền: bấm vào để xem chi tiết / nạp lại / xóa từng mục =====
+      let currentCcId = '';
+      function parseCcBreakdown(str) {
+        const out = {};
+        String(str || '').split(',').forEach(function (part) {
+          const m = part.trim().match(/^(\d+)\s*×\s*([\d.]+(?:tr|k))$/i);
+          if (!m) return;
+          const d = DENOMINATIONS.find(function (x) { return formatShortK(x.val) === m[2].toLowerCase(); });
+          if (d) out[d.val] = (out[d.val] || 0) + Number(m[1]);
+        });
+        return out;
+      }
+      function findCcItem(id) {
+        return (state.cashCountHistory || []).find(function (h) { return String(h.id) === String(id); });
+      }
+      window.openCashCountDetail = function (id) {
+        const h = findCcItem(id);
+        if (!h) { showToast('Không tìm thấy mục này'); return; }
+        currentCcId = String(h.id);
+        const counts = parseCcBreakdown(h.breakdown);
+        const rows = DENOMINATIONS.filter(function (d) { return counts[d.val] > 0; }).map(function (d) {
+          return '<div class="denom-row" style="margin-bottom:6px;">' +
+            '<div class="denom-badge" style="background:' + d.color + ';">' + d.label + '</div>' +
+            '<div style="flex:1; text-align:center; font-weight:800;">× ' + counts[d.val] + ' tờ</div>' +
+            '<div class="denom-sub tabular">' + formatCurrency(counts[d.val] * d.val) + '</div>' +
+          '</div>';
+        }).join('');
+        const body = document.getElementById('cc-detail-body');
+        if (body) {
+          body.innerHTML =
+            '<div style="font-size:28px; font-weight:800; margin:2px 0 4px;" class="tabular">' + escapeHtml(formatCurrency(h.total)) + '</div>' +
+            '<div style="font-size:13px; color:var(--slate-600); margin-bottom:12px;">' + escapeHtml(String(h.bills || 0)) + ' tờ · ' + escapeHtml(h.at || '') + ' · ' + escapeHtml(h.actionLabel || 'Đã lưu') + '</div>' +
+            (rows || '<div style="font-size:13px; color:var(--slate-600);">' + escapeHtml(h.breakdown || 'Không có chi tiết mệnh giá') + '</div>');
+        }
+        openModal('modal-cc-detail');
+      };
+      window.loadCashCountToCounter = function () {
+        const h = findCcItem(currentCcId);
+        if (!h) { closeModal('modal-cc-detail'); return; }
+        const counts = parseCcBreakdown(h.breakdown);
+        if (!Object.keys(counts).length) { showToast('Mục này không có chi tiết mệnh giá để nạp'); return; }
+        activeCounts = counts;
+        closeModal('modal-cc-detail');
+        renderCounter();
+        showToast('Đã nạp vào bàn đếm. Bạn có thể sửa tiếp!', true);
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      };
+      window.deleteCashCountItem = function () {
+        const h = findCcItem(currentCcId);
+        if (!h) { closeModal('modal-cc-detail'); return; }
+        pushUndoSnapshot('Xóa 1 mục lịch sử đếm tiền');
+        state.cashCountHistory = state.cashCountHistory.filter(function (x) { return String(x.id) !== String(currentCcId); });
+        currentCcId = '';
+        saveState();
+        closeModal('modal-cc-detail');
+        renderCounter();
+        showToast('Đã xóa mục này!', true);
       };
 
       window.clearCashCountHistory = function () {
