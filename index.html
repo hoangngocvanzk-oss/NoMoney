@@ -4963,7 +4963,7 @@
             '<div class="tx-body">' +
               '<div class="tx-note">' + escapeHtml(displayNote) + '</div>' +
               '<div class="tx-meta">' +
-                '<span class="tx-wallet-pill">' + escapeHtml(walletLabel) + '</span>' +
+                (tx.type === 'memory' ? '' : '<span class="tx-wallet-pill">' + escapeHtml(walletLabel) + '</span>') +
                 '<span>' + escapeHtml(tx.time || '') + '</span>' +
                 (tx.hideFromStats ? '<span>· 👁️ Ẩn</span>' : '') +
               '</div>' +
